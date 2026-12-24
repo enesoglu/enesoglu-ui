@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "../tokens.css";
+@import "./fonts/onest.css";
+@import "./brand/motion.css";
+
+/* The dark theme lives on <html data-theme="dark">, not on a class or on the
+   device setting alone: the visitor's choice wins. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* enesoglu itself is an app without colour: its accent is ink, which is white
+   in the dark theme. The token file has no block for it because enesoglu.com
+   opens light; the showcase still shows the context in both themes. */
+[data-app="enesoglu"] {
+  --app-accent: var(--color-ink);
+  --app-on-accent: var(--color-paper);
+  --app-accent-text: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}

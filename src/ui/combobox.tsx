@@ -306,6 +306,10 @@ export function Combobox(props: ComboboxProps) {
           <BaseCombobox.Root
             {...shared}
             multiple
+            // Base UI names only its hidden values; `Form` finds an empty field by this
+            inputRef={(element) => {
+              if (element && name) element.dataset.name = name;
+            }}
             value={values}
             onValueChange={(next: string[]) => {
               setOwnValues(next);

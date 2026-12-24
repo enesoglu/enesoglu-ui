@@ -223,6 +223,28 @@
       ]
     },
     {
+      "name": "file-drop",
+      "type": "registry:ui",
+      "title": "File drop",
+      "description": "Drop area with a list of files, their progress and errors.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/close-button",
+        "@enesoglu/field",
+        "@enesoglu/progress"
+      ],
+      "files": [
+        {
+          "path": "src/ui/file-drop.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/file-drop.tsx"
+        }
+      ]
+    },
+    {
       "name": "font",
       "type": "registry:file",
       "title": "Font",

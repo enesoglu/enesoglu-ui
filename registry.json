@@ -343,6 +343,25 @@
       ]
     },
     {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line chart",
+      "description": "Lines over time with one in the app colour, read by pointer or arrow keys, with a table for screen readers.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/chart"
+      ],
+      "files": [
+        {
+          "path": "src/ui/line-chart.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/line-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "list",
       "type": "registry:ui",
       "title": "List",

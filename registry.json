@@ -191,6 +191,30 @@
       ]
     },
     {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "Date to type or to pick from a calendar.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/calendar",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",

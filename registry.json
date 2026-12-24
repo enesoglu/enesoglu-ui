@@ -232,6 +232,29 @@
       ]
     },
     {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "Rows with a title, a state, a value and actions; a whole row can be one link or button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/list.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/list.tsx"
+        }
+      ]
+    },
+    {
       "name": "motion",
       "type": "registry:file",
       "title": "Motion",

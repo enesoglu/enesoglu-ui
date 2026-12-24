@@ -937,6 +937,29 @@
       ]
     },
     {
+      "name": "nav-list",
+      "type": "registry:ui",
+      "title": "Nav list",
+      "description": "The places of one app as rows of quiet words, with groups, icons, counts and a folding group.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/nav-list.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/nav-list.tsx"
+        }
+      ]
+    },
+    {
       "name": "number-field",
       "type": "registry:ui",
       "title": "Number field",

@@ -11,8 +11,7 @@ describe("SettingRow", () => {
         <input aria-label="Body" />
       </SettingRow>,
     );
-    const row = screen.getByRole("button", { name: "Shapes" });
-    expect(row).toHaveAccessibleDescription("Square");
+    const row = screen.getByRole("button", { name: /^Shapes\s*Square$/ });
     expect(row).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByLabelText("Body")).toBeNull();
     row.focus();

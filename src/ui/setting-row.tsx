@@ -69,14 +69,14 @@ export function SettingRow({
         {label}
       </span>
       {description && (
-        <span id={`${id}-description`} className="mt-0.5 block text-[15px]/5 font-normal break-words text-quiet">
+        <span className="mt-0.5 block text-[15px]/5 font-normal break-words text-quiet">
           {description}
         </span>
       )}
     </span>
   );
   const now = (
-    <span id={`${id}-value`} className={cn("min-w-0 flex-1 text-base/6 font-normal break-words", opens ? "text-quiet" : "text-ink")}>
+    <span className={cn("min-w-0 flex-1 text-base/6 font-normal break-words", opens ? "text-quiet" : "text-ink")}>
       {saving ? (
         <span className="inline-flex items-center gap-2.5 text-quiet">
           <Dot size={8} hop />
@@ -101,8 +101,7 @@ export function SettingRow({
     >
       {opens ? (
         <Collapsible.Trigger
-          aria-labelledby={`${id}-label`}
-          aria-describedby={cn(description && `${id}-description`, `${id}-value`, error && `${id}-error`)}
+          aria-describedby={error ? `${id}-error` : undefined}
           className={cn(layout, "group/setting cursor-pointer rounded-control data-[disabled]:cursor-not-allowed", focusRing)}
         >
           <span className={pair}>

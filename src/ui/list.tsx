@@ -43,7 +43,7 @@ export interface ListRowProps extends Omit<ComponentProps<"li">, "title" | "onCl
   render?: ReactElement;
   /** This row is the one shown beside the list; the dot marks it. */
   current?: boolean;
-  /** Dims the row and stops it from being pressed. */
+  /** Stops the row from being pressed. The description stays readable: it can say why. */
   disabled?: boolean;
 }
 
@@ -77,7 +77,10 @@ export function ListRow({
       "aria-describedby": pressable && description ? describedBy : undefined,
       className: cn(
         "text-start text-[17px]/6 font-bold break-words @lg:text-lg/6",
+        disabled && "opacity-40",
         pressable && [
+          // 44 px by itself without moving the words, and its hit area is the whole row
+          "-my-2.5 inline-block min-h-target min-w-target py-2.5",
           "cursor-pointer outline-none after:absolute after:inset-0 after:rounded-control",
           "focus-visible:after:outline-3 focus-visible:after:outline-offset-2 focus-visible:after:outline-ink",
         ],
@@ -87,11 +90,11 @@ export function ListRow({
   });
   return (
     <li
-      className={cn("group/row @container relative", disabled && "pointer-events-none opacity-40", className)}
+      className={cn("group/row @container relative", disabled && "pointer-events-none", className)}
       {...rest}
     >
       <div className={cn("flex items-center gap-4 py-3", description || leading ? "min-h-19 @lg:min-h-row-tall" : "min-h-row")}>
-        {leading && <div className="shrink-0">{leading}</div>}
+        {leading && <div className={cn("shrink-0", disabled && "opacity-40")}>{leading}</div>}
         <div className="flex min-w-0 flex-1 flex-col gap-x-6 gap-y-1 @xl:flex-row @xl:items-center">
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-2">
@@ -106,7 +109,7 @@ export function ListRow({
           </div>
           {meta && <div className="min-w-0 text-[15px]/5 @xl:w-2/5 @xl:text-base">{meta}</div>}
         </div>
-        {trailing && <div className="shrink-0 text-end text-base font-bold @lg:text-lg">{trailing}</div>}
+        {trailing && <div className={cn("shrink-0 text-end text-base font-bold @lg:text-lg", disabled && "text-quiet")}>{trailing}</div>}
         {actions ? (
           <div className="relative z-1 -me-2 flex shrink-0 items-center">{actions}</div>
         ) : (
@@ -115,6 +118,7 @@ export function ListRow({
               name="right"
               size={18}
               className={cn(
+                disabled && "opacity-40",
                 "text-quiet transition-transform duration-press ease-brand rtl:-scale-x-100",
                 "group-hover/row:text-ink motion-safe:group-hover/row:translate-x-1 motion-safe:rtl:group-hover/row:-translate-x-1",
               )}

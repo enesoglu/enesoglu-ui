@@ -97,6 +97,8 @@ export function ShareBar({
                 "min-w-0 text-start font-bold break-words",
                 item.muted && "text-quiet",
                 pressable && [
+                  // 44 px by itself without moving the words, and its hit area is the whole row
+                  "-my-2.5 min-h-target py-2.5",
                   "cursor-pointer outline-none after:absolute after:inset-0 after:rounded-control",
                   "focus-visible:after:outline-3 focus-visible:after:outline-offset-2 focus-visible:after:outline-ink",
                 ],

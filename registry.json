@@ -514,6 +514,25 @@
       ]
     },
     {
+      "name": "share-bar",
+      "type": "registry:ui",
+      "title": "Share bar",
+      "description": "The parts of a whole as rows with a bar, a share and an amount; small parts are added up.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/chart"
+      ],
+      "files": [
+        {
+          "path": "src/ui/share-bar.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/share-bar.tsx"
+        }
+      ]
+    },
+    {
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",

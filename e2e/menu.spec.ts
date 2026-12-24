@@ -35,6 +35,8 @@ test("Escape closes one level at a time and returns to the button", async ({ pag
 });
 
 test("on a phone the submenu stays on the screen and rows are 44 px", async ({ page }) => {
+  // sizes are those at rest, not halfway through the opening
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('[data-example="WithSubmenu"]').getByRole("button", { name: "More" }).click();
   await page.getByRole("menuitem", { name: "Export" }).click();

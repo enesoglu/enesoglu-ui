@@ -386,6 +386,24 @@
       ]
     },
     {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "One large figure with its words and its change; the digits roll when it changes.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon"
+      ],
+      "files": [
+        {
+          "path": "src/ui/stat.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/stat.tsx"
+        }
+      ]
+    },
+    {
       "name": "status",
       "type": "registry:ui",
       "title": "Status line",

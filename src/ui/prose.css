@@ -77,7 +77,7 @@
    The ring is pulled back in, so it still sits 2 px around the words. */
 .enesoglu-prose :where(a:not([class])) {
   margin-inline: -0.625rem;
-  padding: 0.6875rem 0.625rem;
+  padding: 0.75rem 0.625rem;
   border-radius: var(--radius-control);
   font-weight: 500;
   text-decoration: underline;

@@ -297,6 +297,27 @@
       ]
     },
     {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "Bar for how much of a limit is used, with the amount in words and a look for too much.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon"
+      ],
+      "files": [
+        {
+          "path": "src/ui/meter.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/meter.tsx"
+        }
+      ]
+    },
+    {
       "name": "motion",
       "type": "registry:file",
       "title": "Motion",

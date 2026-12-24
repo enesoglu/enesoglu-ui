@@ -317,6 +317,29 @@
       ]
     },
     {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "OTP field",
+      "description": "Code from a message, one figure at a time.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/dot",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/otp-field.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/otp-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "password-field",
       "type": "registry:ui",
       "title": "Password field",

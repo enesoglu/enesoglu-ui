@@ -36,7 +36,7 @@ export function AppHeader({ app, sections = [], homeHref = "/", children }: AppH
       <a
         href={homeHref}
         aria-label={`${app} home`}
-        className="inline-flex min-h-11 min-w-11 items-center rounded-control text-accent-text outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="inline-flex min-h-11 min-w-11 items-center rounded-control text-accent-text focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         <AppShape app={app} height={34} />
       </a>
@@ -60,7 +60,7 @@ export function AppHeader({ app, sections = [], homeHref = "/", children }: AppH
             <a
               key={section.label}
               href={section.href}
-              className="inline-flex min-h-11 min-w-11 items-center rounded-control pt-0.5 text-lg/5 font-medium text-quiet outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="inline-flex min-h-11 min-w-11 items-center rounded-control pt-0.5 text-lg/5 font-medium text-quiet focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               {section.label}
             </a>
@@ -72,7 +72,7 @@ export function AppHeader({ app, sections = [], homeHref = "/", children }: AppH
         <ThemeDot size={16} />
         <a
           href="https://enesoglu.com"
-          className="inline-flex min-h-11 items-center text-xl/8 font-extrabold tracking-[-0.025em] text-ink outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="inline-flex min-h-11 items-center text-xl/8 font-extrabold tracking-[-0.025em] text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           enesoglu
         </a>

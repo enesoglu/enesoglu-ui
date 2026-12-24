@@ -106,6 +106,10 @@ test("Tab walks the controls of the sheet in order", async ({ page }) => {
   ]) {
     await page.keyboard.press("Tab");
     await expect(control).toBeFocused();
+    // fields show focus with their border; everything else with a ring
+    if ((await control.evaluate((element) => element.tagName)) !== "INPUT") {
+      await expect(control).toHaveCSS("outline-style", "solid");
+    }
   }
 });
 
@@ -396,5 +400,27 @@ for (const width of [360, 390, 768, 1440]) {
     });
     expect(result.sideways).toBeLessThanOrEqual(0);
     expect(result.small).toEqual([]);
+  });
+}
+
+for (const theme of ["light", "dark"] as const) {
+  test(`axe finds no violations in the open dialog, sheet and select, ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+    await page.reload();
+    const extras = extraColumn(page, "rolla");
+    for (const [trigger, role] of [
+      [extras.getByRole("button", { name: "Delete item" }), "dialog"],
+      [extras.getByRole("button", { name: "Filter" }), "dialog"],
+      [extras.getByRole("combobox", { name: "Language" }), "listbox"],
+    ] as const) {
+      await trigger.click();
+      const popup = page.getByRole(role);
+      await expect(popup).toBeVisible();
+      await page.waitForTimeout(350);
+      const result = await new AxeBuilder({ page }).include(`[role="${role}"]`).analyze();
+      expect(result.violations).toEqual([]);
+      await page.keyboard.press("Escape");
+      await expect(popup).toBeHidden();
+    }
   });
 }

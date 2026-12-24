@@ -65,7 +65,7 @@ export function Tabs({
             key={item.value}
             value={item.value}
             className={cn(
-              "group flex min-h-11 min-w-11 cursor-pointer items-center gap-2 rounded-[0.875rem] text-lg/5 outline-none",
+              "group flex min-h-11 min-w-11 cursor-pointer items-center gap-2 rounded-[0.875rem] text-lg/5",
               "text-quiet font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink",
               "data-[active]:text-ink data-[active]:font-extrabold",
             )}

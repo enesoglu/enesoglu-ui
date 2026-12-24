@@ -49,7 +49,7 @@ export function Radio({ options, className, disabled, ...group }: RadioProps) {
             disabled={option.disabled}
             className={cn(
               "grid size-6 shrink-0 place-items-center rounded-full border-2 border-edge bg-paper",
-              "outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink",
+              "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink",
               "data-[checked]:border-accent-text",
             )}
           >

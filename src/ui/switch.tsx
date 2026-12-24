@@ -31,7 +31,7 @@ export function Switch({ label, id, disabled, className, ...rest }: SwitchProps)
         disabled={disabled}
         className={cn(
           "inline-flex w-14 shrink-0 items-center rounded-full border-2 bg-paper",
-          "outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink",
+          "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink",
           "border-edge data-[checked]:border-transparent data-[checked]:bg-accent",
           "transition-[background-color,border-color] duration-220 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none",
         )}

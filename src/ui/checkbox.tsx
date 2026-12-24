@@ -39,7 +39,7 @@ export function Checkbox({ label, id, disabled, className, ...rest }: CheckboxPr
         disabled={disabled}
         className={cn(
           "grid size-6 shrink-0 place-items-center rounded-[7px] border-2 border-edge bg-paper",
-          "outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink",
+          "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink",
           "data-[checked]:border-transparent data-[checked]:bg-accent",
         )}
       >

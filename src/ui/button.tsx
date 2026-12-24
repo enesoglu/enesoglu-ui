@@ -58,7 +58,7 @@ export function Button({
         "inline-flex h-15 items-center justify-center gap-2 rounded-control px-6 md:h-13",
         kind !== "quiet" && "min-w-45",
         busy ? "cursor-default" : "cursor-pointer",
-        "outline-none focus-visible:outline-3 focus-visible:outline-offset-2",
+        "focus-visible:outline-3 focus-visible:outline-offset-2",
         "transition-transform motion-safe:active:scale-(--press-scale)",
         "disabled:pointer-events-none disabled:opacity-40",
         kinds[kind],

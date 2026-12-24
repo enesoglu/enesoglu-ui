@@ -33,7 +33,7 @@ export function IconButton({
       type={type}
       className={cn(
         "inline-flex size-15 cursor-pointer items-center justify-center rounded-control md:size-13",
-        "outline-none focus-visible:outline-3 focus-visible:outline-offset-2",
+        "focus-visible:outline-3 focus-visible:outline-offset-2",
         "transition-transform duration-120 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-safe:active:scale-[0.97]",
         "disabled:pointer-events-none disabled:opacity-40",
         kinds[kind],

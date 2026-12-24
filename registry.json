@@ -1699,6 +1699,30 @@
       ]
     },
     {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A row of small actions with one tab stop; what does not fit moves into the menu behind three dots.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/icon-button",
+        "@enesoglu/menu"
+      ],
+      "files": [
+        {
+          "path": "src/ui/toolbar.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/toolbar.tsx"
+        }
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",

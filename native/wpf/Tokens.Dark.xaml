@@ -41,8 +41,8 @@
   <SolidColorBrush x:Key="CvOnAccentBrush" Color="#ffffff" />
   <Color x:Key="CvAccentTextColor">#a366ff</Color>
   <SolidColorBrush x:Key="CvAccentTextBrush" Color="#a366ff" />
-  <Color x:Key="RelayAccentColor">#0b5cad</Color>
-  <SolidColorBrush x:Key="RelayAccentBrush" Color="#0b5cad" />
+  <Color x:Key="RelayAccentColor">#146ecb</Color>
+  <SolidColorBrush x:Key="RelayAccentBrush" Color="#146ecb" />
   <Color x:Key="RelayOnAccentColor">#ffffff</Color>
   <SolidColorBrush x:Key="RelayOnAccentBrush" Color="#ffffff" />
   <Color x:Key="RelayAccentTextColor">#5ba3ee</Color>

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { renderOutputs } from "../scripts/build-tokens.mjs";
+import * as motion from "../src/brand/motion";
 
 const root = resolve(import.meta.dirname, "..");
 const tokens = JSON.parse(readFileSync(resolve(root, "tokens/tokens.json"), "utf8"));
@@ -36,6 +37,20 @@ describe("generated tokens", () => {
   });
 });
 
+describe("motion", () => {
+  it("has the same times and easings in motion.ts and in the tokens", () => {
+    const ms = (name) => Number.parseInt(tokens.duration[name], 10);
+    expect(motion.ease).toBe(tokens.ease.brand);
+    expect(motion.easeWide).toBe(tokens.ease.wide);
+    expect(motion.press.duration).toBe(ms("press"));
+    expect(motion.dotBecomesShape.duration).toBe(ms("dot"));
+    expect(motion.rowOpens.duration).toBe(ms("row"));
+    expect(motion.figuresRoll.duration).toBe(ms("figures"));
+    expect(motion.dotHops.duration).toBe(ms("hop"));
+    expect(motion.themeSpreads.duration).toBe(ms("wide"));
+  });
+});
+
 describe("token contrast", () => {
   for (const theme of ["light", "dark"]) {
     const colors = tokens.themes[theme];
@@ -64,13 +79,17 @@ describe("token contrast", () => {
       });
 
       // checked checkbox and switched-on switch against the page
-      it(`${app} ${theme} control fill against the page`, () => {
-        const ratio = contrast(theme === "dark" ? values.darkAccent : values.accent, colors.paper);
-        // relay's dark accent is the brand's and is under 3:1; the design owner decides.
-        if (app === "relay" && theme === "dark") expect(ratio).toBeCloseTo(2.89, 1);
-        else expect(ratio).toBeGreaterThanOrEqual(3);
+      it(`${app} ${theme} control fill meets 3:1 on the page`, () => {
+        const accent = theme === "dark" ? values.darkAccent : values.accent;
+        expect(contrast(accent, colors.paper)).toBeGreaterThanOrEqual(3);
       });
     }
+
+    it(`${theme} greys of a chart meet 3:1 on the page`, () => {
+      for (const name of ["compare", "rest"]) {
+        expect(contrast(colors[tokens.chart[name]], colors.paper)).toBeGreaterThanOrEqual(3);
+      }
+    });
 
     it(`enesoglu ${theme} primary button meets 4.5:1`, () => {
       const foreground = theme === "dark" ? colors.paper : colors.ink;

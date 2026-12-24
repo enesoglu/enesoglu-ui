@@ -79,6 +79,31 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "One month to pick a day from.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/utils",
+        "@enesoglu/dot",
+        "@enesoglu/icon-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/calendar.tsx"
+        },
+        {
+          "path": "src/lib/dates.ts",
+          "type": "registry:ui",
+          "target": "src/lib/dates.ts"
+        }
+      ]
+    },
+    {
       "name": "checkbox-group",
       "type": "registry:ui",
       "title": "Checkbox group",

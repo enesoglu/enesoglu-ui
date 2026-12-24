@@ -143,6 +143,24 @@
       ]
     },
     {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description list",
+      "description": "Names and values of one thing, in rows or stacked, with a word for what is missing.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles"
+      ],
+      "files": [
+        {
+          "path": "src/ui/description-list.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/description-list.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",

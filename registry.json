@@ -1126,6 +1126,23 @@
       ]
     },
     {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "The 1 px line between groups, with or without a name above it.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/separator.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/separator.tsx"
+        }
+      ]
+    },
+    {
       "name": "setting-row",
       "type": "registry:ui",
       "title": "Setting row",

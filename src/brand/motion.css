@@ -11,6 +11,16 @@
   }
 }
 
+.enesoglu-hop {
+  animation: enesoglu-hop 500ms cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enesoglu-hop {
+    animation: none;
+  }
+}
+
 /* The theme dot spreads the new theme from the dot (View Transitions).
    The new theme is clipped in as a circle growing from the dot. */
 ::view-transition-old(root),

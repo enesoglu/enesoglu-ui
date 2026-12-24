@@ -16,7 +16,7 @@ test("the tooltip shows on hover and on keyboard focus, and Escape hides it", as
   await expect(words).toBeHidden();
   await page.mouse.move(0, 0);
 
-  await page.getByRole("button", { name: "Copy: Install command" }).focus();
+  await page.getByRole("button", { name: "Copy Install command" }).focus();
   await page.keyboard.press("Tab");
   await expect(example.getByRole("button", { name: "Undo" })).toBeFocused();
   await expect(words).toBeVisible();

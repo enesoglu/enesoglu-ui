@@ -17,6 +17,18 @@ import { TextField } from "../src/ui/text-field";
 import { Textarea } from "../src/ui/textarea";
 
 describe("Button", () => {
+  it("keeps a press on a busy button from its clickable parent", async () => {
+    const onRow = vi.fn();
+    render(
+      <div onClick={onRow}>
+        <Button busy>Kaydet</Button>
+      </div>,
+    );
+    await userEvent.click(screen.getByRole("button"));
+    expect(onRow).not.toHaveBeenCalled();
+    expect(screen.getByRole("button").className).not.toContain("active:scale");
+  });
+
   it("labels itself and defaults to primary", () => {
     render(<Button>Kaydet</Button>);
     const button = screen.getByRole("button", { name: "Kaydet" });
@@ -26,7 +38,7 @@ describe("Button", () => {
 
   it.each(["secondary", "quiet", "destructive"] as const)("kind %s has its own look", (kind) => {
     render(<Button kind={kind}>Sil</Button>);
-    expect(screen.getByRole("button", { name: "Sil" }).className).not.toContain("bg-accent ");
+    expect(screen.getByRole("button", { name: "Sil" })).not.toHaveClass("bg-accent");
   });
 
   it("swaps the label for the hopping dot while busy and ignores presses", async () => {
@@ -66,6 +78,12 @@ describe("IconButton", () => {
 });
 
 describe("TextField", () => {
+  it("focuses the field when its label is pressed, without an id", async () => {
+    render(<TextField label="Ad" />);
+    await userEvent.click(screen.getByText("Ad"));
+    expect(screen.getByRole("textbox")).toHaveFocus();
+  });
+
   it("wires the label, the hint and the placeholder", () => {
     render(
       <TextField id="eposta" label="E-posta" hint="Size ulaşmamız için." placeholder="ad@site.com" />,

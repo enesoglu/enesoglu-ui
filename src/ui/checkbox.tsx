@@ -9,7 +9,7 @@ import { Icon } from "../brand/icon";
  * area and never under 44 px. Without a visible label it needs `aria-label`.
  */
 
-type RootProps = Omit<ComponentProps<typeof BaseCheckbox.Root>, "children" | "className" | "render">;
+type RootProps = Omit<ComponentProps<typeof BaseCheckbox.Root>, "children" | "className" | "render" | "indeterminate">;
 
 export type CheckboxProps = RootProps & { className?: string } & (
     | {

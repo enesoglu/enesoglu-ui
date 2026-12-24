@@ -24,7 +24,7 @@ function Part({ children, className }: { children: ReactNode; className?: string
   return <div className={cn("w-45", className)}>{children}</div>;
 }
 
-/** The component sheet: the parts as `brand/screens/ui` draws them. */
+/** The component sheet: every part in one app colour. */
 function SheetColumn({ app }: { app: AppName }) {
   return (
     <section data-app={app} aria-label={app} className="flex w-45 flex-col items-start">

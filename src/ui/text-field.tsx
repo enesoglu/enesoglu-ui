@@ -24,7 +24,7 @@ export function TextField({ label, hint, error, className, id, ...rest }: TextFi
   return (
     <Field.Root invalid={hasError} className={cn("grid w-full", className)}>
       {label && (
-        <Field.Label htmlFor={id} className="mb-2 text-sm font-medium text-ink">
+        <Field.Label className="mb-2 text-sm font-medium text-ink">
           {label}
         </Field.Label>
       )}

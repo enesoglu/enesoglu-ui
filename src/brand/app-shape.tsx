@@ -2,7 +2,7 @@ import type { SVGProps } from "react";
 
 /**
  * The six enesoglu marks: enesoglu plus one per app. System-owned: the path
- * data is copied from `brand/icons/{name}-dot.svg` and apps never edit it.
+ * data is fixed and apps never edit it.
  *
  * The main shape is filled with `currentColor`, so it follows the theme
  * (`accent-text` inside an app, `ink` on enesoglu.com). Partner colours are

@@ -59,7 +59,7 @@
       "name": "utils",
       "type": "registry:lib",
       "title": "Utils",
-      "description": "Class name helper used by every component.",
+      "description": "Class name helper used by the components.",
       "dependencies": [
         "clsx"
       ],
@@ -91,7 +91,7 @@
       "name": "app-shape",
       "type": "registry:file",
       "title": "App shape",
-      "description": "System-owned six app marks copied from brand/icons. Apps never edit this file.",
+      "description": "System-owned six app marks. Apps never edit this file.",
       "files": [
         {
           "path": "src/brand/app-shape.tsx",
@@ -142,6 +142,11 @@
           "path": "src/brand/theme.ts",
           "type": "registry:file",
           "target": "src/brand/theme.ts"
+        },
+        {
+          "path": "public/theme-init.js",
+          "type": "registry:file",
+          "target": "~/public/theme-init.js"
         }
       ]
     },
@@ -206,7 +211,7 @@
       "title": "Text field",
       "description": "Labelled single-line field with hint and error.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "@enesoglu/tokens",
@@ -243,7 +248,7 @@
       "title": "Select",
       "description": "Option picker that looks like the text field until it opens.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "@enesoglu/tokens",
@@ -264,7 +269,7 @@
       "title": "Checkbox",
       "description": "Checkbox with a label row.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "@enesoglu/tokens",
@@ -285,7 +290,7 @@
       "title": "Radio",
       "description": "Radio group with a dot in the app colour.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "@enesoglu/tokens",
@@ -305,7 +310,7 @@
       "title": "Switch",
       "description": "Plain dot switch; the dot crosses in 220 ms.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "@enesoglu/tokens",
@@ -325,7 +330,7 @@
       "title": "Tabs",
       "description": "Text tabs with the current dot; row or column.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "@enesoglu/tokens",
@@ -343,9 +348,9 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Dialog window over the see-through layer, with a closing button.",
+      "description": "Dialog window over the see-through layer. DialogClose makes a closing button.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "@enesoglu/tokens",
@@ -364,9 +369,9 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "Sheet that rises from the bottom edge, with a closing button.",
+      "description": "Sheet that rises from the bottom edge. SheetClose makes a closing button.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "@enesoglu/tokens",
@@ -405,7 +410,7 @@
       "title": "Progress",
       "description": "Progress bar in the app colour.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "@enesoglu/tokens",

@@ -1,3 +1,5 @@
+import { themeSpreads } from "./motion";
+
 /**
  * enesoglu theme handling. Apps follow the device; the visitor's choice wins
  * and is remembered. The switch spreads the new theme from the dot.
@@ -10,14 +12,54 @@ export type Theme = "light" | "dark";
 export const themeStorageKey = "enesoglu-theme";
 
 /**
- * Inline this in `<head>` before any paint so the first frame already has the
- * right theme: the stored choice if there is one, the device setting if not.
+ * The script of `public/theme-init.js`, for a page that inlines it instead of
+ * loading the file. It runs in `<head>` before any paint: the stored choice if
+ * there is one, the device setting if not.
  */
-export const noFlashThemeScript = `(function(){var t;try{t=localStorage.getItem("${themeStorageKey}")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t})();`;
+export const noFlashThemeScript = `(function(){var t;try{t=localStorage.getItem("${themeStorageKey}")}catch{/* storage blocked */}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t})();`;
 
-/** The theme the page is in right now. */
+const darkDevice = "(prefers-color-scheme: dark)";
+
+/** Set once the visitor chooses, so it holds even where storage is blocked. */
+let chosen = false;
+
+function storedTheme(): Theme | undefined {
+  try {
+    const stored = localStorage.getItem(themeStorageKey);
+    return stored === "light" || stored === "dark" ? stored : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function deviceTheme(): Theme {
+  return window.matchMedia?.(darkDevice).matches ? "dark" : "light";
+}
+
+/**
+ * The theme on `<html>`. When the attribute is missing, the stored choice, and
+ * without one the device setting.
+ */
 export function currentTheme(): Theme {
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  const set = document.documentElement.dataset.theme;
+  if (set === "light" || set === "dark") return set;
+  return storedTheme() ?? deviceTheme();
+}
+
+/**
+ * Writes the theme on `<html>` if it is missing, then follows device changes
+ * until the visitor has chosen. Returns the way to stop. The theme dot calls
+ * this; an app without the dot can call it itself.
+ */
+export function followDeviceTheme(): () => void {
+  const root = document.documentElement;
+  root.dataset.theme = currentTheme();
+  const device = window.matchMedia?.(darkDevice);
+  const follow = () => {
+    if (!chosen && storedTheme() === undefined) root.dataset.theme = deviceTheme();
+  };
+  device?.addEventListener("change", follow);
+  return () => device?.removeEventListener("change", follow);
 }
 
 /**
@@ -27,6 +69,7 @@ export function currentTheme(): Theme {
  */
 export function setTheme(theme: Theme, origin?: { x: number; y: number }) {
   const root = document.documentElement;
+  chosen = true;
   const apply = () => {
     root.dataset.theme = theme;
     try {
@@ -56,8 +99,8 @@ export function setTheme(theme: Theme, origin?: { x: number; y: number }) {
       document.documentElement.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
         {
-          duration: 520,
-          easing: "cubic-bezier(0.6, 0, 0.2, 1)",
+          duration: themeSpreads.duration,
+          easing: themeSpreads.easing,
           pseudoElement: "::view-transition-new(root)",
         },
       );

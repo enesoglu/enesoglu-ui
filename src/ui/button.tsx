@@ -1,4 +1,5 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, CSSProperties } from "react";
+import { press } from "../brand/motion";
 import { cn } from "../lib/utils";
 
 /**
@@ -37,6 +38,7 @@ export function Button({
   disabled,
   type = "button",
   onClick,
+  style,
   ...rest
 }: ButtonProps) {
   return (
@@ -57,11 +59,19 @@ export function Button({
         kind !== "quiet" && "min-w-45",
         busy ? "cursor-default" : "cursor-pointer",
         "outline-none focus-visible:outline-3 focus-visible:outline-offset-2",
-        "transition-transform duration-120 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-safe:active:scale-[0.97]",
+        "transition-transform motion-safe:active:scale-(--press-scale)",
         "disabled:pointer-events-none disabled:opacity-40",
         kinds[kind],
         className,
       )}
+      style={
+        {
+          "--press-scale": press.scale,
+          transitionDuration: `${press.duration}ms`,
+          transitionTimingFunction: press.easing,
+          ...style,
+        } as CSSProperties
+      }
       {...rest}
     >
       {busy ? (

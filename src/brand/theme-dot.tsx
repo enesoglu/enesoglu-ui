@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ButtonHTMLAttributes } from "react";
+import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { cn } from "../lib/utils";
-import { currentTheme, setTheme } from "./theme";
+import { currentTheme, followDeviceTheme, setTheme } from "./theme";
 
 /**
  * The theme switch: a plain dot. Pressing it spreads the new theme from the
@@ -9,7 +9,7 @@ import { currentTheme, setTheme } from "./theme";
  * System-owned: apps never edit this file.
  */
 
-export interface ThemeDotProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ThemeDotProps extends ComponentProps<"button"> {
   /** Drawn dot size in pixels; the hit area is always at least 44 px. */
   size?: number;
 }
@@ -20,7 +20,11 @@ function useTheme() {
     const root = document.documentElement;
     const observer = new MutationObserver(() => setLocal(currentTheme()));
     observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => observer.disconnect();
+    const stop = followDeviceTheme();
+    return () => {
+      stop();
+      observer.disconnect();
+    };
   }, []);
   return theme;
 }

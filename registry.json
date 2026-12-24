@@ -379,6 +379,29 @@
       ]
     },
     {
+      "name": "link-list",
+      "type": "registry:ui",
+      "title": "Link list",
+      "description": "Places to go, as rows or in one line for a footer.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/link-list.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/link-list.tsx"
+        }
+      ]
+    },
+    {
       "name": "motion",
       "type": "registry:file",
       "title": "Motion",

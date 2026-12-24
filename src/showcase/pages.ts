@@ -1,7 +1,7 @@
 import type { Doc } from "./doc";
 
 /** Order of the groups; any other folder in `src/docs` comes after these. */
-const groupOrder = ["foundations", "brand", "actions", "forms", "navigation", "data", "feedback", "overlays", "layout"];
+const groupOrder = ["foundations", "brand", "text", "actions", "forms", "navigation", "data", "feedback", "overlays", "layout"];
 
 export interface RegistryItem {
   name: string;

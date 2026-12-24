@@ -1,0 +1,16 @@
+{
+  "name": "rolling-number",
+  "type": "registry:ui",
+  "title": "Rolling number",
+  "description": "A figure that rolls to its new value when a total changes.",
+  "dependencies": [
+    "@number-flow/react@^0.6.2"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils"
+  ],
+  "files": [
+    "src/ui/rolling-number.tsx"
+  ]
+}

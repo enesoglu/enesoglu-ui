@@ -26,6 +26,25 @@
       ]
     },
     {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message in the page, for information or a problem, with an action and a closing cross.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/alert.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-header",
       "type": "registry:file",
       "title": "App header",
@@ -119,6 +138,45 @@
       ]
     },
     {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Code, a command or a log with a copy button, and a word of code inside a sentence.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/copy-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/code-block.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies a value and says in its own place that it did, or could not.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/button",
+        "@enesoglu/icon-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/copy-button.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -155,6 +213,42 @@
           "path": "src/ui/dot.tsx",
           "type": "registry:ui",
           "target": "src/ui/dot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "What a list or a page shows when there is nothing in it, with the one thing to do.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "error-state",
+      "type": "registry:ui",
+      "title": "Error state",
+      "description": "Stands in for content that failed to load, with a retry, or for a page that does not exist.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/button",
+        "@enesoglu/empty-state"
+      ],
+      "files": [
+        {
+          "path": "src/ui/error-state.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/error-state.tsx"
         }
       ]
     },
@@ -197,6 +291,23 @@
       ]
     },
     {
+      "name": "heading",
+      "type": "registry:ui",
+      "title": "Heading",
+      "description": "Headlines in five sizes, with the level of the outline set apart from the size.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/heading.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/heading.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-button",
       "type": "registry:ui",
       "title": "Icon button",
@@ -228,6 +339,65 @@
           "path": "src/brand/icon.tsx",
           "type": "registry:file",
           "target": "src/brand/icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-loading",
+      "type": "registry:ui",
+      "title": "Inline loading",
+      "description": "One line that follows an action: working, done or failed.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/inline-loading.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/inline-loading.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Keys",
+      "description": "Keys to press, with the names of a Mac or of other computers.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "link-list",
+      "type": "registry:ui",
+      "title": "Link list",
+      "description": "Places to go, as rows or in one line for a footer.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/link-list.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/link-list.tsx"
         }
       ]
     },
@@ -293,6 +463,26 @@
       ]
     },
     {
+      "name": "rolling-number",
+      "type": "registry:ui",
+      "title": "Rolling number",
+      "description": "A figure that rolls to its new value when a total changes.",
+      "dependencies": [
+        "@number-flow/react@^0.6.2"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/rolling-number.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/rolling-number.tsx"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
@@ -335,6 +525,43 @@
           "path": "src/ui/sheet.tsx",
           "type": "registry:ui",
           "target": "src/ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Still lines in the shape of text, rows, a table or a picture that is loading.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "The hopping dot while something loads, alone, before words or as the full stop of a headline.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/spinner.tsx"
         }
       ]
     },
@@ -432,6 +659,28 @@
           "path": "src/ui/text-field.tsx",
           "type": "registry:ui",
           "target": "src/ui/text-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text and prose",
+      "description": "Words in three sizes and tones, and the look of plain HTML such as an article from Markdown.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/text.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/text.tsx"
+        },
+        {
+          "path": "src/ui/prose.css",
+          "type": "registry:ui",
+          "target": "src/ui/prose.css"
         }
       ]
     },

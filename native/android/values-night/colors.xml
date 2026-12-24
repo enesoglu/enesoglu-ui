@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from tokens/tokens.json. Do not edit directly. -->
+<resources>
+  <color name="ink">#ffffff</color>
+  <color name="paper">#0e0e0e</color>
+  <color name="fixed">#787878</color>
+  <color name="quiet">#a3a3a3</color>
+  <color name="line">#303030</color>
+  <color name="edge">#787878</color>
+  <color name="error">#ff6b78</color>
+  <color name="rolla_accent">#1747ff</color>
+  <color name="rolla_on_accent">#ffffff</color>
+  <color name="rolla_accent_text">#5478ff</color>
+  <color name="rolla_partner">#ffc71f</color>
+  <color name="receipt_accent">#008748</color>
+  <color name="receipt_on_accent">#ffffff</color>
+  <color name="receipt_accent_text">#00b35f</color>
+  <color name="qr_accent">#d61f34</color>
+  <color name="qr_on_accent">#ffffff</color>
+  <color name="qr_accent_text">#f2495a</color>
+  <color name="cv_accent">#8021ff</color>
+  <color name="cv_on_accent">#ffffff</color>
+  <color name="cv_accent_text">#a366ff</color>
+  <color name="relay_accent">#0b5cad</color>
+  <color name="relay_on_accent">#ffffff</color>
+  <color name="relay_accent_text">#5ba3ee</color>
+  <color name="relay_partner">#ee6530</color>
+</resources>

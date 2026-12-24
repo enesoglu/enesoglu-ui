@@ -26,6 +26,25 @@
       ]
     },
     {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message in the page, for information or a problem, with an action and a closing cross.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/alert.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-header",
       "type": "registry:file",
       "title": "App header",

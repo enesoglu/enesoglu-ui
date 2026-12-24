@@ -1,0 +1,14 @@
+{
+  "name": "table",
+  "type": "registry:ui",
+  "title": "Table",
+  "description": "Table parts with a caption, aligned figures, a foot and a first column that stays in view.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles"
+  ],
+  "files": [
+    "src/ui/table.tsx"
+  ]
+}

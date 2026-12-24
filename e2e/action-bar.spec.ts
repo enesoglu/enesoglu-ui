@@ -45,3 +45,16 @@ test("Escape closes the menu of the bar and leaves the choice", async ({ page })
   await expect(more).toBeFocused();
   await expect(example.getByRole("toolbar")).toBeVisible();
 });
+
+test("it passes under the header when its list scrolls away", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 500 });
+  await page.goto("/#/overlays/action-bar");
+  const bar = page.locator('[data-example="ManyActions"]').getByRole("toolbar");
+  await bar.evaluate((element) => window.scrollBy(0, element.getBoundingClientRect().top - 10));
+  const box = (await bar.boundingBox())!;
+  const covered = await page.evaluate(
+    ([x, y]) => document.elementFromPoint(x, y)?.closest("header") !== null,
+    [box.x + 30, box.y + 20],
+  );
+  expect(covered).toBe(true);
+});

@@ -97,7 +97,7 @@ function Bar({
         if (event.key === "Escape" && !event.defaultPrevented) onClear();
       }}
       className={cn(
-        "sticky bottom-[max(1rem,env(safe-area-inset-bottom))] z-sticky mx-auto mt-4 w-fit max-w-full max-sm:w-full",
+        "sticky bottom-[max(1rem,env(safe-area-inset-bottom))] z-1 mx-auto mt-4 w-fit max-w-full max-sm:w-full",
         "flex flex-wrap items-center rounded-control border-2 border-ink bg-paper p-1.5 text-ink",
         "motion-safe:transition-[translate,opacity] motion-safe:duration-row motion-safe:ease-brand",
         "motion-safe:starting:translate-y-4 motion-safe:starting:opacity-0",

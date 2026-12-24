@@ -9,6 +9,6 @@ describe("address logo data", () => {
   it("is up to date with src/brand/logo/*.svg", () => {
     const generated = renderData();
     const committed = readFileSync(resolve(root, "src/brand/address-logo-data.ts"), "utf8");
-    expect(committed).toBe(generated);
+    expect(committed.replaceAll("\r\n", "\n")).toBe(generated);
   });
 });

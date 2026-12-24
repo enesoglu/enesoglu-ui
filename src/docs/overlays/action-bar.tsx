@@ -69,6 +69,7 @@ function ManyActions() {
 export default {
   use: "The same action on several rows of a list. For one row, use a menu in that row.",
   examples: { Default, ManyActions },
+  preview: ManyActions,
   wide: true,
   keys: [
     ["Tab", "Goes to the bar, once"],

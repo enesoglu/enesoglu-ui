@@ -1,0 +1,15 @@
+{
+  "name": "code-block",
+  "type": "registry:ui",
+  "title": "Code block",
+  "description": "Code, a command or a log with a copy button, and a word of code inside a sentence.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/copy-button"
+  ],
+  "files": [
+    "src/ui/code-block.tsx"
+  ]
+}

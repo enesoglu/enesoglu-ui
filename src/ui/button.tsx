@@ -1,22 +1,23 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ComponentProps } from "react";
 import { cn } from "../lib/utils";
 
 /**
  * The one primary button of a screen is the app colour with a white 700
  * label, radius 14 px, 52 px high (60 px on phones). Secondary is outlined,
  * quiet is plain text, destructive is outlined in the error colour. When
- * busy, the label gives way to the hopping dot: 500 ms a hop.
+ * busy, the label gives way to the hopping dot: 500 ms a hop. A busy button
+ * keeps its colour and keyboard focus and ignores presses.
+ *
+ * `type` defaults to `button`: pass `type="submit"` or `type="reset"` in a form.
  */
 
 export type ButtonKind = "primary" | "secondary" | "quiet" | "destructive";
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends ComponentProps<"button"> {
   /** Visual weight. One primary button per screen. */
   kind?: ButtonKind;
   /** Swaps the label for the hopping dot and blocks presses. */
   busy?: boolean;
-  /** Let the label decide; the busy dot wins while busy. */
-  children?: ReactNode;
 }
 
 const label = "text-[17px] font-bold";
@@ -35,17 +36,26 @@ export function Button({
   children,
   disabled,
   type = "button",
+  onClick,
   ...rest
 }: ButtonProps) {
   return (
     <button
       type={type}
-      disabled={disabled || busy}
+      // not `disabled` while busy: that would dim it and drop keyboard focus
+      disabled={disabled && !busy}
+      aria-disabled={busy || undefined}
       aria-busy={busy || undefined}
+      onClick={(event) => {
+        // also stops a submit, including Enter in a field of the same form
+        if (busy) event.preventDefault();
+        else onClick?.(event);
+      }}
       className={cn(
         label,
-        "inline-flex h-15 cursor-pointer items-center justify-center gap-2 rounded-control px-6 md:h-13",
+        "inline-flex h-15 items-center justify-center gap-2 rounded-control px-6 md:h-13",
         kind !== "quiet" && "min-w-45",
+        busy ? "cursor-default" : "cursor-pointer",
         "outline-none focus-visible:outline-3 focus-visible:outline-offset-2",
         "transition-transform duration-120 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-safe:active:scale-[0.97]",
         "disabled:pointer-events-none disabled:opacity-40",

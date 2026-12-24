@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { createRef } from "react";
+import { describe, expect, it, vi } from "vitest";
 import { Button } from "../src/ui/button";
 import { Checkbox } from "../src/ui/checkbox";
 import { Dialog } from "../src/ui/dialog";
@@ -28,28 +29,39 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: "Sil" }).className).not.toContain("bg-accent ");
   });
 
-  it("swaps the label for the hopping dot while busy", () => {
-    render(<Button busy>Kaydet</Button>);
+  it("swaps the label for the hopping dot while busy and ignores presses", async () => {
+    const onClick = vi.fn();
+    render(
+      <Button busy disabled onClick={onClick}>
+        Kaydet
+      </Button>,
+    );
     const button = screen.getByRole("button", { name: "Kaydet" });
     expect(button).toHaveAttribute("aria-busy", "true");
-    expect(button).toBeDisabled();
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button).not.toBeDisabled();
+    await userEvent.click(button);
+    expect(onClick).not.toHaveBeenCalled();
     expect(screen.getByText("Kaydet")).toHaveClass("sr-only");
     expect(button.querySelector(".enesoglu-hop")).toBeInTheDocument();
   });
 
-  it("rests at 40 % when disabled", () => {
-    render(<Button disabled>Kaydet</Button>);
-    expect(screen.getByRole("button")).toBeDisabled();
-    expect(screen.getByRole("button").className).toContain("opacity-40");
+  it("passes its ref and disabled on to the element", () => {
+    const ref = createRef<HTMLButtonElement>();
+    render(
+      <Button ref={ref} disabled>
+        Kaydet
+      </Button>,
+    );
+    expect(ref.current).toBe(screen.getByRole("button"));
+    expect(ref.current).toBeDisabled();
   });
 });
 
 describe("IconButton", () => {
-  it("is a square quiet button by default", () => {
+  it("is a named button that does not submit by default", () => {
     render(<IconButton aria-label="Ekle">+</IconButton>);
-    const button = screen.getByRole("button", { name: "Ekle" });
-    expect(button.className).toContain("size-15");
-    expect(button.className).toContain("rounded-control");
+    expect(screen.getByRole("button", { name: "Ekle" })).toHaveAttribute("type", "button");
   });
 });
 
@@ -63,12 +75,31 @@ describe("TextField", () => {
     expect(input).toHaveAccessibleDescription("Size ulaşmamız için.");
   });
 
-  it("turns the border to the error colour and speaks the error", () => {
+  it("marks the field invalid and speaks the error", () => {
     render(<TextField id="eposta" label="E-posta" error="Bu e-posta yazılmış." />);
     const input = screen.getByLabelText("E-posta");
     expect(input).toHaveAccessibleDescription("Bu e-posta yazılmış.");
     expect(input).toHaveAttribute("aria-invalid", "true");
-    expect(input.className).toContain("border-error");
+    expect(input).toHaveAttribute("data-invalid");
+  });
+
+  it.each([false, null, ""])("stays valid and keeps its hint when error is %j", (error) => {
+    render(<TextField label="Ad" hint="Kısa tut." error={error} />);
+    const input = screen.getByLabelText("Ad");
+    expect(input).not.toHaveAttribute("aria-invalid");
+    expect(input).not.toHaveAttribute("data-invalid");
+    expect(input).toHaveAccessibleDescription("Kısa tut.");
+  });
+
+  it("keeps the caller's description beside the hint", () => {
+    render(
+      <>
+        <p id="extra">En çok 20 harf.</p>
+        <TextField label="Ad" hint="Kısa tut." aria-describedby="extra" />
+      </>,
+    );
+    expect(screen.getByLabelText("Ad")).toHaveAccessibleDescription(/En çok 20 harf\./);
+    expect(screen.getByLabelText("Ad")).toHaveAccessibleDescription(/Kısa tut\./);
   });
 
   it("takes typing", async () => {
@@ -84,6 +115,12 @@ describe("Textarea", () => {
     const field = screen.getByLabelText("Not");
     expect(field.tagName).toBe("TEXTAREA");
     expect(field).toHaveAccessibleDescription("Kısa tut.");
+  });
+
+  it.each([false, null, ""])("stays valid and keeps its hint when error is %j", (error) => {
+    render(<Textarea label="Not" hint="Kısa tut." error={error} />);
+    expect(screen.getByLabelText("Not")).not.toHaveAttribute("aria-invalid");
+    expect(screen.getByLabelText("Not")).toHaveAccessibleDescription("Kısa tut.");
   });
 });
 
@@ -106,6 +143,16 @@ describe("Select", () => {
     await userEvent.click(await screen.findByRole("option", { name: "Şubat" }));
     expect(trigger).toHaveTextContent("Şubat");
   });
+
+  it("is named by its label without an id and shows its error", () => {
+    const ref = createRef<HTMLButtonElement>();
+    render(<Select ref={ref} label="Ay" hint="İpucu" error="Bir ay seç." disabled options={[]} />);
+    const trigger = screen.getByRole("combobox", { name: "Ay" });
+    expect(ref.current).toBe(trigger);
+    expect(trigger).toBeDisabled();
+    expect(trigger).toHaveAttribute("aria-invalid", "true");
+    expect(trigger).toHaveAccessibleDescription("Bir ay seç.");
+  });
 });
 
 describe("Checkbox", () => {
@@ -117,6 +164,11 @@ describe("Checkbox", () => {
     expect(box).toHaveAttribute("aria-checked", "true");
     await userEvent.click(screen.getByText("Bana haber gönder"));
     expect(box).toHaveAttribute("aria-checked", "false");
+  });
+
+  it("takes its name from aria-label when there are no words", () => {
+    render(<Checkbox aria-label="Satırı seç" />);
+    expect(screen.getByRole("checkbox", { name: "Satırı seç" })).toBeInTheDocument();
   });
 
   it("carries a name for forms", () => {
@@ -180,13 +232,12 @@ describe("Status", () => {
   it("pairs an accent dot with words", () => {
     render(<Status kind="ok">Kaydedildi</Status>);
     expect(screen.getByText("Kaydedildi")).toBeInTheDocument();
-    expect(screen.getByText("Kaydedildi").className).toContain("text-ink");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("pairs an alert with error words", () => {
     render(<Status kind="error">Bağlantı koptu</Status>);
-    const status = screen.getByText("Bağlantı koptu");
-    expect(status.className).toContain("text-error");
+    expect(screen.getByRole("alert")).toHaveTextContent("Bağlantı koptu");
   });
 });
 

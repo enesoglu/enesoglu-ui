@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ComponentProps } from "react";
 import { cn } from "../lib/utils";
 
 /**
@@ -9,14 +9,13 @@ import { cn } from "../lib/utils";
 
 import type { ButtonKind } from "./button";
 
-export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface IconButtonProps extends ComponentProps<"button"> {
   /** Visual weight, as the button. */
   kind?: ButtonKind;
-  children?: ReactNode;
 }
 
 const kinds: Record<ButtonKind, string> = {
-  primary: "bg-accent text-on-accent focus-visible:outline-paper",
+  primary: "bg-accent text-on-accent focus-visible:outline-ink",
   secondary: "border-2 border-ink bg-paper text-ink focus-visible:outline-ink",
   quiet: "bg-transparent text-ink focus-visible:outline-ink",
   destructive: "border-2 border-error bg-paper text-error focus-visible:outline-ink",

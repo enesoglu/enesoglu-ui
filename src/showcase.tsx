@@ -107,6 +107,7 @@ function ExtraColumn({ app }: { app: AppName }) {
           id={`${app}-language`}
           label="Language"
           placeholder="Choose"
+          data-app={app}
           options={[
             { value: "en", label: "English" },
             { value: "tr", label: "Türkçe" },
@@ -133,6 +134,7 @@ function ExtraColumn({ app }: { app: AppName }) {
         <Dialog
           trigger={<Button kind="secondary">Delete item</Button>}
           title="Delete this item?"
+          data-app={app}
           description="This cannot be undone."
         >
           <Button kind="destructive">Delete</Button>
@@ -144,10 +146,9 @@ function ExtraColumn({ app }: { app: AppName }) {
           trigger={<Button kind="secondary">Filter</Button>}
           title="Filter"
           description="Narrow the list."
+          data-app={app}
         >
-          <div data-app={app} className="contents">
-            <SheetClose kind="primary">Apply</SheetClose>
-          </div>
+          <SheetClose kind="primary">Apply</SheetClose>
           <SheetClose>Cancel</SheetClose>
         </Sheet>
       </Part>

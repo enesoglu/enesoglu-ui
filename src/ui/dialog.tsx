@@ -24,6 +24,8 @@ export interface DialogProps {
   open?: boolean;
   /** Called when the dialog opens or closes. */
   onOpenChange?: (open: boolean) => void;
+  /** App colour of the window, which is mounted outside the page's `data-app`. */
+  "data-app"?: string;
   className?: string;
 }
 
@@ -42,6 +44,7 @@ export function Dialog({
   open,
   onOpenChange,
   className,
+  "data-app": app,
 }: DialogProps) {
   return (
     <BaseDialog.Root open={open} onOpenChange={onOpenChange}>
@@ -55,7 +58,7 @@ export function Dialog({
           )}
         />
         <BaseDialog.Viewport className="fixed inset-0 grid place-items-center overflow-y-auto p-4">
-          <BaseDialog.Popup className={cn(dialogWindow, className)}>
+          <BaseDialog.Popup data-app={app} className={cn(dialogWindow, className)}>
             <BaseDialog.Title className="text-[28px]/[1.15] font-extrabold text-ink">
               {title}
             </BaseDialog.Title>

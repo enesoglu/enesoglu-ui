@@ -22,6 +22,8 @@ export interface SheetProps {
   open?: boolean;
   /** Called when the sheet opens or closes. */
   onOpenChange?: (open: boolean) => void;
+  /** App colour of the window, which is mounted outside the page's `data-app`. */
+  "data-app"?: string;
   className?: string;
 }
 
@@ -39,6 +41,7 @@ export function Sheet({
   open,
   onOpenChange,
   className,
+  "data-app": app,
 }: SheetProps) {
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange}>
@@ -53,6 +56,7 @@ export function Sheet({
         />
         <Drawer.Viewport className="fixed inset-0 grid items-end overflow-y-auto">
           <Drawer.Popup
+            data-app={app}
             className={cn(
               panel,
               "mx-auto mb-0 motion-safe:data-[starting-style]:translate-y-full",

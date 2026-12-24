@@ -28,6 +28,8 @@ export interface TabsProps {
   onValueChange?: (value: string) => void;
   /** Tabs in a row, or stacked in a column. */
   orientation?: "horizontal" | "vertical";
+  /** Name of the tab list for screen readers; give each list on a page its own. */
+  "aria-label"?: string;
   className?: string;
 }
 
@@ -37,6 +39,7 @@ export function Tabs({
   defaultValue,
   onValueChange,
   orientation = "horizontal",
+  "aria-label": listLabel = "Tabs",
   className,
 }: TabsProps) {
   const initial = defaultValue ?? items[0]?.value;
@@ -49,7 +52,7 @@ export function Tabs({
       className={className}
     >
       <BaseTabs.List
-        aria-label="Tabs"
+        aria-label={listLabel}
         className={cn(
           "flex items-center",
           orientation === "vertical"

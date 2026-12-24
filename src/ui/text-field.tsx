@@ -1,5 +1,5 @@
 import { Field } from "@base-ui/react/field";
-import type { InputHTMLAttributes, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../lib/utils";
 
 /**
@@ -9,7 +9,7 @@ import { cn } from "../lib/utils";
  * `ink`; on error, 3 px `error`. A closed setting shows its current value.
  */
 
-export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "className"> {
+export interface TextFieldProps extends Omit<ComponentProps<"input">, "className"> {
   /** Label above the box, 14 px medium. */
   label?: ReactNode;
   /** Helper words below the box, 14 px quiet. */
@@ -20,8 +20,9 @@ export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
 }
 
 export function TextField({ label, hint, error, className, id, ...rest }: TextFieldProps) {
+  const hasError = Boolean(error);
   return (
-    <Field.Root invalid={error !== undefined} className={cn("grid w-full", className)}>
+    <Field.Root invalid={hasError} className={cn("grid w-full", className)}>
       {label && (
         <Field.Label htmlFor={id} className="mb-2 text-sm font-medium text-ink">
           {label}
@@ -34,13 +35,14 @@ export function TextField({ label, hint, error, className, id, ...rest }: TextFi
           "placeholder:text-quiet md:h-13",
           "outline-none focus:border-[3px] focus:border-ink",
           "data-[invalid]:border-[3px] data-[invalid]:border-error",
+          "disabled:cursor-not-allowed disabled:opacity-40",
         )}
         {...rest}
       />
-      {hint && error === undefined && (
+      {hint && !hasError && (
         <Field.Description className="mt-1 text-sm text-quiet">{hint}</Field.Description>
       )}
-      {error && (
+      {hasError && (
         <Field.Error match={true} className="mt-1 text-sm text-error">
           {error}
         </Field.Error>

@@ -1,5 +1,5 @@
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../lib/utils";
 
 /**
@@ -8,36 +8,14 @@ import { cn } from "../lib/utils";
  * border with an `edge` dot at the left. The dot takes 220 ms to cross.
  */
 
-export interface SwitchProps {
+export interface SwitchProps
+  extends Omit<ComponentProps<typeof BaseSwitch.Root>, "children" | "className" | "render"> {
   /** Words beside the pill; the whole row is the hit area. */
   label?: ReactNode;
-  /** On state, controlled. */
-  checked?: boolean;
-  /** Starting state. */
-  defaultChecked?: boolean;
-  /** Called on every change. */
-  onCheckedChange?: (checked: boolean) => void;
-  /** When the switch stands for a setting in a form. */
-  name?: string;
-  /** Off the page: 40 % and no pointer. */
-  disabled?: boolean;
-  /** Name for screen readers when there is no visible label. */
-  "aria-label"?: string;
-  id?: string;
   className?: string;
 }
 
-export function Switch({
-  label,
-  checked,
-  defaultChecked,
-  onCheckedChange,
-  name,
-  disabled,
-  "aria-label": ariaLabel,
-  id,
-  className,
-}: SwitchProps) {
+export function Switch({ label, id, disabled, className, ...rest }: SwitchProps) {
   return (
     <label
       htmlFor={id}
@@ -48,13 +26,9 @@ export function Switch({
       )}
     >
       <BaseSwitch.Root
+        {...rest}
         id={id}
-        name={name}
-        checked={checked}
-        defaultChecked={defaultChecked}
-        onCheckedChange={onCheckedChange}
         disabled={disabled}
-        aria-label={ariaLabel}
         className={cn(
           "inline-flex w-14 shrink-0 items-center rounded-full border-2 bg-paper",
           "outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink",

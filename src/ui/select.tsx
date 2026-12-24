@@ -1,5 +1,5 @@
 import { Select as BaseSelect } from "@base-ui/react/select";
-import type { ReactNode } from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 import { Icon } from "../brand/icon";
 import { cn } from "../lib/utils";
 
@@ -17,13 +17,22 @@ export interface SelectOption {
   value: string;
 }
 
-export interface SelectProps {
+type RootProps = BaseSelect.Root.Props<string>;
+
+export interface SelectProps
+  extends Omit<ComponentProps<"button">, "value" | "defaultValue" | "children" | "className" | "name" | "disabled" | "form">,
+    Pick<
+      RootProps,
+      "name" | "disabled" | "required" | "form" | "readOnly" | "inputRef" | "autoComplete" | "open" | "defaultOpen" | "onOpenChange"
+    > {
   /** Options to pick from. */
   options: SelectOption[];
   /** Label above the box, 14 px medium. */
   label?: ReactNode;
   /** Helper words below the box, 14 px quiet. */
   hint?: ReactNode;
+  /** Error words below the box; also turns the border to the error colour. */
+  error?: ReactNode;
   /** Controlled value. */
   value?: string | null;
   /** Starting value. */
@@ -32,7 +41,8 @@ export interface SelectProps {
   onValueChange?: (value: string) => void;
   /** Words shown when nothing is picked yet. */
   placeholder?: string;
-  id?: string;
+  /** App colour of the open list, which is mounted outside the page's `data-app`. */
+  "data-app"?: string;
   className?: string;
 }
 
@@ -40,31 +50,65 @@ export function Select({
   options,
   label,
   hint,
+  error,
   value,
   defaultValue,
   onValueChange,
   placeholder,
+  name,
+  disabled,
+  required,
+  form,
+  readOnly,
+  inputRef,
+  autoComplete,
+  open,
+  defaultOpen,
+  onOpenChange,
   id,
   className,
+  "data-app": app,
+  "aria-describedby": describedBy,
+  ...trigger
 }: SelectProps) {
+  const fallbackId = useId();
+  const boxId = id ?? fallbackId;
+  const descriptionId = useId();
+  const hasError = Boolean(error);
+  const words = hasError ? error : hint;
   return (
     <div className={cn("grid w-full gap-1.5", className)}>
       {label && (
-        <label htmlFor={id} className="text-sm font-medium text-ink">
+        <label htmlFor={boxId} className="text-sm font-medium text-ink">
           {label}
         </label>
       )}
       <BaseSelect.Root
-        id={id}
+        id={boxId}
         items={options}
         value={value}
         defaultValue={defaultValue}
         onValueChange={onValueChange === undefined ? undefined : (next) => onValueChange(next ?? "")}
+        name={name}
+        disabled={disabled}
+        required={required}
+        form={form}
+        readOnly={readOnly}
+        inputRef={inputRef}
+        autoComplete={autoComplete}
+        open={open}
+        defaultOpen={defaultOpen}
+        onOpenChange={onOpenChange}
       >
         <BaseSelect.Trigger
+          {...trigger}
+          aria-describedby={cn(describedBy, words && descriptionId) || undefined}
+          aria-invalid={hasError || undefined}
           className={cn(
             "flex h-15 cursor-pointer items-center justify-between gap-4 rounded-control border-2 border-edge bg-paper px-4 md:h-13",
             "text-base text-ink outline-none focus:border-[3px] focus:border-ink data-[popup-open]:border-[3px] data-[popup-open]:border-ink",
+            "aria-invalid:border-[3px] aria-invalid:border-error",
+            "disabled:cursor-not-allowed disabled:opacity-40",
           )}
         >
           <BaseSelect.Value
@@ -78,6 +122,7 @@ export function Select({
         <BaseSelect.Portal>
           <BaseSelect.Positioner align="start" sideOffset={6} className="z-50 outline-none">
             <BaseSelect.Popup
+              data-app={app}
               className={cn(
                 "max-h-72 min-w-(--trigger-width) overflow-auto rounded-control border border-line bg-paper p-1.5",
                 "text-base text-ink outline-none",
@@ -103,7 +148,11 @@ export function Select({
           </BaseSelect.Positioner>
         </BaseSelect.Portal>
       </BaseSelect.Root>
-      {hint && <p className="text-sm text-quiet">{hint}</p>}
+      {words && (
+        <p id={descriptionId} className={cn("text-sm", hasError ? "text-error" : "text-quiet")}>
+          {words}
+        </p>
+      )}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { Radio as BaseRadio } from "@base-ui/react/radio";
-import { RadioGroup } from "@base-ui/react/radio-group";import type { ReactNode } from "react";
+import { RadioGroup } from "@base-ui/react/radio-group";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../lib/utils";
 
 /**
@@ -16,46 +17,31 @@ export interface RadioOption {
   disabled?: boolean;
 }
 
-export interface RadioProps {
+export interface RadioProps
+  extends Omit<
+    ComponentProps<typeof RadioGroup<string>>,
+    "children" | "className" | "render" | "onValueChange"
+  > {
   /** The choices, one per row. */
   options: RadioOption[];
-  /** Group label for screen readers. */
-  "aria-label"?: string;
-  /** Controlled value of the picked choice. */
-  value?: string;
-  /** Starting value. */
-  defaultValue?: string;
   /** Called with the picked value. */
   onValueChange?: (value: string) => void;
-  /** Group name when the setting belongs to a form. */
-  name?: string;
   className?: string;
 }
 
-export function Radio({
-  options,
-  value,
-  defaultValue,
-  onValueChange,
-  name,
-  className,
-  ...group
-}: RadioProps) {
+export function Radio({ options, className, disabled, ...group }: RadioProps) {
   return (
     <RadioGroup
-      value={value}
-      defaultValue={defaultValue}
-      onValueChange={onValueChange}
-      name={name}
-      className={cn("grid gap-3", className)}
       {...group}
+      disabled={disabled}
+      className={cn("grid gap-3", className)}
     >
       {options.map((option) => (
         <label
           key={option.value}
           className={cn(
             "flex min-h-11 cursor-pointer items-center gap-3",
-            option.disabled && "pointer-events-none opacity-40",
+            (disabled || option.disabled) && "pointer-events-none opacity-40",
           )}
         >
           <BaseRadio.Root

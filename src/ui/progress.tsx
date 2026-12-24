@@ -9,7 +9,7 @@ import { cn } from "../lib/utils";
 export interface ProgressProps {
   /** How much is done, 0 to 100. */
   value: number;
-  /** Words for screen readers; shows while the bar fills. */
+  /** Name of the bar for screen readers: what is filling. */
   "aria-label"?: string;
   className?: string;
 }

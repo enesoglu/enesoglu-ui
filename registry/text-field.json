@@ -1,0 +1,15 @@
+{
+  "name": "text-field",
+  "type": "registry:ui",
+  "title": "Text field",
+  "description": "Labelled single-line field with hint and error.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/field"
+  ],
+  "files": [
+    "src/ui/text-field.tsx"
+  ]
+}

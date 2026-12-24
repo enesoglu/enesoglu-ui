@@ -1,0 +1,15 @@
+{
+  "name": "form",
+  "type": "registry:ui",
+  "title": "Form",
+  "description": "Checks its fields, shows their errors and waits for the answer.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/icon",
+    "@enesoglu/styles",
+    "@enesoglu/utils"
+  ],
+  "files": [
+    "src/ui/form.tsx"
+  ]
+}

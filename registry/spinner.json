@@ -1,0 +1,14 @@
+{
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "The hopping dot while something loads, alone, before words or as the full stop of a headline.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/dot"
+  ],
+  "files": [
+    "src/ui/spinner.tsx"
+  ]
+}

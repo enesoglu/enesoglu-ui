@@ -1,0 +1,15 @@
+{
+  "name": "status",
+  "type": "registry:ui",
+  "title": "Status line",
+  "description": "Status line with a dot or an alert and its words.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/icon",
+    "@enesoglu/dot"
+  ],
+  "files": [
+    "src/ui/status.tsx"
+  ]
+}

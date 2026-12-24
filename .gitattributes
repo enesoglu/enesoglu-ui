@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+
+# Assembled from registry/*.json. Two branches that both add an item merge without a
+# conflict; run `npm run registry:assemble` after the merge, a test fails until you do.
+registry.json merge=union

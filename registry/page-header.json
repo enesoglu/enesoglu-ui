@@ -1,0 +1,19 @@
+{
+  "name": "page-header",
+  "type": "registry:ui",
+  "title": "Page header",
+  "description": "The head of a page: large title, one quiet line, actions and the way back.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/icon",
+    "@enesoglu/heading"
+  ],
+  "files": [
+    "src/ui/page-header.tsx"
+  ]
+}

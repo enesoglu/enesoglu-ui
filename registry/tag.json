@@ -1,0 +1,14 @@
+{
+  "name": "tag",
+  "type": "registry:ui",
+  "title": "Tag",
+  "description": "Outlined short word, with a cross when it can be taken away.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/close-button"
+  ],
+  "files": [
+    "src/ui/tag.tsx"
+  ]
+}

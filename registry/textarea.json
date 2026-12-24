@@ -1,0 +1,15 @@
+{
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "Labelled multiline field with hint and error.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/field"
+  ],
+  "files": [
+    "src/ui/textarea.tsx"
+  ]
+}

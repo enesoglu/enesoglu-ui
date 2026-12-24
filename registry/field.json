@@ -1,0 +1,13 @@
+{
+  "name": "field",
+  "type": "registry:ui",
+  "title": "Field",
+  "description": "Label, hint and error around any control.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils"
+  ],
+  "files": [
+    "src/ui/field.tsx"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "nav-list",
+  "type": "registry:ui",
+  "title": "Nav list",
+  "description": "The places of one app as rows of quiet words, with groups, icons, counts and a folding group.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/icon",
+    "@enesoglu/dot"
+  ],
+  "files": [
+    "src/ui/nav-list.tsx"
+  ]
+}

@@ -18,8 +18,38 @@
   --color-relay: #02205c;
   --color-relay-partner: #ee6530;
 
+  --radius-mark: 0.4375rem;
+  --radius-item: 0.625rem;
   --radius-control: 0.875rem;
+  --radius-window: 1.5rem;
   --ease-brand: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-wide: cubic-bezier(0.6, 0, 0.2, 1);
+
+  /* duration-*, z-* and the sizes of h-*, min-h-* and size-* */
+  --transition-duration-press: 120ms;
+  --transition-duration-dot: 220ms;
+  --transition-duration-row: 280ms;
+  --transition-duration-figures: 420ms;
+  --transition-duration-hop: 500ms;
+  --transition-duration-wide: 520ms;
+  --z-index-sticky: 10;
+  --z-index-window: 40;
+  --z-index-popup: 50;
+  --z-index-toast: 60;
+  --spacing-target: 2.75rem;
+  --spacing-row: 3.5rem;
+  --spacing-row-tall: 5.25rem;
+}
+
+/* Controls are higher on phones. */
+:root {
+  --control-height: 3.75rem;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --control-height: 3.25rem;
+  }
 }
 
 [data-theme='dark'] {
@@ -39,6 +69,13 @@
   --color-on-accent: var(--app-on-accent, var(--color-paper));
   --color-accent-partner: var(--app-partner, #ffffff);
   --color-accent-text: var(--app-accent-text, var(--color-ink));
+  --spacing-control: var(--control-height);
+
+  /* Charts: one value in the app colour, everything else in the greys of the page. */
+  --color-chart-value: var(--app-accent-text, var(--color-ink));
+  --color-chart-compare: var(--color-quiet);
+  --color-chart-rest: var(--color-line);
+  --color-chart-grid: var(--color-line);
 }
 
 [data-app='rolla'] {

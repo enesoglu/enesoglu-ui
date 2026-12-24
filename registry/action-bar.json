@@ -1,0 +1,20 @@
+{
+  "name": "action-bar",
+  "type": "registry:ui",
+  "title": "Action bar",
+  "description": "Bar with the actions for the chosen rows of a list. It sticks to the bottom and announces the count.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/icon",
+    "@enesoglu/button",
+    "@enesoglu/close-button",
+    "@enesoglu/menu"
+  ],
+  "files": [
+    "src/ui/action-bar.tsx"
+  ]
+}

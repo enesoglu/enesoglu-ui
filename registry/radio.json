@@ -1,0 +1,19 @@
+{
+  "name": "radio",
+  "type": "registry:ui",
+  "title": "Radio",
+  "description": "Radio group with a dot in the app colour.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/dot",
+    "@enesoglu/field"
+  ],
+  "files": [
+    "src/ui/radio.tsx"
+  ]
+}

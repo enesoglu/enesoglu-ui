@@ -1,5 +1,13 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type { ReactElement, ReactNode } from "react";
+import {
+  windowActions,
+  windowBackdrop,
+  windowSurface,
+  windowText,
+  windowTitle,
+  windowViewport,
+} from "../lib/styles";
 import { cn } from "../lib/utils";
 import { Button, type ButtonProps } from "./button";
 
@@ -29,13 +37,6 @@ export interface DialogProps {
   className?: string;
 }
 
-const dialogWindow = cn(
-  "w-full max-w-120 rounded-3xl bg-paper p-8 text-ink dark:border dark:border-line",
-  "transition-[opacity,transform] duration-280 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
-  "motion-safe:data-[starting-style]:translate-y-2 motion-safe:data-[starting-style]:opacity-0",
-  "motion-safe:data-[ending-style]:translate-y-2 motion-safe:data-[ending-style]:opacity-0",
-);
-
 export function Dialog({
   trigger,
   title,
@@ -50,24 +51,16 @@ export function Dialog({
     <BaseDialog.Root open={open} onOpenChange={onOpenChange}>
       {trigger !== undefined && <BaseDialog.Trigger render={trigger} />}
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop
-          className={cn(
-            "fixed inset-0 bg-black/50 dark:bg-black/70",
-            "transition-opacity duration-280 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
-            "motion-safe:data-[starting-style]:opacity-0 motion-safe:data-[ending-style]:opacity-0",
-          )}
-        />
-        <BaseDialog.Viewport className="fixed inset-0 grid place-items-center overflow-y-auto p-4">
-          <BaseDialog.Popup data-app={app} className={cn(dialogWindow, className)}>
-            <BaseDialog.Title className="text-[28px]/[1.15] font-extrabold text-ink">
-              {title}
-            </BaseDialog.Title>
+        <BaseDialog.Backdrop className={windowBackdrop} />
+        <BaseDialog.Viewport className={cn(windowViewport, "grid place-items-center p-4")}>
+          <BaseDialog.Popup data-app={app} className={cn(windowSurface, "max-w-120", className)}>
+            <BaseDialog.Title className={windowTitle}>{title}</BaseDialog.Title>
             {description && (
-              <BaseDialog.Description className="mt-4 text-base text-quiet">
+              <BaseDialog.Description className={windowText}>
                 {description}
               </BaseDialog.Description>
             )}
-            {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+            {children && <div className={windowActions}>{children}</div>}
           </BaseDialog.Popup>
         </BaseDialog.Viewport>
       </BaseDialog.Portal>

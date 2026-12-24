@@ -1,0 +1,24 @@
+{
+  "name": "app-shell",
+  "type": "registry:ui",
+  "title": "App shell",
+  "description": "Everything around the page of one app: header with sections or a side list, a phone drawer and the skip link.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/icon",
+    "@enesoglu/dot",
+    "@enesoglu/app-shape",
+    "@enesoglu/theme-dot",
+    "@enesoglu/button",
+    "@enesoglu/drawer",
+    "@enesoglu/menu"
+  ],
+  "files": [
+    "src/ui/app-shell.tsx"
+  ]
+}

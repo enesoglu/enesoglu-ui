@@ -1,0 +1,17 @@
+{
+  "name": "theme-dot",
+  "type": "registry:file",
+  "title": "Theme dot",
+  "description": "System-owned theme switch: the theme comes from the device or the stored choice, and the new theme spreads from the dot. Apps never edit these files.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/motion",
+    "@enesoglu/utils",
+    "@enesoglu/styles"
+  ],
+  "files": [
+    "src/brand/theme-dot.tsx",
+    "src/brand/theme.ts",
+    "public/theme-init.js"
+  ]
+}

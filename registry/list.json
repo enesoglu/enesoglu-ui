@@ -1,0 +1,19 @@
+{
+  "name": "list",
+  "type": "registry:ui",
+  "title": "List",
+  "description": "Rows with a title, a state, a value and actions; a whole row can be one link or button.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/icon",
+    "@enesoglu/styles",
+    "@enesoglu/dot"
+  ],
+  "files": [
+    "src/ui/list.tsx"
+  ]
+}

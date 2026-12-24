@@ -1,0 +1,10 @@
+{
+  "name": "motion",
+  "type": "registry:file",
+  "title": "Motion",
+  "description": "System-owned motion presets and keyframes. Apps never edit these files.",
+  "files": [
+    "src/brand/motion.ts",
+    "src/brand/motion.css"
+  ]
+}

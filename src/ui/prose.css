@@ -1,0 +1,178 @@
+/* The look of plain HTML inside <Prose>. Every rule leaves elements with a
+   class alone, so a component between two paragraphs keeps its own look. */
+
+.enesoglu-prose > :first-child {
+  margin-block-start: 0;
+}
+
+.enesoglu-prose > :last-child {
+  margin-block-end: 0;
+}
+
+.enesoglu-prose :where(h1, h2, h3, h4):where(:not([class])) {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.enesoglu-prose :where(h1:not([class])) {
+  margin-block: 0 1.5rem;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.enesoglu-prose :where(h2:not([class])) {
+  margin-block: 3rem 1rem;
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.enesoglu-prose :where(h3:not([class])) {
+  margin-block: 2rem 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+}
+
+.enesoglu-prose :where(h4:not([class])) {
+  margin-block: 1.5rem 0.25rem;
+}
+
+.enesoglu-prose :where(p, ul, ol, dl, figure):where(:not([class])) {
+  margin-block: 1.25rem;
+}
+
+.enesoglu-prose :where(strong, b, dt):where(:not([class])) {
+  font-weight: 700;
+}
+
+/* Lists: the marker is a dot of the brand, or a bold figure. */
+.enesoglu-prose :where(ul, ol):where(:not([class])) {
+  padding-inline-start: 1.5rem;
+}
+
+.enesoglu-prose :where(ul:not([class])) {
+  list-style: disc;
+}
+
+.enesoglu-prose :where(ol:not([class])) {
+  list-style: decimal;
+}
+
+.enesoglu-prose :where(ol:not([class]) > li)::marker {
+  font-weight: 700;
+}
+
+.enesoglu-prose :where(li:not([class])) {
+  margin-block: 0.5rem;
+  padding-inline-start: 0.25rem;
+}
+
+.enesoglu-prose :where(li > p, li > ul, li > ol):where(:not([class])) {
+  margin-block: 0.5rem;
+}
+
+/* A link in running words: 44 px to press, without pushing the lines apart.
+   The ring is pulled back in, so it still sits 2 px around the words. */
+.enesoglu-prose :where(a:not([class])) {
+  margin-inline: -0.625rem;
+  padding: 0.75rem 0.625rem;
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-fixed);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.enesoglu-prose :where(a:not([class])):hover {
+  text-decoration-color: currentColor;
+}
+
+.enesoglu-prose :where(a:not([class])):focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: -8px;
+}
+
+/* Code: a line around it, no tint. */
+.enesoglu-prose :where(code, kbd, samp):where(:not([class])) {
+  padding: 0.05em 0.35em;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-mark);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.875em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.enesoglu-prose :where(pre:not([class])) {
+  margin-block: 1.75rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--color-line);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  /* wraps, because plain HTML has nothing to scroll it with the keyboard */
+  white-space: pre-wrap;
+}
+
+.enesoglu-prose :where(pre:not([class]) > code) {
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+}
+
+/* A quotation is said louder, not set in a box. */
+.enesoglu-prose :where(blockquote:not([class])) {
+  margin-block: 2.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.enesoglu-prose :where(hr:not([class])) {
+  margin-block: 3rem;
+  border: 0;
+  border-block-start: 1px solid var(--color-line);
+}
+
+.enesoglu-prose :where(table:not([class])) {
+  width: 100%;
+  margin-block: 1.75rem;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.enesoglu-prose :where(table:not([class])) :where(th, td) {
+  padding-block: 0.75rem;
+  padding-inline: 0 1.5rem;
+  border-block-end: 1px solid var(--color-line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.enesoglu-prose :where(table:not([class])) :where(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.enesoglu-prose :where(table:not([class])) :where(th) {
+  font-weight: 700;
+}
+
+.enesoglu-prose :where(img, video):where(:not([class])) {
+  border-radius: var(--radius-control);
+}
+
+.enesoglu-prose :where(figcaption, small):where(:not([class])) {
+  color: var(--color-quiet);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.enesoglu-prose :where(figcaption:not([class])) {
+  margin-block-start: 0.75rem;
+}

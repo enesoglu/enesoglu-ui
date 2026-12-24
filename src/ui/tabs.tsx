@@ -1,6 +1,8 @@
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { ReactNode } from "react";
+import { focusRing } from "../lib/styles";
 import { cn } from "../lib/utils";
+import { Dot } from "./dot";
 
 /**
  * Text tabs, 18 px: the current one is 800 `ink` and marked by a 9 px dot in
@@ -65,15 +67,16 @@ export function Tabs({
             key={item.value}
             value={item.value}
             className={cn(
-              "group flex min-h-11 min-w-11 cursor-pointer items-center gap-2 rounded-[0.875rem] text-lg/5",
-              "text-quiet font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink",
+              "group flex min-h-11 min-w-11 cursor-pointer items-center gap-2 rounded-control text-lg/5",
+              "text-quiet font-medium",
+              focusRing,
               "data-[active]:text-ink data-[active]:font-extrabold",
             )}
           >
-            <span
-              aria-hidden="true"
-              className="hidden size-[9px] rounded-full bg-accent-text group-data-[active]:block"
-            />
+            {/* a wrapper, because the dot sets its own display */}
+            <span className="hidden group-data-[active]:flex">
+              <Dot />
+            </span>
             {item.label}
           </BaseTabs.Tab>
         ))}

@@ -232,6 +232,30 @@
       ]
     },
     {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "List of actions, settings and choices that opens from a button, with groups and submenus.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/popup",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/menu.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/menu.tsx"
+        }
+      ]
+    },
+    {
       "name": "motion",
       "type": "registry:file",
       "title": "Motion",
@@ -246,6 +270,46 @@
           "path": "src/brand/motion.css",
           "type": "registry:file",
           "target": "src/brand/motion.css"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Small surface beside its trigger for a few controls or words. PopoverClose makes a closing button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/popup",
+        "@enesoglu/button",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popup",
+      "type": "registry:lib",
+      "title": "Popup",
+      "description": "How menus, popovers and tooltips arrive and keep from the edge of the screen.",
+      "registryDependencies": [
+        "@enesoglu/tokens"
+      ],
+      "files": [
+        {
+          "path": "src/lib/popup.ts",
+          "type": "registry:lib",
+          "target": "src/lib/popup.ts"
         }
       ]
     },

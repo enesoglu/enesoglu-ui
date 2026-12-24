@@ -43,6 +43,8 @@ JSON
 npx shadcn@4.24.1 add @enesoglu/button @enesoglu/font --yes
 ```
 
+The registry key must be exactly `@enesoglu`: the items depend on each other by that name, so a renamed key cannot resolve them.
+
 The button pulls in `tokens.css`, the motion presets and its class name helper. The `font` item adds Onest from npm; Vite bundles latin and latin-ext locally. In `vite.config.ts`, import `tailwindcss` from `@tailwindcss/vite` and add `tailwindcss()` to `plugins`. Replace `src/index.css` with:
 
 ```css
@@ -66,7 +68,23 @@ export default function App() {
 
 Run `npm run build` or `npm run dev` in the scratch app. The button uses the qr accent from the installed tokens.
 
-In an app, set `data-app` on `<html>` so popups mounted outside the React root inherit the same accent. Set `data-theme="dark"` on `<html>` for dark mode. If installing `@enesoglu/theme-dot` or `@enesoglu/app-header`, inline `noFlashThemeScript` from `src/brand/theme.ts` in `<head>` before the stylesheet. For the neutral enesoglu palette, see the `[data-app="enesoglu"]` rule in `src/app.css`.
+## Use in an app
+
+Set `data-app` on `<html>` (`enesoglu`, `rolla`, `receipt`, `qr`, `cv` or `relay`) and `data-theme="dark"` for dark mode. A Dialog, Sheet or open Select list is mounted at the end of `<body>`; if `data-app` sits lower than `<html>`, pass it to them as the `data-app` prop.
+
+`Button` and `IconButton` have `type="button"` by default. In a form, pass `type="submit"` or `type="reset"`.
+
+### Theme before the first paint
+
+`@enesoglu/theme-dot` (also pulled in by `@enesoglu/app-header`) installs `public/theme-init.js`. Load it in `<head>` with a plain blocking script, before the stylesheet:
+
+```html
+<script src="/theme-init.js"></script>
+```
+
+This works under a content security policy that allows only your own scripts (`script-src 'self'`). If you prefer it inline, put the string `noFlashThemeScript` from `src/brand/theme.ts` in a `<script>` in `<head>`; a strict policy then needs a nonce or the script's hash.
+
+The theme follows the device, also while the page is open, until the visitor chooses with the theme dot.
 
 The registry marks the tokens, Onest font, brand shapes and motion presets as system-owned. Keep those files as distributed. Review updates to copied components as a diff before applying them.
 

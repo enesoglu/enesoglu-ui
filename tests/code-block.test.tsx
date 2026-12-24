@@ -31,6 +31,13 @@ describe("CodeBlock", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
+  it("leaves its lines out where a row already has them", () => {
+    const { container, rerender } = render(<CodeBlock label="ayar" code="{}" />);
+    expect(container.firstChild).toHaveClass("border-y");
+    rerender(<CodeBlock label="ayar" code="{}" lines={false} />);
+    expect(container.firstChild).not.toHaveClass("border-y");
+  });
+
   it("draws a word of code in a sentence", () => {
     render(<Code>koyu</Code>);
     expect(screen.getByText("koyu").tagName).toBe("CODE");

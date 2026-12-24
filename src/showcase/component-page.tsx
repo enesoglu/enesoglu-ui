@@ -3,7 +3,7 @@ import components, { type ComponentDoc } from "virtual:component-props";
 import { Icon } from "../brand/icon";
 import { focusRing } from "../lib/styles";
 import { cn } from "../lib/utils";
-import { IconButton } from "../ui/icon-button";
+import { CodeBlock } from "../ui/code-block";
 import { ErrorBoundary } from "./error-boundary";
 import { exampleSource } from "./example-source";
 import { itemOf, pageOf, sentence, type Page } from "./pages";
@@ -27,30 +27,6 @@ function Entry({ name, children }: { name: ReactNode; children: ReactNode }) {
     <div className="grid gap-x-6 gap-y-1 border-t border-line py-4 first:border-t-0 first:pt-0 md:grid-cols-[11rem_minmax(0,1fr)]">
       <dt className="text-base font-bold break-words">{name}</dt>
       <dd className="min-w-0 text-base">{children}</dd>
-    </div>
-  );
-}
-
-function Code({ code, label }: { code: string; label: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <div className="flex items-start gap-2 border-s-2 border-line ps-4">
-      <pre
-        tabIndex={0}
-        role="region"
-        aria-label={label}
-        className={cn("min-w-0 flex-1 overflow-x-auto py-2.5 font-mono text-sm/6 text-ink", focusRing)}
-      >
-        <code>{code}</code>
-      </pre>
-      <IconButton
-        size="small"
-        aria-label={`${copied ? "Copied" : "Copy"}: ${label}`}
-        onClick={() => navigator.clipboard.writeText(code).then(() => setCopied(true), () => setCopied(false))}
-        onBlur={() => setCopied(false)}
-      >
-        <Icon name={copied ? "check" : "copy"} size={18} />
-      </IconButton>
     </div>
   );
 }
@@ -82,7 +58,7 @@ function Example({ page, name, open }: { page: Page; name: string; open: boolean
       </button>
       {shown && (
         <div className="mt-2">
-          <Code code={code} label={`${title} code`} />
+          <CodeBlock lines={false} code={code} label={`${title} code`} />
         </div>
       )}
     </Row>
@@ -134,7 +110,7 @@ export function ComponentPage({ page }: { page: Page }) {
       </h1>
       <p className="mt-4 max-w-[60ch] text-lg/7 text-quiet">{doc.use}</p>
       <div className="mt-8 mb-12">
-        <Code code={`npx shadcn@latest add @enesoglu/${page.name}`} label="Install command" />
+        <CodeBlock lines={false} code={`npx shadcn@latest add @enesoglu/${page.name}`} label="Install command" />
       </div>
       {Object.keys(doc.examples).map((name, index) => (
         <Example key={name} page={page} name={name} open={index === 0} />

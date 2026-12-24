@@ -22,6 +22,8 @@ export interface CodeBlockProps extends Omit<ComponentProps<"div">, "title" | "c
   wrap?: boolean;
   /** Lines before it scrolls downwards. */
   maxLines?: number;
+  /** The lines above and below. Off where it already stands in a row with lines. */
+  lines?: boolean;
   /** The copy button. */
   copy?: boolean;
   /** Name of the copy button. Give it the name of the code when a page has several. */
@@ -39,6 +41,7 @@ export function CodeBlock({
   children,
   wrap = false,
   maxLines,
+  lines = true,
   copy = true,
   copyLabel = `Copy ${label}`,
   copiedLabel,
@@ -50,7 +53,7 @@ export function CodeBlock({
     <CopyButton iconOnly value={code} label={copyLabel} copiedLabel={copiedLabel} failedLabel={copyFailedLabel} />
   );
   return (
-    <div className={cn("min-w-0 border-y border-line text-ink", className)} {...rest}>
+    <div className={cn("min-w-0 text-ink", lines && "border-y border-line", className)} {...rest}>
       {title && (
         <div className="flex min-h-target items-center justify-between gap-4 pt-1">
           <span className="min-w-0 text-base/6 font-bold wrap-anywhere">{title}</span>

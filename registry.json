@@ -97,6 +97,25 @@
       ]
     },
     {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar chart",
+      "description": "Bars with one in the app colour, read by pointer or arrow keys, with a table for screen readers.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/chart"
+      ],
+      "files": [
+        {
+          "path": "src/ui/bar-chart.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/bar-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -112,6 +131,19 @@
           "path": "src/ui/button.tsx",
           "type": "registry:ui",
           "target": "src/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:lib",
+      "title": "Chart",
+      "description": "What the charts share: round axis numbers, reading point by point and the table for screen readers.",
+      "files": [
+        {
+          "path": "src/lib/chart.tsx",
+          "type": "registry:lib",
+          "target": "src/lib/chart.tsx"
         }
       ]
     },

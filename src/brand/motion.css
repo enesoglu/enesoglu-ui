@@ -1,0 +1,28 @@
+/* enesoglu motion keyframes. System-owned: apps never edit this file. */
+
+/* The dot hops: waiting, inside the button that was pressed. 500 ms loop. */
+@keyframes enesoglu-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.5em);
+  }
+}
+
+/* The theme dot spreads the new theme from the dot (View Transitions).
+   The new theme is clipped in as a circle growing from the dot. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}

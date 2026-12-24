@@ -514,6 +514,27 @@
       ]
     },
     {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Value or range on a line, with the dot as its thumb.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/slider.tsx"
+        }
+      ]
+    },
+    {
       "name": "status",
       "type": "registry:ui",
       "title": "Status line",

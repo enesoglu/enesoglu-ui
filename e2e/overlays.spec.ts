@@ -78,3 +78,15 @@ test("the page behind a drawer does not scroll", async ({ page }) => {
   await page.mouse.wheel(0, 600);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 });
+
+test("a toast above an open dialog can be used and leaves the dialog open", async ({ page }) => {
+  await page.getByRole("button", { name: "Open dialog" }).click();
+  const dialog = page.getByRole("dialog", { name: "Dialog" });
+  await dialog.getByRole("button", { name: "Save" }).click();
+  const message = page.getByRole("dialog", { name: "Saved" });
+  await expect(message).toBeVisible(); // so it is not hidden from screen readers either
+  await message.getByRole("button", { name: "Undo" }).click();
+  await expect(page.getByText("Undone")).toHaveCount(1);
+  await expect(message).toBeHidden();
+  await expect(dialog).toBeVisible();
+});

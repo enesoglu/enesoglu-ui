@@ -8,6 +8,7 @@ import { Dialog, DialogClose } from "../../src/ui/dialog";
 import { Drawer } from "../../src/ui/drawer";
 import { Menu } from "../../src/ui/menu";
 import { Popover } from "../../src/ui/popover";
+import { toast, Toaster } from "../../src/ui/toast";
 
 function Confirm({ name }: { name: string }) {
   return (
@@ -30,6 +31,12 @@ function Fixture() {
       <p role="status">{picked}</p>
       <Dialog trigger={<Button>Open dialog</Button>} title="Dialog">
         <Menu trigger={<Button kind="secondary">Menu</Button>} items={[{ label: "Pick", onSelect: () => setPicked("Pick") }]} />
+        <Button
+          kind="secondary"
+          onClick={() => toast.add({ title: "Saved", action: { label: "Undo", onClick: () => setPicked("Undone") } })}
+        >
+          Save
+        </Button>
         <DialogClose>Close</DialogClose>
       </Dialog>
       <Drawer trigger={<Button>Open drawer</Button>} title="Drawer">
@@ -38,6 +45,7 @@ function Fixture() {
       <Popover trigger={<Button>Open popover</Button>} title="Popover">
         <Confirm name="note" />
       </Popover>
+      <Toaster />
     </main>
   );
 }

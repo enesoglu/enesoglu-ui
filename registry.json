@@ -594,6 +594,30 @@
       ]
     },
     {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Short message after an action, with undo, errors and waiting. Toaster shows them, toast adds them from anywhere.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/toast.tsx"
+        }
+      ]
+    },
+    {
       "name": "tokens",
       "type": "registry:file",
       "title": "Tokens",
@@ -603,6 +627,29 @@
           "path": "tokens.css",
           "type": "registry:file",
           "target": "~/tokens.css"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Name of an icon button on hover and focus. InfoTip explains something and also works by touch; TooltipGroup shares the delay.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/popup",
+        "@enesoglu/icon"
+      ],
+      "files": [
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/tooltip.tsx"
         }
       ]
     },

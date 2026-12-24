@@ -4,6 +4,30 @@
   "homepage": "https://enesoglu.com",
   "items": [
     {
+      "name": "action-bar",
+      "type": "registry:ui",
+      "title": "Action bar",
+      "description": "Bar with the actions for the chosen rows of a list. It sticks to the bottom and announces the count.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/button",
+        "@enesoglu/close-button",
+        "@enesoglu/menu"
+      ],
+      "files": [
+        {
+          "path": "src/ui/action-bar.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/action-bar.tsx"
+        }
+      ]
+    },
+    {
       "name": "address-logo",
       "type": "registry:file",
       "title": "Address logo",
@@ -115,6 +139,30 @@
           "path": "src/ui/close-button.tsx",
           "type": "registry:ui",
           "target": "src/ui/close-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "Command menu",
+      "description": "Search over every action and place of an app, opened with Ctrl K or a button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/command-menu.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/command-menu.tsx"
         }
       ]
     },

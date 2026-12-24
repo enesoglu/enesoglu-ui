@@ -66,6 +66,13 @@ function renderCss(data) {
   }
   const relay = data.apps.relay;
   lines.push(
+    "/* enesoglu is the app without colour: its accent is ink, white in dark. */",
+    "[data-app='enesoglu'] {",
+    "  --app-accent: var(--color-ink);",
+    "  --app-on-accent: var(--color-paper);",
+    "  --app-accent-text: var(--color-ink);",
+    "}",
+    "",
     "[data-theme='dark'] [data-app='relay'],",
     "[data-theme='dark'][data-app='relay'] {",
     `  --app-accent: ${relay.darkAccent};`,

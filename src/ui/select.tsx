@@ -7,8 +7,9 @@ import { cn } from "../lib/utils";
  * A select that looks like the text field until it opens. The box is 52 px
  * (60 px on phones), radius 14 px, paper on a 2 px `edge` border; the value is
  * ink, the missing value is quiet, the chevron is 18 px at the right. The open
- * list is paper on a 1 px `line` border, radius 14 px; the chosen item takes
- * the app colour and the highlighted one a `line` background.
+ * list is paper on a 1 px `line` border, radius 14 px; the chosen item is bold
+ * `ink` with the small dot in front, like the current tab, and the highlighted
+ * one has a `line` background.
  */
 
 export interface SelectOption {
@@ -87,10 +88,14 @@ export function Select({
                   key={option.value}
                   value={option.value}
                   className={cn(
-                    "flex min-h-11 cursor-pointer items-center rounded-[10px] px-4 py-2.5 outline-none",
-                    "data-[highlighted]:bg-line data-[selected]:font-medium data-[selected]:text-accent-text",
+                    "group flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] px-4 py-2.5 outline-none",
+                    "data-[highlighted]:bg-line data-[selected]:font-extrabold",
                   )}
                 >
+                  <span
+                    aria-hidden="true"
+                    className="invisible size-[9px] shrink-0 rounded-full bg-accent-text group-data-[selected]:visible"
+                  />
                   <BaseSelect.ItemText>{option.label}</BaseSelect.ItemText>
                 </BaseSelect.Item>
               ))}

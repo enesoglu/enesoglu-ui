@@ -32,6 +32,7 @@ describe("generated tokens", () => {
     expect(outputs["tokens.css"]).toContain("[data-theme='dark'][data-app='relay']");
     expect(outputs["tokens.css"]).toContain("[data-app='rolla']");
     expect(outputs["tokens.css"]).toContain("@theme inline");
+    expect(outputs["tokens.css"]).toContain("[data-app='enesoglu']");
   });
 });
 
@@ -44,6 +45,8 @@ describe("token contrast", () => {
       expect(contrast(colors.error, colors.paper)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(colors.fixed, colors.paper)).toBeGreaterThanOrEqual(3);
       expect(contrast(colors.edge, colors.paper)).toBeGreaterThanOrEqual(3);
+      // the highlighted item of the select list
+      expect(contrast(colors.ink, colors.line)).toBeGreaterThanOrEqual(4.5);
     });
 
     for (const [app, values] of Object.entries(tokens.apps)) {
@@ -53,12 +56,27 @@ describe("token contrast", () => {
         expect(contrast(values.onAccent, accent)).toBeGreaterThanOrEqual(4.5);
         expect(contrast(accentText, colors.paper)).toBeGreaterThanOrEqual(4.5);
       });
+
+      // progress fill on its track, and the chosen dot on a highlighted item
+      it(`${app} ${theme} accent marks on a line background meet 3:1`, () => {
+        const accentText = theme === "dark" ? values.darkAccentText : values.accentText;
+        expect(contrast(accentText, colors.line)).toBeGreaterThanOrEqual(3);
+      });
+
+      // checked checkbox and switched-on switch against the page
+      it(`${app} ${theme} control fill against the page`, () => {
+        const ratio = contrast(theme === "dark" ? values.darkAccent : values.accent, colors.paper);
+        // relay's dark accent is the brand's and is under 3:1; the design owner decides.
+        if (app === "relay" && theme === "dark") expect(ratio).toBeCloseTo(2.89, 1);
+        else expect(ratio).toBeGreaterThanOrEqual(3);
+      });
     }
 
     it(`enesoglu ${theme} primary button meets 4.5:1`, () => {
       const foreground = theme === "dark" ? colors.paper : colors.ink;
       const background = theme === "dark" ? colors.ink : colors.paper;
       expect(contrast(foreground, background)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(colors.ink, colors.line)).toBeGreaterThanOrEqual(3);
     });
   }
 });

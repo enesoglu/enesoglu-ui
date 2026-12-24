@@ -362,6 +362,23 @@
       ]
     },
     {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Keys",
+      "description": "Keys to press, with the names of a Mac or of other computers.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/kbd.tsx"
+        }
+      ]
+    },
+    {
       "name": "motion",
       "type": "registry:file",
       "title": "Motion",

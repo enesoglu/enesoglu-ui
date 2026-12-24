@@ -138,6 +138,26 @@
       ]
     },
     {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies a value and says in its own place that it did, or could not.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/button",
+        "@enesoglu/icon-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/copy-button.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",

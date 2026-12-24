@@ -6,7 +6,8 @@
   "registryDependencies": [
     "@enesoglu/tokens",
     "@enesoglu/utils",
-    "@enesoglu/motion"
+    "@enesoglu/styles",
+    "@enesoglu/dot"
   ],
   "files": [
     "src/ui/button.tsx"

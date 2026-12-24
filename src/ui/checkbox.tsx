@@ -1,7 +1,8 @@
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import type { ComponentProps, ReactNode } from "react";
-import { cn } from "../lib/utils";
 import { Icon } from "../brand/icon";
+import { focusRing } from "../lib/styles";
+import { cn } from "../lib/utils";
 
 /**
  * A 24 px box, radius 7 px, paper on a 2 px `edge` border; checked it is the
@@ -38,8 +39,8 @@ export function Checkbox({ label, id, disabled, className, ...rest }: CheckboxPr
         id={id}
         disabled={disabled}
         className={cn(
-          "grid size-6 shrink-0 place-items-center rounded-[7px] border-2 border-edge bg-paper",
-          "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink",
+          "grid size-6 shrink-0 place-items-center rounded-mark border-2 border-edge bg-paper",
+          focusRing,
           "data-[checked]:border-transparent data-[checked]:bg-accent",
         )}
       >

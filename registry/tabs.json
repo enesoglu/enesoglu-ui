@@ -8,7 +8,9 @@
   ],
   "registryDependencies": [
     "@enesoglu/tokens",
-    "@enesoglu/utils"
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/dot"
   ],
   "files": [
     "src/ui/tabs.tsx"

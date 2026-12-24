@@ -6,7 +6,8 @@
   "registryDependencies": [
     "@enesoglu/tokens",
     "@enesoglu/motion",
-    "@enesoglu/utils"
+    "@enesoglu/utils",
+    "@enesoglu/styles"
   ],
   "files": [
     "src/brand/theme-dot.tsx",

@@ -6,7 +6,8 @@
   "registryDependencies": [
     "@enesoglu/tokens",
     "@enesoglu/utils",
-    "@enesoglu/icon"
+    "@enesoglu/icon",
+    "@enesoglu/dot"
   ],
   "files": [
     "src/ui/status.tsx"

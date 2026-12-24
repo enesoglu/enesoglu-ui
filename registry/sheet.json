@@ -9,7 +9,8 @@
   "registryDependencies": [
     "@enesoglu/tokens",
     "@enesoglu/utils",
-    "@enesoglu/button"
+    "@enesoglu/button",
+    "@enesoglu/styles"
   ],
   "files": [
     "src/ui/sheet.tsx"

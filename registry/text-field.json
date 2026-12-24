@@ -3,12 +3,11 @@
   "type": "registry:ui",
   "title": "Text field",
   "description": "Labelled single-line field with hint and error.",
-  "dependencies": [
-    "@base-ui/react@^1.10.0"
-  ],
   "registryDependencies": [
     "@enesoglu/tokens",
-    "@enesoglu/utils"
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/field"
   ],
   "files": [
     "src/ui/text-field.tsx"

@@ -8,7 +8,8 @@
   ],
   "registryDependencies": [
     "@enesoglu/tokens",
-    "@enesoglu/utils"
+    "@enesoglu/utils",
+    "@enesoglu/styles"
   ],
   "files": [
     "src/ui/switch.tsx"

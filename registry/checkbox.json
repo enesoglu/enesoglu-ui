@@ -9,7 +9,8 @@
   "registryDependencies": [
     "@enesoglu/tokens",
     "@enesoglu/utils",
-    "@enesoglu/icon"
+    "@enesoglu/icon",
+    "@enesoglu/styles"
   ],
   "files": [
     "src/ui/checkbox.tsx"

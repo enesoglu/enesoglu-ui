@@ -9,7 +9,10 @@
   "registryDependencies": [
     "@enesoglu/tokens",
     "@enesoglu/utils",
-    "@enesoglu/icon"
+    "@enesoglu/icon",
+    "@enesoglu/styles",
+    "@enesoglu/dot",
+    "@enesoglu/field"
   ],
   "files": [
     "src/ui/select.tsx"

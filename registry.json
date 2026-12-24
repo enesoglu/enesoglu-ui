@@ -34,7 +34,9 @@
         "@enesoglu/tokens",
         "@enesoglu/utils",
         "@enesoglu/app-shape",
-        "@enesoglu/theme-dot"
+        "@enesoglu/theme-dot",
+        "@enesoglu/styles",
+        "@enesoglu/dot"
       ],
       "files": [
         {
@@ -65,7 +67,8 @@
       "registryDependencies": [
         "@enesoglu/tokens",
         "@enesoglu/utils",
-        "@enesoglu/motion"
+        "@enesoglu/styles",
+        "@enesoglu/dot"
       ],
       "files": [
         {
@@ -86,13 +89,32 @@
       "registryDependencies": [
         "@enesoglu/tokens",
         "@enesoglu/utils",
-        "@enesoglu/icon"
+        "@enesoglu/icon",
+        "@enesoglu/styles"
       ],
       "files": [
         {
           "path": "src/ui/checkbox.tsx",
           "type": "registry:ui",
           "target": "src/ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "close-button",
+      "type": "registry:ui",
+      "title": "Close button",
+      "description": "The cross that closes a window, a message or a chip.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/icon-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/close-button.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/close-button.tsx"
         }
       ]
     },
@@ -107,13 +129,49 @@
       "registryDependencies": [
         "@enesoglu/tokens",
         "@enesoglu/utils",
-        "@enesoglu/button"
+        "@enesoglu/button",
+        "@enesoglu/styles"
       ],
       "files": [
         {
           "path": "src/ui/dialog.tsx",
           "type": "registry:ui",
           "target": "src/ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dot",
+      "type": "registry:ui",
+      "title": "Dot",
+      "description": "The dot that marks what is current or going on, in the app colour.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/motion",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/dot.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/dot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Label, hint and error around any control.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/field.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/field.tsx"
         }
       ]
     },
@@ -146,7 +204,8 @@
       "registryDependencies": [
         "@enesoglu/tokens",
         "@enesoglu/utils",
-        "@enesoglu/button"
+        "@enesoglu/button",
+        "@enesoglu/styles"
       ],
       "files": [
         {
@@ -220,7 +279,10 @@
       ],
       "registryDependencies": [
         "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/dot",
+        "@enesoglu/field"
       ],
       "files": [
         {
@@ -241,7 +303,10 @@
       "registryDependencies": [
         "@enesoglu/tokens",
         "@enesoglu/utils",
-        "@enesoglu/icon"
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/dot",
+        "@enesoglu/field"
       ],
       "files": [
         {
@@ -262,7 +327,8 @@
       "registryDependencies": [
         "@enesoglu/tokens",
         "@enesoglu/utils",
-        "@enesoglu/button"
+        "@enesoglu/button",
+        "@enesoglu/styles"
       ],
       "files": [
         {
@@ -280,13 +346,30 @@
       "registryDependencies": [
         "@enesoglu/tokens",
         "@enesoglu/utils",
-        "@enesoglu/icon"
+        "@enesoglu/icon",
+        "@enesoglu/dot"
       ],
       "files": [
         {
           "path": "src/ui/status.tsx",
           "type": "registry:ui",
           "target": "src/ui/status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "styles",
+      "type": "registry:lib",
+      "title": "Styles",
+      "description": "The looks that several components share: focus ring, field box, floating list, window and rows.",
+      "registryDependencies": [
+        "@enesoglu/tokens"
+      ],
+      "files": [
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:lib",
+          "target": "src/lib/styles.ts"
         }
       ]
     },
@@ -300,7 +383,8 @@
       ],
       "registryDependencies": [
         "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "@enesoglu/utils",
+        "@enesoglu/styles"
       ],
       "files": [
         {
@@ -320,7 +404,9 @@
       ],
       "registryDependencies": [
         "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/dot"
       ],
       "files": [
         {
@@ -335,12 +421,11 @@
       "type": "registry:ui",
       "title": "Text field",
       "description": "Labelled single-line field with hint and error.",
-      "dependencies": [
-        "@base-ui/react@^1.10.0"
-      ],
       "registryDependencies": [
         "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/field"
       ],
       "files": [
         {
@@ -357,7 +442,9 @@
       "description": "Labelled multiline field with hint and error.",
       "registryDependencies": [
         "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/field"
       ],
       "files": [
         {
@@ -375,7 +462,8 @@
       "registryDependencies": [
         "@enesoglu/tokens",
         "@enesoglu/motion",
-        "@enesoglu/utils"
+        "@enesoglu/utils",
+        "@enesoglu/styles"
       ],
       "files": [
         {

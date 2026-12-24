@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Icon } from "../brand/icon";
 import { cn } from "../lib/utils";
+import { Dot } from "./dot";
 
 /**
  * A status line: one icon plus words, 16 px regular. `ok` is a 12 px dot in
@@ -30,7 +31,7 @@ export function Status({ kind, children, className }: StatusProps) {
       )}
     >
       {kind === "ok" ? (
-        <span aria-hidden="true" className="size-3 shrink-0 rounded-full bg-accent-text" />
+        <Dot size={12} />
       ) : (
         <Icon name="alert" size={18} aria-hidden="true" />
       )}

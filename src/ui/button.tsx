@@ -1,12 +1,14 @@
-import type { ComponentProps, CSSProperties } from "react";
-import { press } from "../brand/motion";
+import type { ComponentProps } from "react";
+import { disabledControl, focusRing } from "../lib/styles";
 import { cn } from "../lib/utils";
+import { Dot } from "./dot";
 
 /**
  * The one primary button of a screen is the app colour with a white 700
  * label, radius 14 px, 52 px high (60 px on phones). Secondary is outlined,
- * quiet is plain text, destructive is outlined in the error colour. When
- * busy, the label gives way to the hopping dot: 500 ms a hop. A busy button
+ * quiet is plain text, destructive is outlined in the error colour. The small
+ * size is 44 px, for a toolbar or a table row, never for the primary action
+ * of a screen. When busy, the label gives way to the hopping dot: 500 ms a hop. A busy button
  * keeps its colour and keyboard focus and ignores presses.
  *
  * `type` defaults to `button`: pass `type="submit"` or `type="reset"` in a form.
@@ -17,28 +19,29 @@ export type ButtonKind = "primary" | "secondary" | "quiet" | "destructive";
 export interface ButtonProps extends ComponentProps<"button"> {
   /** Visual weight. One primary button per screen. */
   kind?: ButtonKind;
+  /** `small` is 44 px high, for tight places. */
+  size?: "default" | "small";
   /** Swaps the label for the hopping dot and blocks presses. */
   busy?: boolean;
 }
 
-const label = "text-[17px] font-bold";
-
-const kinds: Record<ButtonKind, string> = {
-  primary: "bg-accent text-on-accent focus-visible:outline-ink",
-  secondary: "border-2 border-ink bg-paper text-ink focus-visible:outline-ink",
-  quiet: "bg-transparent text-ink focus-visible:outline-ink",
-  destructive: "border-2 border-error bg-paper text-error focus-visible:outline-ink",
+/** The four weights, shared with the icon button. */
+export const buttonKinds: Record<ButtonKind, string> = {
+  primary: "bg-accent text-on-accent",
+  secondary: "border-2 border-ink bg-paper text-ink",
+  quiet: "bg-transparent text-ink",
+  destructive: "border-2 border-error bg-paper text-error",
 };
 
 export function Button({
   kind = "primary",
+  size = "default",
   busy = false,
   className,
   children,
   disabled,
   type = "button",
   onClick,
-  style,
   ...rest
 }: ButtonProps) {
   return (
@@ -56,30 +59,22 @@ export function Button({
         } else onClick?.(event);
       }}
       className={cn(
-        label,
-        "inline-flex h-15 items-center justify-center gap-2 rounded-control px-6 md:h-13",
-        kind !== "quiet" && "min-w-45",
-        busy ? "cursor-default" : "cursor-pointer motion-safe:active:scale-(--press-scale)",
-        "focus-visible:outline-3 focus-visible:outline-offset-2",
-        "transition-transform",
-        "disabled:pointer-events-none disabled:opacity-40",
-        kinds[kind],
+        "inline-flex items-center justify-center gap-2 rounded-control font-bold",
+        size === "small" ? "h-target px-4 text-base" : "h-control px-6 text-[17px]",
+        size === "default" && kind !== "quiet" && "min-w-45",
+        busy ? "cursor-default" : "cursor-pointer motion-safe:active:scale-[0.97]",
+        "transition-transform duration-press ease-brand",
+        focusRing,
+        disabledControl,
+        buttonKinds[kind],
         className,
       )}
-      style={
-        {
-          "--press-scale": press.scale,
-          transitionDuration: `${press.duration}ms`,
-          transitionTimingFunction: press.easing,
-          ...style,
-        } as CSSProperties
-      }
       {...rest}
     >
       {busy ? (
         <>
           <span className="sr-only">{children}</span>
-          <span aria-hidden="true" className="enesoglu-hop size-2 rounded-full bg-current" />
+          <Dot size={8} hop tone="current" />
         </>
       ) : (
         children

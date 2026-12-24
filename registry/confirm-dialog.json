@@ -1,0 +1,19 @@
+{
+  "name": "confirm-dialog",
+  "type": "registry:ui",
+  "title": "Confirm dialog",
+  "description": "Question before something is deleted or lost. It waits for the work and says when it failed.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/button",
+    "@enesoglu/status"
+  ],
+  "files": [
+    "src/ui/confirm-dialog.tsx"
+  ]
+}

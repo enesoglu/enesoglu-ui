@@ -4,6 +4,30 @@
   "homepage": "https://enesoglu.com",
   "items": [
     {
+      "name": "action-bar",
+      "type": "registry:ui",
+      "title": "Action bar",
+      "description": "Bar with the actions for the chosen rows of a list. It sticks to the bottom and announces the count.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/button",
+        "@enesoglu/close-button",
+        "@enesoglu/menu"
+      ],
+      "files": [
+        {
+          "path": "src/ui/action-bar.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/action-bar.tsx"
+        }
+      ]
+    },
+    {
       "name": "address-logo",
       "type": "registry:file",
       "title": "Address logo",
@@ -229,6 +253,53 @@
       ]
     },
     {
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "Command menu",
+      "description": "Search over every action and place of an app, opened with Ctrl K or a button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/command-menu.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/command-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "registry:ui",
+      "title": "Confirm dialog",
+      "description": "Question before something is deleted or lost. It waits for the work and says when it failed.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/button",
+        "@enesoglu/status"
+      ],
+      "files": [
+        {
+          "path": "src/ui/confirm-dialog.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/confirm-dialog.tsx"
+        }
+      ]
+    },
+    {
       "name": "copy-button",
       "type": "registry:ui",
       "title": "Copy button",
@@ -309,6 +380,29 @@
           "path": "src/ui/dot.tsx",
           "type": "registry:ui",
           "target": "src/ui/dot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Window on the side of the screen, with a fixed title and buttons. DrawerClose makes a closing button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/button",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/drawer.tsx"
         }
       ]
     },
@@ -559,6 +653,30 @@
       ]
     },
     {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "List of actions, settings and choices that opens from a button, with groups and submenus.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/popup",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/menu.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/menu.tsx"
+        }
+      ]
+    },
+    {
       "name": "motion",
       "type": "registry:file",
       "title": "Motion",
@@ -639,6 +757,46 @@
           "path": "src/ui/password-field.tsx",
           "type": "registry:ui",
           "target": "src/ui/password-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Small surface beside its trigger for a few controls or words. PopoverClose makes a closing button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/popup",
+        "@enesoglu/button",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popup",
+      "type": "registry:lib",
+      "title": "Popup",
+      "description": "How menus, popovers and tooltips arrive and keep from the edge of the screen.",
+      "registryDependencies": [
+        "@enesoglu/tokens"
+      ],
+      "files": [
+        {
+          "path": "src/lib/popup.ts",
+          "type": "registry:lib",
+          "target": "src/lib/popup.ts"
         }
       ]
     },
@@ -1019,6 +1177,30 @@
       ]
     },
     {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Short message after an action, with undo, errors and waiting. Toaster shows them, toast adds them from anywhere.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/toast.tsx"
+        }
+      ]
+    },
+    {
       "name": "tokens",
       "type": "registry:file",
       "title": "Tokens",
@@ -1028,6 +1210,29 @@
           "path": "tokens.css",
           "type": "registry:file",
           "target": "~/tokens.css"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Name of an icon button on hover and focus. InfoTip explains something and also works by touch; TooltipGroup shares the delay.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/popup",
+        "@enesoglu/icon"
+      ],
+      "files": [
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/tooltip.tsx"
         }
       ]
     },

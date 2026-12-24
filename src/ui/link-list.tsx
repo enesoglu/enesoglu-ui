@@ -58,13 +58,6 @@ function Place({ item, layout, externalLabel }: { item: LinkListItem } & Pick<Li
         <>
           <span className={cn("min-w-0 wrap-anywhere", row ? "text-lg/7 font-bold" : "text-base/6 font-medium")}>
             {label}
-            {external && (
-              <>
-                <Icon name="external" size={row ? 16 : 14} aria-hidden="true" className="ms-1.5 inline-block align-[-0.1em] text-quiet" />
-                {" "}
-                <span className="sr-only">{externalLabel}</span>
-              </>
-            )}
             <Dot
               className={cn(
                 "ms-[0.15em] origin-bottom transition-transform duration-dot ease-brand motion-reduce:transition-none",
@@ -72,6 +65,13 @@ function Place({ item, layout, externalLabel }: { item: LinkListItem } & Pick<Li
               )}
               style={{ width: "0.3em", height: "0.3em" }}
             />
+            {external && (
+              <>
+                <Icon name="external" size={row ? 16 : 14} aria-hidden="true" className="ms-1 inline-block align-[-0.1em] text-quiet" />
+                {" "}
+                <span className="sr-only">{externalLabel}</span>
+              </>
+            )}
           </span>
           {meta && <span className="text-base/6 text-quiet">{meta}</span>}
         </>

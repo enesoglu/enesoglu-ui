@@ -1,4 +1,5 @@
 import {
+  Fragment,
   createContext,
   useContext,
   useEffect,
@@ -17,7 +18,8 @@ import { cn } from "../lib/utils";
  * A form that writes its errors into its fields. On send it asks the browser
  * which fields are wrong, shows their words in place, and goes to the first
  * one. What `onSubmit` returns, such as the errors of a server, is shown the
- * same way. An error leaves as soon as its field changes.
+ * same way. An error leaves as soon as its field changes. A reset gives every
+ * field its first value back.
  */
 
 /** Words by the `name` of a field. Under a name that no field has, they stand above the form. */
@@ -63,6 +65,7 @@ export function Form({ children, onSubmit, errors, messageFor, summary, classNam
   const [shown, setShown] = useState<FormErrors>(errors ?? {});
   const [submitting, setSubmitting] = useState(false);
   const [unknown, setUnknown] = useState<string[]>([]);
+  const [round, setRound] = useState(0);
   const running = useRef(false);
   const inside = useRef<HTMLDivElement>(null);
   /** What each wrong field held when its error came. */
@@ -174,7 +177,10 @@ export function Form({ children, onSubmit, errors, messageFor, summary, classNam
         }}
         onReset={(event) => {
           rest.onReset?.(event);
-          if (!event.defaultPrevented) setShown({});
+          if (event.defaultPrevented) return;
+          setShown({});
+          // lists, switches and sliders do not hear a reset: they start again
+          setRound((now) => now + 1);
         }}
         className={cn("grid gap-6", className)}
       >
@@ -208,7 +214,7 @@ export function Form({ children, onSubmit, errors, messageFor, summary, classNam
             </div>
           )}
         </div>
-        {typeof children === "function" ? children(state) : children}
+        <Fragment key={round}>{typeof children === "function" ? children(state) : children}</Fragment>
       </form>
     </FormContext>
   );

@@ -2,6 +2,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Button } from "../src/ui/button";
+import { CheckboxGroup } from "../src/ui/checkbox-group";
 import { Combobox } from "../src/ui/combobox";
 import { Form, useFormState, type FormErrors } from "../src/ui/form";
 import { Select } from "../src/ui/select";
@@ -98,6 +99,30 @@ describe("Form", () => {
     await waitFor(() => expect(stops).toBeValid());
     await userEvent.keyboard("{Escape}");
     expect(screen.getByRole("alert")).toHaveTextContent("1 alan eksik");
+  });
+
+  it("gives every field its first value back on reset", async () => {
+    render(
+      <Form aria-label="Ayarlar" messageFor={() => "Eksik."}>
+        {({ error }) => (
+          <>
+            <TextField label="Ad" name="name" defaultValue="Ada" required error={error("name")} />
+            <CheckboxGroup label="Diller" name="languages" options={[{ value: "tr", label: "Türkçe" }]} defaultValue={["tr"]} />
+            <Button type="submit">Gönder</Button>
+            <Button type="reset">Geri al</Button>
+          </>
+        )}
+      </Form>,
+    );
+    const form = screen.getByRole<HTMLFormElement>("form", { name: "Ayarlar" });
+    await userEvent.clear(screen.getByRole("textbox"));
+    await userEvent.click(screen.getByRole("checkbox"));
+    await send();
+    expect(screen.getByRole("textbox")).toBeInvalid();
+    await userEvent.click(screen.getByRole("button", { name: "Geri al" }));
+    expect(screen.getByRole("textbox")).toBeValid();
+    expect(screen.getByRole("checkbox")).toBeChecked();
+    expect(Object.fromEntries(new FormData(form))).toEqual({ name: "Ada", languages: "tr" });
   });
 
   it("shows errors that come from outside", () => {

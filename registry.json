@@ -555,6 +555,23 @@
       ]
     },
     {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "The shape of a few values in the height of a line of words, the last one as a dot.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/sparkline.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/sparkline.tsx"
+        }
+      ]
+    },
+    {
       "name": "stat",
       "type": "registry:ui",
       "title": "Stat",

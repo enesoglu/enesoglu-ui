@@ -1006,6 +1006,26 @@
       ]
     },
     {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Walking through many pages: the numbers with the dot on the current one, or one line on a phone.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/pagination.tsx"
+        }
+      ]
+    },
+    {
       "name": "password-field",
       "type": "registry:ui",
       "title": "Password field",

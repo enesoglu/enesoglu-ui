@@ -1,0 +1,17 @@
+{
+  "name": "dialog",
+  "type": "registry:ui",
+  "title": "Dialog",
+  "description": "Dialog window over the see-through layer. DialogClose makes a closing button.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/button"
+  ],
+  "files": [
+    "src/ui/dialog.tsx"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "select",
+  "type": "registry:ui",
+  "title": "Select",
+  "description": "Option picker that looks like the text field until it opens.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/icon"
+  ],
+  "files": [
+    "src/ui/select.tsx"
+  ]
+}

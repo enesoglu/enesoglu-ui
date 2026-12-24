@@ -1,0 +1,13 @@
+{
+  "name": "font",
+  "type": "registry:file",
+  "title": "Font",
+  "description": "System-owned Onest variable font, bundled and self-hosted in latin and latin-ext with its licence. Apps never edit these files.",
+  "dependencies": [
+    "@fontsource-variable/onest"
+  ],
+  "files": [
+    "src/fonts/onest.css",
+    "src/fonts/LICENSE"
+  ]
+}

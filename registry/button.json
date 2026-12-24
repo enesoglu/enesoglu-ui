@@ -1,0 +1,14 @@
+{
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "Primary, secondary, quiet and destructive button, with the hopping dot while busy.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/motion"
+  ],
+  "files": [
+    "src/ui/button.tsx"
+  ]
+}

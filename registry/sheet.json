@@ -1,0 +1,17 @@
+{
+  "name": "sheet",
+  "type": "registry:ui",
+  "title": "Sheet",
+  "description": "Sheet that rises from the bottom edge. SheetClose makes a closing button.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/button"
+  ],
+  "files": [
+    "src/ui/sheet.tsx"
+  ]
+}

@@ -4,103 +4,6 @@
   "homepage": "https://enesoglu.com",
   "items": [
     {
-      "name": "tokens",
-      "type": "registry:file",
-      "title": "Tokens",
-      "description": "System-owned design tokens: colours, radius, easing and font stack, generated from tokens/tokens.json. Apps never edit this file.",
-      "files": [
-        {
-          "path": "tokens.css",
-          "type": "registry:file",
-          "target": "~/tokens.css"
-        }
-      ]
-    },
-    {
-      "name": "font",
-      "type": "registry:file",
-      "title": "Font",
-      "description": "System-owned Onest variable font, bundled and self-hosted in latin and latin-ext with its licence. Apps never edit these files.",
-      "dependencies": [
-        "@fontsource-variable/onest"
-      ],
-      "files": [
-        {
-          "path": "src/fonts/onest.css",
-          "type": "registry:file",
-          "target": "src/fonts/onest.css"
-        },
-        {
-          "path": "src/fonts/LICENSE",
-          "type": "registry:file",
-          "target": "src/fonts/LICENSE"
-        }
-      ]
-    },
-    {
-      "name": "motion",
-      "type": "registry:file",
-      "title": "Motion",
-      "description": "System-owned motion presets and keyframes. Apps never edit these files.",
-      "files": [
-        {
-          "path": "src/brand/motion.ts",
-          "type": "registry:file",
-          "target": "src/brand/motion.ts"
-        },
-        {
-          "path": "src/brand/motion.css",
-          "type": "registry:file",
-          "target": "src/brand/motion.css"
-        }
-      ]
-    },
-    {
-      "name": "utils",
-      "type": "registry:lib",
-      "title": "Utils",
-      "description": "Class name helper used by the components.",
-      "dependencies": [
-        "clsx"
-      ],
-      "files": [
-        {
-          "path": "src/lib/utils.ts",
-          "type": "registry:lib",
-          "target": "src/lib/utils.ts"
-        }
-      ]
-    },
-    {
-      "name": "icon",
-      "type": "registry:file",
-      "title": "Icon",
-      "description": "System-owned UI icon set. Apps never edit this file.",
-      "registryDependencies": [
-        "@enesoglu/utils"
-      ],
-      "files": [
-        {
-          "path": "src/brand/icon.tsx",
-          "type": "registry:file",
-          "target": "src/brand/icon.tsx"
-        }
-      ]
-    },
-    {
-      "name": "app-shape",
-      "type": "registry:file",
-      "title": "App shape",
-      "description": "System-owned six app marks. Apps never edit this file.",
-      "files": [
-        {
-          "path": "src/brand/app-shape.tsx",
-          "type": "registry:file",
-          "target": "src/brand/app-shape.tsx"
-        }
-      ]
-    },
-    {
       "name": "address-logo",
       "type": "registry:file",
       "title": "Address logo",
@@ -119,34 +22,6 @@
           "path": "src/brand/address-logo-data.ts",
           "type": "registry:file",
           "target": "src/brand/address-logo-data.ts"
-        }
-      ]
-    },
-    {
-      "name": "theme-dot",
-      "type": "registry:file",
-      "title": "Theme dot",
-      "description": "System-owned theme switch: the theme comes from the device or the stored choice, and the new theme spreads from the dot. Apps never edit these files.",
-      "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/motion",
-        "@enesoglu/utils"
-      ],
-      "files": [
-        {
-          "path": "src/brand/theme-dot.tsx",
-          "type": "registry:file",
-          "target": "src/brand/theme-dot.tsx"
-        },
-        {
-          "path": "src/brand/theme.ts",
-          "type": "registry:file",
-          "target": "src/brand/theme.ts"
-        },
-        {
-          "path": "public/theme-init.js",
-          "type": "registry:file",
-          "target": "~/public/theme-init.js"
         }
       ]
     },
@@ -170,6 +45,19 @@
       ]
     },
     {
+      "name": "app-shape",
+      "type": "registry:file",
+      "title": "App shape",
+      "description": "System-owned six app marks. Apps never edit this file.",
+      "files": [
+        {
+          "path": "src/brand/app-shape.tsx",
+          "type": "registry:file",
+          "target": "src/brand/app-shape.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -184,82 +72,6 @@
           "path": "src/ui/button.tsx",
           "type": "registry:ui",
           "target": "src/ui/button.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-button",
-      "type": "registry:ui",
-      "title": "Icon button",
-      "description": "Square button for one icon, same weights as the button.",
-      "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/button"
-      ],
-      "files": [
-        {
-          "path": "src/ui/icon-button.tsx",
-          "type": "registry:ui",
-          "target": "src/ui/icon-button.tsx"
-        }
-      ]
-    },
-    {
-      "name": "text-field",
-      "type": "registry:ui",
-      "title": "Text field",
-      "description": "Labelled single-line field with hint and error.",
-      "dependencies": [
-        "@base-ui/react@^1.10.0"
-      ],
-      "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils"
-      ],
-      "files": [
-        {
-          "path": "src/ui/text-field.tsx",
-          "type": "registry:ui",
-          "target": "src/ui/text-field.tsx"
-        }
-      ]
-    },
-    {
-      "name": "textarea",
-      "type": "registry:ui",
-      "title": "Textarea",
-      "description": "Labelled multiline field with hint and error.",
-      "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils"
-      ],
-      "files": [
-        {
-          "path": "src/ui/textarea.tsx",
-          "type": "registry:ui",
-          "target": "src/ui/textarea.tsx"
-        }
-      ]
-    },
-    {
-      "name": "select",
-      "type": "registry:ui",
-      "title": "Select",
-      "description": "Option picker that looks like the text field until it opens.",
-      "dependencies": [
-        "@base-ui/react@^1.10.0"
-      ],
-      "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon"
-      ],
-      "files": [
-        {
-          "path": "src/ui/select.tsx",
-          "type": "registry:ui",
-          "target": "src/ui/select.tsx"
         }
       ]
     },
@@ -285,6 +97,120 @@
       ]
     },
     {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Dialog window over the see-through layer. DialogClose makes a closing button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "font",
+      "type": "registry:file",
+      "title": "Font",
+      "description": "System-owned Onest variable font, bundled and self-hosted in latin and latin-ext with its licence. Apps never edit these files.",
+      "dependencies": [
+        "@fontsource-variable/onest"
+      ],
+      "files": [
+        {
+          "path": "src/fonts/onest.css",
+          "type": "registry:file",
+          "target": "src/fonts/onest.css"
+        },
+        {
+          "path": "src/fonts/LICENSE",
+          "type": "registry:file",
+          "target": "src/fonts/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon button",
+      "description": "Square button for one icon, same weights as the button.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/icon-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "registry:file",
+      "title": "Icon",
+      "description": "System-owned UI icon set. Apps never edit this file.",
+      "registryDependencies": [
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/brand/icon.tsx",
+          "type": "registry:file",
+          "target": "src/brand/icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "registry:file",
+      "title": "Motion",
+      "description": "System-owned motion presets and keyframes. Apps never edit these files.",
+      "files": [
+        {
+          "path": "src/brand/motion.ts",
+          "type": "registry:file",
+          "target": "src/brand/motion.ts"
+        },
+        {
+          "path": "src/brand/motion.css",
+          "type": "registry:file",
+          "target": "src/brand/motion.css"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Progress bar in the app colour.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/progress.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/progress.tsx"
+        }
+      ]
+    },
+    {
       "name": "radio",
       "type": "registry:ui",
       "title": "Radio",
@@ -301,6 +227,66 @@
           "path": "src/ui/radio.tsx",
           "type": "registry:ui",
           "target": "src/ui/radio.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Option picker that looks like the text field until it opens.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon"
+      ],
+      "files": [
+        {
+          "path": "src/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Sheet that rises from the bottom edge. SheetClose makes a closing button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/sheet.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "type": "registry:ui",
+      "title": "Status line",
+      "description": "Status line with a dot or an alert and its words.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon"
+      ],
+      "files": [
+        {
+          "path": "src/ui/status.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/status.tsx"
         }
       ]
     },
@@ -345,70 +331,10 @@
       ]
     },
     {
-      "name": "dialog",
+      "name": "text-field",
       "type": "registry:ui",
-      "title": "Dialog",
-      "description": "Dialog window over the see-through layer. DialogClose makes a closing button.",
-      "dependencies": [
-        "@base-ui/react@^1.10.0"
-      ],
-      "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/button"
-      ],
-      "files": [
-        {
-          "path": "src/ui/dialog.tsx",
-          "type": "registry:ui",
-          "target": "src/ui/dialog.tsx"
-        }
-      ]
-    },
-    {
-      "name": "sheet",
-      "type": "registry:ui",
-      "title": "Sheet",
-      "description": "Sheet that rises from the bottom edge. SheetClose makes a closing button.",
-      "dependencies": [
-        "@base-ui/react@^1.10.0"
-      ],
-      "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/button"
-      ],
-      "files": [
-        {
-          "path": "src/ui/sheet.tsx",
-          "type": "registry:ui",
-          "target": "src/ui/sheet.tsx"
-        }
-      ]
-    },
-    {
-      "name": "status",
-      "type": "registry:ui",
-      "title": "Status line",
-      "description": "Status line with a dot or an alert and its words.",
-      "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon"
-      ],
-      "files": [
-        {
-          "path": "src/ui/status.tsx",
-          "type": "registry:ui",
-          "target": "src/ui/status.tsx"
-        }
-      ]
-    },
-    {
-      "name": "progress",
-      "type": "registry:ui",
-      "title": "Progress",
-      "description": "Progress bar in the app colour.",
+      "title": "Text field",
+      "description": "Labelled single-line field with hint and error.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
       ],
@@ -418,9 +344,83 @@
       ],
       "files": [
         {
-          "path": "src/ui/progress.tsx",
+          "path": "src/ui/text-field.tsx",
           "type": "registry:ui",
-          "target": "src/ui/progress.tsx"
+          "target": "src/ui/text-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Labelled multiline field with hint and error.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-dot",
+      "type": "registry:file",
+      "title": "Theme dot",
+      "description": "System-owned theme switch: the theme comes from the device or the stored choice, and the new theme spreads from the dot. Apps never edit these files.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/motion",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/brand/theme-dot.tsx",
+          "type": "registry:file",
+          "target": "src/brand/theme-dot.tsx"
+        },
+        {
+          "path": "src/brand/theme.ts",
+          "type": "registry:file",
+          "target": "src/brand/theme.ts"
+        },
+        {
+          "path": "public/theme-init.js",
+          "type": "registry:file",
+          "target": "~/public/theme-init.js"
+        }
+      ]
+    },
+    {
+      "name": "tokens",
+      "type": "registry:file",
+      "title": "Tokens",
+      "description": "System-owned design tokens: colours, radius, easing and font stack, generated from tokens/tokens.json. Apps never edit this file.",
+      "files": [
+        {
+          "path": "tokens.css",
+          "type": "registry:file",
+          "target": "~/tokens.css"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "Class name helper used by the components.",
+      "dependencies": [
+        "clsx"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "src/lib/utils.ts"
         }
       ]
     }

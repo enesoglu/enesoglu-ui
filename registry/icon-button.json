@@ -1,0 +1,14 @@
+{
+  "name": "icon-button",
+  "type": "registry:ui",
+  "title": "Icon button",
+  "description": "Square button for one icon, same weights as the button.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/button"
+  ],
+  "files": [
+    "src/ui/icon-button.tsx"
+  ]
+}

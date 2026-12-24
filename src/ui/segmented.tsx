@@ -68,7 +68,7 @@ function Segment({ item, off, children }: { item: SegmentedItem; off?: boolean; 
   return (
     <label
       className={cn(
-        "group relative flex min-h-[calc(var(--control-height)-4px)] min-w-fit flex-1 cursor-pointer items-center justify-center bg-paper px-7 text-center text-base text-ink select-none",
+        "group relative flex min-h-[calc(var(--control-height)-4px)] min-w-fit flex-1 cursor-pointer items-center justify-center bg-paper px-7 py-2 text-center text-base text-ink select-none",
         // the ring is drawn inside, because the box cuts off what sticks out
         "after:pointer-events-none after:absolute after:inset-1 after:rounded-item has-focus-visible:after:outline-3 has-focus-visible:after:outline-ink",
         off && "pointer-events-none",

@@ -119,6 +119,29 @@
       ]
     },
     {
+      "name": "confirm-dialog",
+      "type": "registry:ui",
+      "title": "Confirm dialog",
+      "description": "Question before something is deleted or lost. It waits for the work and says when it failed.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/button",
+        "@enesoglu/status"
+      ],
+      "files": [
+        {
+          "path": "src/ui/confirm-dialog.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/confirm-dialog.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -155,6 +178,29 @@
           "path": "src/ui/dot.tsx",
           "type": "registry:ui",
           "target": "src/ui/dot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Window on the side of the screen, with a fixed title and buttons. DrawerClose makes a closing button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/button",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/drawer.tsx"
         }
       ]
     },

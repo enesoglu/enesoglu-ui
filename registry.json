@@ -268,6 +268,25 @@
       ]
     },
     {
+      "name": "inline-loading",
+      "type": "registry:ui",
+      "title": "Inline loading",
+      "description": "One line that follows an action: working, done or failed.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/inline-loading.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/inline-loading.tsx"
+        }
+      ]
+    },
+    {
       "name": "motion",
       "type": "registry:file",
       "title": "Motion",

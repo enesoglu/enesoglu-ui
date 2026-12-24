@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "tokens:build": "node scripts/build-tokens.mjs",
+    "logo:build": "node scripts/build-address-logo.mjs",
     "registry:build": "shadcn build registry.json",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

@@ -266,6 +266,25 @@
       ]
     },
     {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Checks its fields, shows their errors and waits for the answer.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/form.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/form.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-button",
       "type": "registry:ui",
       "title": "Icon button",

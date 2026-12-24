@@ -1,0 +1,13 @@
+{
+  "name": "empty-state",
+  "type": "registry:ui",
+  "title": "Empty state",
+  "description": "What a list or a page shows when there is nothing in it, with the one thing to do.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils"
+  ],
+  "files": [
+    "src/ui/empty-state.tsx"
+  ]
+}

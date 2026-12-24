@@ -1408,6 +1408,25 @@
       ]
     },
     {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "The way through a task: numbers, the dot on the current one, a check on what is done, an error word on what failed.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/steps.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/steps.tsx"
+        }
+      ]
+    },
+    {
       "name": "styles",
       "type": "registry:lib",
       "title": "Styles",

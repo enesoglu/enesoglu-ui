@@ -6,7 +6,7 @@ import { cn } from "../lib/utils";
 
 /**
  * One link inside a sentence: the words stay in the ink of the text around
- * them and a 2 px `line` underline marks them, growing to ink when pointed
+ * them and a 2 px `edge` underline marks them, growing to ink when pointed
  * at or focused. A link to another site carries the arrow and says so to
  * screen readers; it opens in the same tab.
  */
@@ -40,9 +40,9 @@ export function Link({
       className: cn(
         // the hit area is 44 px tall without moving the lines around it
         "inline-block -my-2.5 min-h-target min-w-target rounded-item py-2.5",
-        "text-ink underline decoration-line decoration-2 underline-offset-4 wrap-anywhere",
+        "underline decoration-edge decoration-2 underline-offset-4 wrap-anywhere",
         "hover:decoration-ink focus-visible:decoration-ink",
-        quiet && "text-quiet hover:text-ink",
+        quiet ? "text-quiet hover:text-ink" : "text-ink",
         focusRing,
         className,
       ),
@@ -57,8 +57,9 @@ export function Link({
                 aria-hidden="true"
                 className="ms-1 inline-block align-[-0.1em] text-quiet"
               />
-              {" "}
-              <span className="sr-only">{externalLabel}</span>
+              <span className="sr-only" style={{ display: "block" }}>
+                {externalLabel}
+              </span>
             </>
           )}
         </>

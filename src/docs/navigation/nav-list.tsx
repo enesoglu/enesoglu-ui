@@ -61,15 +61,21 @@ function Folded() {
         aria-label="folded places"
         groups={[
           {
+            label: "Receipts",
+            collapsible: true,
+            items: [
+              { label: "To check", href: "#/to-check", icon: "receipt", count: 3 },
+              { label: "Archive", href: "#/archive", icon: "archive" },
+            ],
+          },
+          {
             label: "Settings",
             collapsible: true,
             defaultOpen: false,
-            items: receiptNav[0].items.slice(0, 2),
-          },
-          {
-            label: "Receipts",
-            collapsible: true,
-            items: receiptNav[1].items,
+            items: [
+              { label: "Categories", href: "#/categories", icon: "tag" },
+              { label: "Photos", href: "#/photos", icon: "image" },
+            ],
           },
         ]}
       />
@@ -78,7 +84,7 @@ function Folded() {
 }
 
 /** The link of a router, in place of `<a>`. */
-function ARouter() {
+function WithARouter() {
   const RouterLink = ({ to, ...rest }: { to: string } & React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
     <a {...rest} href={to} data-to={to} />
   );
@@ -101,7 +107,7 @@ function ARouter() {
 
 export default {
   use: "The places of one app at the side of the screen: a tool's sections, the parts of a settings page.",
-  examples: { Default, WithoutIcons, Folded, ARouter },
+  examples: { Default, WithoutIcons, Folded, WithARouter },
   keys: [
     ["Tab", "Goes to the next place"],
     ["Enter", "Opens a folded group, or goes to the place"],

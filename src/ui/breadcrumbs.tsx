@@ -35,7 +35,8 @@ export interface BreadcrumbsProps extends Omit<ComponentProps<"nav">, "children"
   hiddenLabel?: string;
 }
 
-const crumb = "inline-flex min-h-target min-w-target items-center rounded-control pt-0.5 text-base";
+const crumb =
+  "inline-flex min-h-target min-w-target max-w-full items-center gap-2 rounded-control pt-0.5 text-base wrap-anywhere";
 const chevron = "shrink-0 text-quiet rtl:-scale-x-100";
 
 function Place({ item }: { item: BreadcrumbItem }) {
@@ -75,13 +76,10 @@ export function Breadcrumbs({
     ? items.slice(1, -2).map((item) => ({ label: item.label, href: item.href, render: item.render }))
     : [];
   return (
-    <nav aria-label={label} className={cn("max-w-full", className)} {...rest}>
+    <nav aria-label={label} className={className} {...rest}>
       <ol role="list" className="flex flex-wrap items-center">
         {shown.map((item, index) => (
-          <li key={index} className="flex min-w-0 items-center">
-            {index > 0 && (
-              <Icon name="right" size={14} aria-hidden="true" className={cn(chevron, "mx-2")} />
-            )}
+          <li key={index} className="flex min-w-0 max-w-full items-center">
             {item === null ? (
               <Menu
                 trigger={
@@ -97,6 +95,9 @@ export function Breadcrumbs({
               />
             ) : (
               <Place item={item} />
+            )}
+            {index < shown.length - 1 && (
+              <Icon name="right" size={14} aria-hidden="true" className={cn(chevron, "mx-2")} />
             )}
           </li>
         ))}

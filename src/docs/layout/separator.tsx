@@ -21,9 +21,9 @@ function BetweenSections() {
 function BetweenPanes() {
   return (
     <div className="flex h-40 gap-6">
-      <div className="flex-1 rounded-control border border-line p-4 text-base text-quiet">The code pane</div>
+      <div className="flex-1 py-2 text-base text-quiet">The code pane</div>
       <Separator orientation="vertical" />
-      <div className="flex-1 rounded-control border border-line p-4 text-base text-quiet">The print pane</div>
+      <div className="flex-1 py-2 text-base text-quiet">The print pane</div>
     </div>
   );
 }

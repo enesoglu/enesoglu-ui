@@ -48,9 +48,9 @@ export interface NavListProps extends Omit<ComponentProps<"nav">, "children"> {
   groups: NavListGroup[];
 }
 
-const row =
-  "flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-control px-2 text-base font-medium text-quiet hover:text-ink";
-const heading = "flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-control px-2 text-base font-medium text-ink";
+const row = "flex min-h-11 w-full items-center gap-2.5 rounded-control px-2 text-base";
+const heading =
+  "group flex min-h-target w-full cursor-pointer items-center justify-between gap-2.5 rounded-control text-start text-sm font-medium text-ink";
 
 function Place({ item, marks }: { item: NavItem; marks: boolean }) {
   const link = item.href !== undefined || item.render !== undefined;
@@ -60,7 +60,11 @@ function Place({ item, marks }: { item: NavItem; marks: boolean }) {
     props: {
       href: link ? item.href : undefined,
       "aria-current": item.current ? "page" : undefined,
-      className: cn(row, item.current && "text-ink font-extrabold", link && focusRing),
+      className: cn(
+        row,
+        item.current ? "font-extrabold text-ink" : "font-medium text-quiet",
+        link && cn("cursor-pointer", !item.current && "hover:text-ink", focusRing),
+      ),
       children: (
         <>
           {marks && (
@@ -109,13 +113,15 @@ export function NavList({ groups, className, ...rest }: NavListProps) {
               onOpenChange={group.onOpenChange && ((open: boolean) => group.onOpenChange?.(open))}
               className="flex flex-col gap-2"
             >
-              <Collapsible.Trigger className={cn(heading, "justify-between", focusRing)}>
-                <span className="min-w-0 break-words">{group.label}</span>
-                <span className="grid size-5 shrink-0 place-items-center">
-                  <Icon name="plus" size={20} className="group-data-[panel-open]:hidden" />
-                  <Icon name="minus" size={20} className="hidden group-data-[panel-open]:block" />
-                </span>
-              </Collapsible.Trigger>
+              <div className="border-b border-line">
+                <Collapsible.Trigger className={cn(heading, focusRing)}>
+                  <span className="min-w-0 break-words">{group.label}</span>
+                  <span className="grid size-5 shrink-0 place-items-center">
+                    <Icon name="plus" size={20} className="group-data-[panel-open]:hidden" />
+                    <Icon name="minus" size={20} className="hidden group-data-[panel-open]:block" />
+                  </span>
+                </Collapsible.Trigger>
+              </div>
               <Collapsible.Panel
                 className={cn(
                   "h-(--collapsible-panel-height) transition-[height] duration-row ease-brand motion-reduce:transition-none",

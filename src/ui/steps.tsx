@@ -27,18 +27,41 @@ export interface StepsProps extends Omit<ComponentProps<"ol">, "children"> {
 }
 
 /** The mark of one step: its number, the dot on the current one, a check on a done one. */
-function Mark({ index, current, error }: { index: number; current: number; error?: ReactNode }) {
-  const box = "grid size-8 shrink-0 place-items-center text-lg/5 font-bold text-ink";
-  if (error !== undefined) return <span className={box}><Icon name="alert" size={20} className="text-error" /></span>;
-  if (index < current) return <span className={box}><Icon name="check" size={20} /></span>;
-  if (index === current)
+function Mark({
+  index,
+  current,
+  error,
+  className,
+}: {
+  index: number;
+  current: number;
+  error?: ReactNode;
+  className?: string;
+}) {
+  const box = cn("flex h-8 min-w-8 shrink-0 items-center justify-center text-lg/5", className);
+  if (error !== undefined) {
     return (
-      <span className={cn(box, "flex items-center gap-1.5")}>
+      <span className={box}>
+        <Icon name="alert" size={20} className="text-error" />
+      </span>
+    );
+  }
+  if (index < current) {
+    return (
+      <span className={cn(box, "text-ink")}>
+        <Icon name="check" size={20} />
+      </span>
+    );
+  }
+  if (index === current) {
+    return (
+      <span className={cn(box, "gap-1.5 font-bold text-ink")}>
         <Dot />
         {index + 1}
       </span>
     );
-  return <span className={box}>{index + 1}</span>;
+  }
+  return <span className={cn(box, "font-medium text-quiet")}>{index + 1}</span>;
 }
 
 export function Steps({
@@ -52,42 +75,52 @@ export function Steps({
   return (
     <ol
       role="list"
-      className={cn(vertical ? "flex flex-col" : "flex flex-wrap items-center", className)}
+      className={cn("flex flex-col", !vertical && "sm:flex-row sm:items-center", className)}
       {...rest}
     >
-      {steps.map((step, index) => (
-        <li
-          key={index}
-          aria-current={index === current ? "step" : undefined}
-          className={cn("flex gap-2", vertical ? "gap-x-4" : "items-center")}
-        >
-          {vertical ? (
-            <>
-              <span className="flex flex-col items-center">
-                <Mark index={index} current={current} error={step.error} />
-                {index < steps.length - 1 && <span className="my-2 w-px flex-1 bg-line" />}
+      {steps.map((step, index) => {
+        const last = index === steps.length - 1;
+        return (
+          <li
+            key={index}
+            aria-current={index === current ? "step" : undefined}
+            className={cn(
+              "grid grid-cols-[2.5rem_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-3",
+              !last && "min-h-18",
+              !vertical && "sm:flex sm:items-center sm:gap-2",
+              !vertical && !last && "sm:min-h-0",
+            )}
+          >
+            <Mark
+              index={index}
+              current={current}
+              error={step.error}
+              className="col-start-1 row-start-1 justify-self-center"
+            />
+            <span
+              className={cn(
+                "col-start-2 row-span-2 min-w-0 break-words pt-1.5 text-base/5",
+                !vertical && "sm:pt-0",
+                !last && (vertical ? "pb-6" : "pb-6 sm:pb-0"),
+              )}
+            >
+              <span className={index === current ? "font-bold text-ink" : "font-medium text-quiet"}>
+                {step.label}
               </span>
-              <span className={cn("min-w-0 break-words pb-7 text-base/5", index < steps.length - 1 && "pt-1")}>
-                <span className={cn(index === current ? "font-bold text-ink" : "font-medium text-quiet")}>
-                  {step.label}
-                </span>
-                {step.error && <span className="ms-2 text-error">{step.error}</span>}
-              </span>
-            </>
-          ) : (
-            <>
-              <Mark index={index} current={current} error={step.error} />
-              <span className="min-w-0 break-words text-base/5">
-                <span className={cn(index === current ? "font-bold text-ink" : "font-medium text-quiet")}>
-                  {step.label}
-                </span>
-                {step.error && <span className="ms-2 text-error">{step.error}</span>}
-              </span>
-              {index < steps.length - 1 && <span className="mx-3 h-px min-w-6 flex-1 bg-line" />}
-            </>
-          )}
-        </li>
-      ))}
+              {step.error && <span className="ms-2 text-error">{step.error}</span>}
+            </span>
+            {!last && (
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "col-start-1 row-start-2 my-2 w-px justify-self-center self-stretch bg-line",
+                  !vertical && "sm:mx-3 sm:my-0 sm:h-px sm:w-auto sm:min-w-6 sm:flex-1 sm:self-center",
+                )}
+              />
+            )}
+          </li>
+        );
+      })}
     </ol>
   );
 }

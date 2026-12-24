@@ -11,6 +11,7 @@ function Top() {
     <AppShell
       app="receipt"
       mainId="receipt-page"
+      fill={false}
       sections={[
         { label: "Receipts", href: "#/layout/app-shell", current: true, count: 3 },
         { label: "Spending", href: "#/spending" },
@@ -38,6 +39,7 @@ function Side() {
       app="cv"
       layout="side"
       mainId="cv-page"
+      fill={false}
       navigation={
         <NavList
           aria-label="cv places"

@@ -11,7 +11,7 @@ function Default() {
   );
 }
 
-/** Near the end: two done, one to go. */
+/** Near the end: three done, the last one open. */
 function AlmostDone() {
   return (
     <Steps

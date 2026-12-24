@@ -13,6 +13,9 @@ describe("Separator", () => {
   it("names the group it divides", () => {
     render(<Separator label="Mağazalar" />);
     expect(screen.getByRole("separator", { name: "Mağazalar" })).toBeInTheDocument();
+    const label = screen.getByText("Mağazalar");
+    expect(label).toHaveClass("text-quiet");
+    expect(label).not.toHaveClass("text-ink");
   });
 
   it("runs the other way and says so", () => {

@@ -31,7 +31,7 @@ function Stored() {
   const [size, setSize] = useState(45);
   return (
     <div>
-      <p role="status" className="pb-3 text-base text-quiet">
+      <p role="status" className="hidden pb-3 text-base text-quiet md:block">
         The code pane is {Math.round(size)} percent of the row.
       </p>
       <div className="h-72 border-y border-line">
@@ -50,8 +50,8 @@ function Folded() {
     <div className="h-64 border-y border-line">
       <SplitPane labels={["List", "Details"]} defaultSize={30} min={0}>
         <ul className="divide-y divide-line">
-          <li className="px-6 py-3 text-base">128. fiş</li>
-          <li className="px-6 py-3 text-base">127. fiş</li>
+          <li className="px-6 py-3 text-base">Receipt 128</li>
+          <li className="px-6 py-3 text-base">Receipt 127</li>
         </ul>
         <p className="p-6 text-base/5 text-quiet">The details of the picked receipt.</p>
       </SplitPane>

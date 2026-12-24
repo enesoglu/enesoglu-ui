@@ -22,9 +22,14 @@ describe("NavList", () => {
     const nav = screen.getByRole("navigation", { name: "receipt yerleri" });
     const current = within(nav).getByRole("link", { name: "Kontrol 3" });
     expect(current).toHaveAttribute("aria-current", "page");
-    expect(current).toHaveClass("font-extrabold");
+    expect(current).toHaveClass("font-extrabold", "text-ink");
+    expect(current).not.toHaveClass("font-medium");
+    expect(current).not.toHaveClass("text-quiet");
     expect(current.querySelector("span")).toBeInTheDocument(); // the dot
-    expect(within(nav).getByRole("link", { name: "Bitti 41" })).not.toHaveAttribute("aria-current");
+    const other = within(nav).getByRole("link", { name: "Bitti 41" });
+    expect(other).not.toHaveAttribute("aria-current");
+    expect(other).toHaveClass("font-medium", "text-quiet");
+    expect(other).not.toHaveClass("font-extrabold");
   });
 
   it("starts every row's words at one edge when one row has an icon", () => {
@@ -63,10 +68,13 @@ describe("NavList", () => {
       />,
     );
     const group = screen.getByRole("button", { name: "Ayarlar" });
+    expect(group).toHaveClass("group", "text-sm", "font-medium");
     expect(group).toHaveAttribute("aria-expanded", "false");
+    expect(group).not.toHaveAttribute("data-panel-open");
     expect(screen.queryByRole("link", { name: "Kategoriler" })).toBeNull();
     await userEvent.click(group);
     expect(group).toHaveAttribute("aria-expanded", "true");
+    expect(group).toHaveAttribute("data-panel-open");
     expect(await screen.findByRole("link", { name: "Kategoriler" })).toBeInTheDocument();
     expect(onOpenChange).toHaveBeenLastCalledWith(true);
   });

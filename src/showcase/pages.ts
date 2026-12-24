@@ -45,8 +45,12 @@ export const groups = [...new Set(pages.map((page) => page.group))];
 
 export const pageOf = (name: string) => pages.find((page) => page.name === name);
 
-/** "text-field" and "WithHint" both read as a sentence: "Text field", "With hint". */
+/** "text-field", "WithHint" and "InASentence" all read as a sentence. */
 export function sentence(name: string) {
-  const words = name.replace(/([a-z\d])([A-Z])/g, "$1 $2").replaceAll("-", " ").toLowerCase();
+  const words = name
+    .replace(/([a-z\d])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2")
+    .replaceAll("-", " ")
+    .toLowerCase();
   return words.charAt(0).toUpperCase() + words.slice(1);
 }

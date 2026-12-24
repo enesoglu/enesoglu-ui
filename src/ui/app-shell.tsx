@@ -57,6 +57,8 @@ export interface AppShellProps {
   menuLabel?: string;
   /** The word that opens the menu of further sections. */
   moreLabel?: string;
+  /** Fills at least the height of the screen; turn off when the shell sits inside a smaller box. */
+  fill?: boolean;
   /** Classes for the whole shell. */
   className?: string;
 }
@@ -72,9 +74,11 @@ function SectionWord({ section, large = false }: { section: AppShellSection; lar
       "aria-current": section.current ? "page" : undefined,
       className: cn(
         large
-          ? "flex min-h-14 items-center gap-3 text-2xl/8 font-bold break-words"
+          ? "flex min-h-14 items-center gap-3 text-2xl/8 break-words"
           : "inline-flex min-h-11 min-w-11 items-center gap-2 pt-0.5 text-lg/5",
-        section.current ? "text-ink font-extrabold" : link && "cursor-pointer text-quiet font-medium hover:text-ink",
+        section.current
+          ? "font-extrabold text-ink"
+          : cn("font-medium text-quiet", link && "cursor-pointer hover:text-ink"),
         link && focusRing,
       ),
       children: (
@@ -105,6 +109,7 @@ export function AppShell({
   skipLabel = "Skip to content",
   menuLabel = "Menu",
   moreLabel = "More",
+  fill = true,
   className,
 }: AppShellProps) {
   const drawerContent =
@@ -126,7 +131,7 @@ export function AppShell({
       </div>
     );
   return (
-    <div className={cn("flex min-h-dvh flex-col bg-paper text-ink", className)}>
+    <div data-app={app} className={cn("flex flex-col bg-paper text-ink", fill && "min-h-dvh", className)}>
       <a
         href={`#${mainId}`}
         className={cn(
@@ -137,11 +142,11 @@ export function AppShell({
       >
         {skipLabel}
       </a>
-      <header className="sticky top-0 z-sticky flex min-h-18 flex-wrap items-center gap-x-8 gap-y-3 border-b border-line bg-paper px-5 md:min-h-24 md:px-10">
+      <header className="sticky top-0 z-sticky flex min-h-18 items-center gap-x-2 border-b border-line bg-paper px-4 md:min-h-24 md:flex-wrap md:gap-x-8 md:gap-y-3 md:px-10">
         <a
           href={homeHref}
           aria-label={`${app} home`}
-          className={cn("inline-flex min-h-11 min-w-11 items-center rounded-control text-accent-text", focusRing)}
+          className={cn("inline-flex min-h-11 min-w-11 shrink-0 items-center rounded-control text-accent-text", focusRing)}
         >
           <AppShape app={app} height={34} />
         </a>
@@ -152,6 +157,7 @@ export function AppShell({
             ))}
             {more.length > 0 && (
               <Menu
+                data-app={app}
                 trigger={
                   <button
                     type="button"
@@ -182,9 +188,9 @@ export function AppShell({
         )}
         <Drawer
           trigger={
-            <Button kind="quiet" size="small" className="md:hidden">
+            <Button kind="quiet" size="small" className="shrink-0 md:hidden">
               <Icon name="menu" size={20} />
-              {menuLabel}
+              <span className="sr-only min-[400px]:not-sr-only">{menuLabel}</span>
             </Button>
           }
           title={app}
@@ -193,7 +199,7 @@ export function AppShell({
         >
           {drawerContent}
         </Drawer>
-        <div className="ms-auto flex items-center gap-3">
+        <div className="ms-auto flex shrink-0 items-center gap-1 md:gap-3">
           <ThemeDot size={16} />
           <a
             href="https://enesoglu.com"
@@ -208,7 +214,12 @@ export function AppShell({
       </header>
       {layout === "side" ? (
         <div className="min-w-0 flex-1 md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
-          <div className="hidden min-w-0 border-e border-line px-5 py-8 md:sticky md:top-24 md:block md:h-[calc(100dvh-6rem)] md:overflow-y-auto">
+          <div
+            className={cn(
+              "hidden min-w-0 border-e border-line px-5 py-8 md:block",
+              fill && "md:sticky md:top-24 md:h-[calc(100dvh-6rem)] md:overflow-y-auto",
+            )}
+          >
             {navigation}
           </div>
           <div className="min-w-0 flex-1 px-5 pt-8 pb-24 md:px-10 md:pt-14">{children}</div>

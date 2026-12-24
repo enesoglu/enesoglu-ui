@@ -1,17 +1,14 @@
 import type { Doc } from "../../showcase/doc";
 import { Link } from "../../ui/link";
 
-/** The underline is the colour of a list line and turns to ink when pointed at. */
+/** The underline is edge grey and turns to ink when pointed at. */
 function InASentence() {
   return (
     <p className="max-w-[65ch] text-lg/7">
       Receipts are read by hand for now; read about{" "}
       <Link href="#/navigation/link">how a receipt is checked</Link> before you
       send one. The address of the source code is{" "}
-      <Link href="https://github.com" external>
-        github.com
-      </Link>
-      .
+      <Link href="https://github.com" external>github.com</Link>.
     </p>
   );
 }
@@ -30,7 +27,7 @@ function Quiet() {
 }
 
 /** The link of a router, with its own element in place of `<a>`. */
-function ARouter() {
+function WithARouter() {
   const RouterLink = ({ to, ...rest }: { to: string } & React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
     <a {...rest} data-to={to} href={to} />
   );
@@ -53,7 +50,7 @@ function LongWord() {
 
 export default {
   use: "One place to go, inside a sentence. For rows of places use the link list; for the sections of an app use its navigation.",
-  examples: { InASentence, Quiet, ARouter, LongWord },
+  examples: { InASentence, Quiet, WithARouter, LongWord },
   keys: [
     ["Tab", "Goes to the next link"],
     ["Enter", "Opens it"],

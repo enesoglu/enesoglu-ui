@@ -12,6 +12,19 @@ describe("Link", () => {
     const link = screen.getByRole("link", { name: "About the app" });
     expect(link).toHaveAttribute("href", "/about");
     expect(link).toHaveAttribute("title", "About the app");
+    expect(link).toHaveClass("decoration-edge", "text-ink");
+    expect(link).not.toHaveClass("decoration-line");
+  });
+
+  it("uses quiet grey without clashing with ink when quiet", () => {
+    render(
+      <Link href="/last" quiet>
+        Look at the last one
+      </Link>,
+    );
+    const link = screen.getByRole("link", { name: "Look at the last one" });
+    expect(link).toHaveClass("text-quiet");
+    expect(link).not.toHaveClass("text-ink");
   });
 
   it("says that it goes to another site and keeps the same tab", () => {
@@ -23,6 +36,9 @@ describe("Link", () => {
     const link = screen.getByRole("link", { name: "github.com (başka site)" });
     expect(link).toHaveAttribute("rel", "noopener");
     expect(link).not.toHaveAttribute("target");
+    // no visible space node after the external arrow
+    expect(link.childNodes).toHaveLength(3);
+    expect(link.lastElementChild).toHaveClass("sr-only");
   });
 
   it("draws the link of a router with the classes of a link", () => {

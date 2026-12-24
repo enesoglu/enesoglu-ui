@@ -33,7 +33,7 @@ function Collapsed() {
 }
 
 /** The trail of a router, drawn with its own link element. */
-function ARouter() {
+function WithARouter() {
   const RouterLink = ({ to, ...rest }: { to: string } & React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
     <a {...rest} href={to} data-to={to} />
   );
@@ -54,11 +54,11 @@ function LongNames() {
   return (
     <Breadcrumbs
       label="Long trail"
-      className="max-w-88"
       items={[
         { label: "Haushaltsausgabenzusammenfassungen", href: "#/layout/breadcrumbs" },
-        { label: "Beispielmarkt am Bahnhof", href: "#/layout/breadcrumbs" },
-        { label: "March", current: true },
+        { label: "Example Market at the central station", href: "#/layout/breadcrumbs" },
+        { label: "Monthly archive for the first quarter", href: "#/layout/breadcrumbs" },
+        { label: "Receipt check for March 2026", current: true },
       ]}
     />
   );
@@ -66,7 +66,7 @@ function LongNames() {
 
 export default {
   use: "The trail of pages above the current one, under the title of a page or above its rows.",
-  examples: { Default, Collapsed, ARouter, LongNames },
+  examples: { Default, Collapsed, WithARouter, LongNames },
   keys: [
     ["Tab", "Goes to the next crumb"],
     ["Enter", "Opens the hidden crumbs, then picks one"],

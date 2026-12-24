@@ -20,7 +20,7 @@ export function Separator({ orientation = "horizontal", label, className }: Sepa
     if (!label) return <div role="separator" aria-orientation="vertical" className={cn("w-px self-stretch bg-line", className)} />;
     return (
       <div role="separator" aria-orientation="vertical" aria-label={label} className={cn("flex flex-col items-start gap-2 self-stretch", className)}>
-        <p className="text-sm font-medium text-ink">{label}</p>
+        <p className="text-sm font-medium text-quiet">{label}</p>
         <div className="w-px flex-1 bg-line" />
       </div>
     );
@@ -28,7 +28,7 @@ export function Separator({ orientation = "horizontal", label, className }: Sepa
   if (!label) return <hr className={cn("h-px w-full border-0 bg-line", className)} />;
   return (
     <div role="separator" aria-label={label} className={cn("border-b border-line pb-2", className)}>
-      <p className="text-sm font-medium text-ink">{label}</p>
+      <p className="text-sm font-medium text-quiet">{label}</p>
     </div>
   );
 }

@@ -28,7 +28,13 @@ describe("Steps", () => {
     const [done, now, upcoming] = within(screen.getByRole("list")).getAllByRole("listitem");
     expect(done.querySelector("svg")).toBeInTheDocument();
     expect(now.querySelectorAll("span")[1]).toBeInTheDocument(); // the dot
-    expect(upcoming.textContent).toContain("3");
+    const currentMark = within(now).getByText("2");
+    expect(currentMark).toHaveClass("flex", "gap-1.5", "font-bold", "text-ink");
+    expect(currentMark).not.toHaveClass("grid");
+    const upcomingMark = within(upcoming).getByText("3");
+    expect(upcomingMark).toHaveClass("font-medium", "text-quiet");
+    expect(upcomingMark).not.toHaveClass("font-bold");
+    expect(upcomingMark).not.toHaveClass("text-ink");
   });
 
   it("draws the error icon and its word in the error colour", () => {

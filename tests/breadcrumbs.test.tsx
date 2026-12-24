@@ -21,7 +21,13 @@ describe("Breadcrumbs", () => {
     expect(links).toHaveLength(2);
     expect(links[0]).toHaveAttribute("href", "/ayarlar");
     expect(links[1]).not.toHaveAttribute("aria-current");
-    expect(screen.getByText("Örnek Market")).toHaveAttribute("aria-current", "page");
+    const current = screen.getByText("Örnek Market");
+    expect(current).toHaveAttribute("aria-current", "page");
+    expect(current).toHaveClass("gap-2");
+    // the chevron belongs after each crumb rather than before the next
+    expect(trail[0].querySelector("svg")).toBeInTheDocument();
+    expect(trail[1].querySelector("svg")).toBeInTheDocument();
+    expect(trail[2].querySelector("svg")).toBeNull();
   });
 
   it("moves its middle crumbs into a menu when the trail is long", async () => {

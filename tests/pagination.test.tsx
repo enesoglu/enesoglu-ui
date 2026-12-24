@@ -12,7 +12,13 @@ describe("Pagination", () => {
     expect(onPageChange).toHaveBeenLastCalledWith(6);
     const current = within(list).getByText("5");
     expect(current).toHaveAttribute("aria-current", "page");
+    expect(current).toHaveClass("font-extrabold", "text-ink");
+    expect(current).not.toHaveClass("font-medium");
+    expect(current).not.toHaveClass("text-quiet");
     expect(current.querySelector("span")).toBeInTheDocument(); // the dot
+    const other = within(list).getByRole("button", { name: "6" });
+    expect(other).toHaveClass("font-medium", "text-quiet");
+    expect(other).not.toHaveClass("font-extrabold");
     // a long row keeps its ends and hides its middle
     expect(within(list).queryByRole("button", { name: "8" })).toBeNull();
     expect(within(list).getByRole("button", { name: "First" })).toBeEnabled();

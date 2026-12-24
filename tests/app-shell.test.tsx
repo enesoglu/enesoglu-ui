@@ -18,6 +18,7 @@ describe("AppShell", () => {
     );
     // the skip link is the very first thing inside the shell
     const shell = container.firstElementChild as HTMLElement;
+    expect(shell).toHaveAttribute("data-app", "receipt");
     const first = shell.firstElementChild as HTMLElement;
     expect(first.tagName).toBe("A");
     expect(first).toHaveAttribute("href", "#sayfa");
@@ -48,7 +49,7 @@ describe("AppShell", () => {
   });
 
   it("holds a side list behind a line for a tool", () => {
-    render(
+    const { container } = render(
       <AppShell
         app="cv"
         layout="side"
@@ -62,8 +63,24 @@ describe("AppShell", () => {
         <div>The page</div>
       </AppShell>,
     );
+    expect(container.firstElementChild).toHaveAttribute("data-app", "cv");
     expect(screen.getByRole("navigation", { name: "cv yerleri" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Kod" })).toHaveAttribute("aria-current", "page");
+  });
+
+  it("fills the screen by default and drops min-h-dvh when fill is false", () => {
+    const { container, rerender } = render(
+      <AppShell app="receipt" sections={sections}>
+        <div>The page</div>
+      </AppShell>,
+    );
+    expect(container.firstElementChild).toHaveClass("min-h-dvh");
+    rerender(
+      <AppShell app="receipt" sections={sections} fill={false}>
+        <div>The page</div>
+      </AppShell>,
+    );
+    expect(container.firstElementChild).not.toHaveClass("min-h-dvh");
   });
 
   it("opens the drawer of a phone with the sections as large words", async () => {

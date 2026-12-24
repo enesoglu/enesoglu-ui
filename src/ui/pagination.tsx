@@ -35,9 +35,9 @@ export interface PaginationProps {
 }
 
 const pageClass =
-  "inline-flex min-h-target min-w-target cursor-pointer items-center justify-center gap-2 rounded-control text-base font-medium";
-const quiet = cn("text-quiet hover:text-ink", focusRing, disabledControl);
-const off = cn("cursor-default", disabledControl);
+  "inline-flex min-h-target min-w-target items-center justify-center gap-2 rounded-control text-base";
+const quiet = cn("cursor-pointer font-medium text-quiet hover:text-ink", focusRing, disabledControl);
+const off = cn("cursor-default font-medium", disabledControl);
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, index) => from + index);
 
@@ -92,7 +92,7 @@ function NumberPage({
   current: boolean;
   pagination: Pick<PaginationProps, "hrefFor" | "onPageChange">;
 }) {
-  const className = cn(pageClass, current ? "font-extrabold text-ink" : quiet);
+  const className = cn(pageClass, current ? cn("cursor-pointer font-extrabold text-ink", focusRing) : quiet);
   const words = (
     <>
       {current && <Dot />}

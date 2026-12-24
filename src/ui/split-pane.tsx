@@ -111,7 +111,7 @@ export function SplitPane({
   }
 
   return (
-    <div ref={box} className={cn("relative flex h-full min-h-44 w-full", className)}>
+    <div ref={box} className={cn("relative flex h-full min-h-44 w-full overflow-x-clip", className)}>
       <section aria-label={labels[0]} className="min-h-0 min-w-0 overflow-auto" style={{ width: `${at}%` }}>
         {children[0]}
       </section>
@@ -133,7 +133,7 @@ export function SplitPane({
         onPointerMove={(event) => dragging && move(event.clientX)}
         onPointerUp={() => setDragging(false)}
         onPointerCancel={() => setDragging(false)}
-        className="group relative z-1 w-11 shrink-0 cursor-col-resize touch-none"
+        className="group relative z-1 -mx-[22px] w-11 shrink-0 cursor-col-resize touch-none"
       >
         <span
           aria-hidden="true"

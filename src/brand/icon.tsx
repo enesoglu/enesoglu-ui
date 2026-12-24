@@ -54,11 +54,11 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   name: IconName;
   /** Drawn size in pixels; icons are square. Defaults to 24. */
   size?: number;
-  /** Stroke width, scaled from the 2.4 of a 24 px icon. Defaults to the 24 px value. */
+  /** Line width in pixels on the screen, the same at every size. Defaults to 2.4. */
   strokeWidth?: number;
 }
 
-export function Icon({ name, size = 24, strokeWidth, className, ...rest }: IconProps) {
+export function Icon({ name, size = 24, strokeWidth = 2.4, className, ...rest }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -72,7 +72,7 @@ export function Icon({ name, size = 24, strokeWidth, className, ...rest }: IconP
       <path
         d={iconPaths[name]}
         stroke="currentColor"
-        strokeWidth={strokeWidth ?? (size / 24) * 2.4}
+        strokeWidth={(strokeWidth * 24) / size}
         strokeLinecap="round"
         strokeLinejoin="round"
       />

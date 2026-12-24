@@ -70,8 +70,13 @@ describe("Icon", () => {
     expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("scales the stroke with the size", () => {
-    const { container } = render(<Icon name="check" size={16} strokeWidth={2.6} />);
-    expect(container.querySelector("path")).toHaveAttribute("stroke-width", "2.6");
+  it.each([
+    [24, undefined, 2.4],
+    [18, undefined, 2.4],
+    [16, 2.6, 2.6],
+  ])("draws the same line width on the screen at %s px", (size, strokeWidth, onScreen) => {
+    const { container } = render(<Icon name="check" size={size} strokeWidth={strokeWidth} />);
+    const inViewBox = Number(container.querySelector("path")!.getAttribute("stroke-width"));
+    expect((inViewBox * size) / 24).toBeCloseTo(onScreen);
   });
 });

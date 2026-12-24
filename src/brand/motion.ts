@@ -1,6 +1,6 @@
 /**
  * enesoglu motion presets. System-owned: apps never edit these values.
- * Every value comes from the motion table in BRAND.md.
+ * Every value comes from the brand motion table.
  *
  * One rule: what is fixed stays still; the dot and the changing part move.
  * Motion answers an action. With `prefers-reduced-motion` nothing moves,

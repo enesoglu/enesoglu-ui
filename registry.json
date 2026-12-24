@@ -103,6 +103,62 @@
       ]
     },
     {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person as a picture or initials, and a group of them that ends in a number.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A small count beside a word, written as 99+ when it gets long.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar chart",
+      "description": "Bars with one in the app colour, read by pointer or arrow keys, with a table for screen readers.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/chart"
+      ],
+      "files": [
+        {
+          "path": "src/ui/bar-chart.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/bar-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -143,6 +199,19 @@
           "path": "src/lib/dates.ts",
           "type": "registry:ui",
           "target": "src/lib/dates.ts"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:lib",
+      "title": "Chart",
+      "description": "What the charts share: round axis numbers, reading point by point and the table for screen readers.",
+      "files": [
+        {
+          "path": "src/lib/chart.tsx",
+          "type": "registry:lib",
+          "target": "src/lib/chart.tsx"
         }
       ]
     },
@@ -320,6 +389,30 @@
       ]
     },
     {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "Table that sorts, selects and opens rows, with a look for loading, nothing and an error.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/dot",
+        "@enesoglu/table"
+      ],
+      "files": [
+        {
+          "path": "src/ui/data-table.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/data-table.tsx"
+        }
+      ]
+    },
+    {
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date picker",
@@ -340,6 +433,24 @@
           "path": "src/ui/date-picker.tsx",
           "type": "registry:ui",
           "target": "src/ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description list",
+      "description": "Names and values of one thing, in rows or stacked, with a word for what is missing.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles"
+      ],
+      "files": [
+        {
+          "path": "src/ui/description-list.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/description-list.tsx"
         }
       ]
     },
@@ -630,6 +741,25 @@
       ]
     },
     {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line chart",
+      "description": "Lines over time with one in the app colour, read by pointer or arrow keys, with a table for screen readers.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/chart"
+      ],
+      "files": [
+        {
+          "path": "src/ui/line-chart.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/line-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "link-list",
       "type": "registry:ui",
       "title": "Link list",
@@ -649,6 +779,29 @@
           "path": "src/ui/link-list.tsx",
           "type": "registry:ui",
           "target": "src/ui/link-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "Rows with a title, a state, a value and actions; a whole row can be one link or button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/list.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/list.tsx"
         }
       ]
     },
@@ -673,6 +826,27 @@
           "path": "src/ui/menu.tsx",
           "type": "registry:ui",
           "target": "src/ui/menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "Bar for how much of a limit is used, with the amount in words and a look for too much.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon"
+      ],
+      "files": [
+        {
+          "path": "src/ui/meter.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/meter.tsx"
         }
       ]
     },
@@ -930,6 +1104,48 @@
       ]
     },
     {
+      "name": "setting-row",
+      "type": "registry:ui",
+      "title": "Setting row",
+      "description": "A setting that shows its value while closed and opens in place to change it.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/setting-row.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/setting-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "share-bar",
+      "type": "registry:ui",
+      "title": "Share bar",
+      "description": "The parts of a whole as rows with a bar, a share and an amount; small parts are added up.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/chart"
+      ],
+      "files": [
+        {
+          "path": "src/ui/share-bar.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/share-bar.tsx"
+        }
+      ]
+    },
+    {
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
@@ -992,6 +1208,23 @@
       ]
     },
     {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "The shape of a few values in the height of a line of words, the last one as a dot.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/sparkline.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/sparkline.tsx"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -1006,6 +1239,24 @@
           "path": "src/ui/spinner.tsx",
           "type": "registry:ui",
           "target": "src/ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "One large figure with its words and its change; the digits roll when it changes.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon"
+      ],
+      "files": [
+        {
+          "path": "src/ui/stat.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/stat.tsx"
         }
       ]
     },
@@ -1066,6 +1317,24 @@
       ]
     },
     {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Table parts with a caption, aligned figures, a foot and a first column that stays in view.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles"
+      ],
+      "files": [
+        {
+          "path": "src/ui/table.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/table.tsx"
+        }
+      ]
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
@@ -1084,6 +1353,24 @@
           "path": "src/ui/tabs.tsx",
           "type": "registry:ui",
           "target": "src/ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "Outlined short word, with a cross when it can be taken away.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/tag.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/tag.tsx"
         }
       ]
     },

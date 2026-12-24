@@ -317,6 +317,26 @@
       ]
     },
     {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password field",
+      "description": "Password with an eye that shows and hides it.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/password-field.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/password-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",

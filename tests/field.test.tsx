@@ -1,6 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Field } from "../src/ui/field";
+import { Radio } from "../src/ui/radio";
+import { Select } from "../src/ui/select";
+import { TextField } from "../src/ui/text-field";
+import { Textarea } from "../src/ui/textarea";
 
 describe("Field", () => {
   it("names and describes its control", () => {
@@ -33,5 +37,16 @@ describe("Field", () => {
       </Field>,
     );
     expect(screen.getByRole("group", { name: "Plan" })).toBeInTheDocument();
+  });
+
+  it.each([
+    ["TextField", <TextField label="Ad" required requiredLabel="Zorunlu" />],
+    ["Textarea", <Textarea label="Ad" required requiredLabel="Zorunlu" />],
+    ["Select", <Select label="Ad" required requiredLabel="Zorunlu" options={[]} />],
+    ["Radio", <Radio label="Ad" required requiredLabel="Zorunlu" options={[]} />],
+  ])("takes the word for required through %s", (_, field) => {
+    render(field);
+    expect(screen.getByText("Zorunlu")).toBeInTheDocument();
+    expect(screen.queryByText("Required")).not.toBeInTheDocument();
   });
 });

@@ -3,7 +3,7 @@ import { expectAccessible } from "./checks";
 
 test("search finds a part and Enter opens it", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("searchbox").fill("close butt");
+  await page.getByRole("searchbox", { name: "Search the parts" }).fill("close butt");
   await expect(page.getByRole("navigation", { name: "Parts" }).getByRole("link")).toHaveText(["Close button"]);
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Close button");

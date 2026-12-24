@@ -41,6 +41,7 @@ export function Radio({
   error,
   id,
   required,
+  requiredLabel,
   className,
   disabled,
   "aria-describedby": describedBy,
@@ -54,6 +55,7 @@ export function Radio({
       hint={hint}
       error={error}
       required={required}
+      requiredLabel={requiredLabel}
       id={id}
       aria-describedby={describedBy}
       className={className}

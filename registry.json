@@ -98,6 +98,54 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "One month to pick a day from.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/utils",
+        "@enesoglu/dot",
+        "@enesoglu/icon-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/calendar.tsx"
+        },
+        {
+          "path": "src/lib/dates.ts",
+          "type": "registry:ui",
+          "target": "src/lib/dates.ts"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-group",
+      "type": "registry:ui",
+      "title": "Checkbox group",
+      "description": "Several choices, with a row that takes all of them.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/checkbox-group.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/checkbox-group.tsx"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -157,6 +205,30 @@
       ]
     },
     {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable picker for one value or several.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/dot",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/combobox.tsx"
+        }
+      ]
+    },
+    {
       "name": "copy-button",
       "type": "registry:ui",
       "title": "Copy button",
@@ -173,6 +245,30 @@
           "path": "src/ui/copy-button.tsx",
           "type": "registry:ui",
           "target": "src/ui/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "Date to type or to pick from a calendar.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/calendar",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/date-picker.tsx"
         }
       ]
     },
@@ -270,6 +366,28 @@
       ]
     },
     {
+      "name": "file-drop",
+      "type": "registry:ui",
+      "title": "File drop",
+      "description": "Drop area with a list of files, their progress and errors.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/close-button",
+        "@enesoglu/field",
+        "@enesoglu/progress"
+      ],
+      "files": [
+        {
+          "path": "src/ui/file-drop.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/file-drop.tsx"
+        }
+      ]
+    },
+    {
       "name": "font",
       "type": "registry:file",
       "title": "Font",
@@ -287,6 +405,25 @@
           "path": "src/fonts/LICENSE",
           "type": "registry:file",
           "target": "src/fonts/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Checks its fields, shows their errors and waits for the answer.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/form.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/form.tsx"
         }
       ]
     },
@@ -362,6 +499,26 @@
       ]
     },
     {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input group",
+      "description": "Field with a fixed part before or after the words, and a button.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/field",
+        "@enesoglu/text-field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/input-group.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/input-group.tsx"
+        }
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Keys",
@@ -416,6 +573,72 @@
           "path": "src/brand/motion.css",
           "type": "registry:file",
           "target": "src/brand/motion.css"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number field",
+      "description": "Number with minus and plus, written the local way.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/number-field.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/number-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "OTP field",
+      "description": "Code from a message, one figure at a time.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/dot",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/otp-field.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/otp-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password field",
+      "description": "Password with an eye that shows and hides it.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/password-field.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/password-field.tsx"
         }
       ]
     },
@@ -483,6 +706,48 @@
       ]
     },
     {
+      "name": "search-field",
+      "type": "registry:ui",
+      "title": "Search field",
+      "description": "Search box with a clear button and a loading dot.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/dot",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/search-field.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/search-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "Segmented",
+      "description": "Two to five short choices in one box.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/segmented.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/segmented.tsx"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
@@ -544,6 +809,27 @@
           "path": "src/ui/skeleton.tsx",
           "type": "registry:ui",
           "target": "src/ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Value or range on a line, with the dot as its thumb.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/slider.tsx"
         }
       ]
     },

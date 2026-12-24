@@ -582,6 +582,24 @@
       ]
     },
     {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "Outlined short word, with a cross when it can be taken away.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/tag.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/tag.tsx"
+        }
+      ]
+    },
+    {
       "name": "text-field",
       "type": "registry:ui",
       "title": "Text field",

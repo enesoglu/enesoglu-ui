@@ -176,6 +176,25 @@
       ]
     },
     {
+      "name": "error-state",
+      "type": "registry:ui",
+      "title": "Error state",
+      "description": "Stands in for content that failed to load, with a retry, or for a page that does not exist.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/button",
+        "@enesoglu/empty-state"
+      ],
+      "files": [
+        {
+          "path": "src/ui/error-state.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/error-state.tsx"
+        }
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",

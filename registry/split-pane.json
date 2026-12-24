@@ -1,0 +1,17 @@
+{
+  "name": "split-pane",
+  "type": "registry:ui",
+  "title": "Split pane",
+  "description": "Two panes around a draggable 1 px line; on a phone they become tabs.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/tabs"
+  ],
+  "files": [
+    "src/ui/split-pane.tsx"
+  ]
+}

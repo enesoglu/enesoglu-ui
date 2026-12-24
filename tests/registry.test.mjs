@@ -46,6 +46,11 @@ describe("registry", () => {
       for (const path of item.files) expect(() => read(path), path).not.toThrow();
     });
 
+    it.runIf(item.type === "registry:ui")("has a showcase page and a test", () => {
+      expect(files(`src/docs/*/${name}.tsx`)).toHaveLength(1);
+      expect(files(`tests/${name}.test.tsx`)).toHaveLength(1);
+    });
+
     it("names every item it needs", () => {
       const needed = imported
         .filter(({ specifier }) => specifier.startsWith("."))

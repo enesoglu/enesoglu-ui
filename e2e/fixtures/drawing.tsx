@@ -1,22 +1,25 @@
+/* A page for the tests only: the component sheet as it is drawn in Penpot, in all six colours. */
+import { createRoot } from "react-dom/client";
+import "../../src/app.css";
 import type { ReactNode } from "react";
-import { AddressLogo } from "./brand/address-logo";
-import { AppHeader } from "./brand/app-header";
-import { AppShape, type AppName } from "./brand/app-shape";
-import { Icon } from "./brand/icon";
-import { Button } from "./ui/button";
-import { Checkbox } from "./ui/checkbox";
-import { Dialog, DialogClose } from "./ui/dialog";
-import { IconButton } from "./ui/icon-button";
-import { Progress } from "./ui/progress";
-import { Radio } from "./ui/radio";
-import { Select } from "./ui/select";
-import { Sheet, SheetClose } from "./ui/sheet";
-import { Status } from "./ui/status";
-import { Switch } from "./ui/switch";
-import { Tabs } from "./ui/tabs";
-import { TextField } from "./ui/text-field";
-import { Textarea } from "./ui/textarea";
-import { cn } from "./lib/utils";
+import { AddressLogo } from "../../src/brand/address-logo";
+import { AppHeader } from "../../src/brand/app-header";
+import { AppShape, type AppName } from "../../src/brand/app-shape";
+import { Icon } from "../../src/brand/icon";
+import { Button } from "../../src/ui/button";
+import { Checkbox } from "../../src/ui/checkbox";
+import { Dialog, DialogClose } from "../../src/ui/dialog";
+import { IconButton } from "../../src/ui/icon-button";
+import { Progress } from "../../src/ui/progress";
+import { Radio } from "../../src/ui/radio";
+import { Select } from "../../src/ui/select";
+import { Sheet, SheetClose } from "../../src/ui/sheet";
+import { Status } from "../../src/ui/status";
+import { Switch } from "../../src/ui/switch";
+import { Tabs } from "../../src/ui/tabs";
+import { TextField } from "../../src/ui/text-field";
+import { Textarea } from "../../src/ui/textarea";
+import { cn } from "../../src/lib/utils";
 
 const apps: AppName[] = ["enesoglu", "rolla", "receipt", "qr", "cv", "relay"];
 
@@ -156,7 +159,7 @@ function ExtraColumn({ app }: { app: AppName }) {
   );
 }
 
-export function Showcase() {
+function Drawing() {
   return (
     <div className="min-h-screen bg-paper text-ink">
       <main className="flex flex-wrap gap-x-[42px] gap-y-16 px-5 pt-10 pb-24 md:px-16 md:pt-14">
@@ -196,3 +199,5 @@ export function Showcase() {
     </div>
   );
 }
+
+createRoot(document.getElementById("root")!).render(<Drawing />);

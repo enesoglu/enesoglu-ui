@@ -394,6 +394,25 @@
       ]
     },
     {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Still lines in the shape of text, rows, a table or a picture that is loading.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",

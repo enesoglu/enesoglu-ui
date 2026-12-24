@@ -56,3 +56,14 @@ for (const theme of ["light", "dark"] as const) {
     await expectFits(page);
   });
 }
+
+test("with reduced motion a toast is simply there and simply gone", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#/overlays/toast");
+  await press(page, "Default");
+  const saved = page.getByRole("dialog", { name: "Receipt saved" });
+  await expect(saved).toBeVisible();
+  await expect(saved).toHaveCSS("transition-duration", "0s");
+  await saved.getByRole("button", { name: "Close" }).click();
+  await expect(saved).toHaveCount(0);
+});

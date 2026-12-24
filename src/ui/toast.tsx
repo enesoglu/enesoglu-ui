@@ -97,7 +97,7 @@ const place = [
   "absolute inset-x-0 bottom-0 z-[calc(100-var(--toast-index))]",
   "[--y:calc(var(--toast-offset-y)*-1-var(--toast-index)*0.5rem+var(--toast-swipe-movement-y))]",
   "[transform:translate(var(--toast-swipe-movement-x),var(--y))]",
-  "motion-safe:transition-[transform,opacity] duration-row ease-brand data-[swiping]:transition-none",
+  "motion-safe:transition-[transform,opacity] motion-safe:duration-row motion-safe:ease-brand data-[swiping]:transition-none",
   "motion-safe:data-[starting-style]:opacity-0 motion-safe:data-[starting-style]:[transform:translateY(100%)]",
   "data-[ending-style]:opacity-0 data-[limited]:pointer-events-none data-[limited]:opacity-0",
   "motion-safe:data-[ending-style]:data-[swipe-direction=right]:[transform:translate(110%,var(--y))]",

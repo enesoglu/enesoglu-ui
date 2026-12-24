@@ -564,6 +564,28 @@
       ]
     },
     {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text and prose",
+      "description": "Words in three sizes and tones, and the look of plain HTML such as an article from Markdown.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/text.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/text.tsx"
+        },
+        {
+          "path": "src/ui/prose.css",
+          "type": "registry:ui",
+          "target": "src/ui/prose.css"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",

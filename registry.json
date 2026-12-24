@@ -316,6 +316,27 @@
       ]
     },
     {
+      "name": "search-field",
+      "type": "registry:ui",
+      "title": "Search field",
+      "description": "Search box with a clear button and a loading dot.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/dot",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/search-field.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/search-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",

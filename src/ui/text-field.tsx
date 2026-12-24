@@ -27,6 +27,7 @@ export function TextField({
   className,
   id,
   required,
+  requiredLabel,
   "aria-describedby": describedBy,
   ...rest
 }: TextFieldProps) {
@@ -36,6 +37,7 @@ export function TextField({
       hint={hint}
       error={error}
       required={required}
+      requiredLabel={requiredLabel}
       id={id}
       aria-describedby={describedBy}
       className={className}

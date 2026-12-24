@@ -17,6 +17,7 @@ export function Textarea({
   className,
   id,
   required,
+  requiredLabel,
   "aria-describedby": describedBy,
   ...rest
 }: TextareaProps) {
@@ -26,6 +27,7 @@ export function Textarea({
       hint={hint}
       error={error}
       required={required}
+      requiredLabel={requiredLabel}
       id={id}
       aria-describedby={describedBy}
       className={className}

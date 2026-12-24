@@ -56,6 +56,7 @@ export function Select({
   name,
   disabled,
   required,
+  requiredLabel,
   form,
   readOnly,
   inputRef,
@@ -75,6 +76,7 @@ export function Select({
       hint={hint}
       error={error}
       required={required}
+      requiredLabel={requiredLabel}
       id={id}
       aria-describedby={describedBy}
       className={className}

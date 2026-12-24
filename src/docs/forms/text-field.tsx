@@ -10,6 +10,11 @@ function Required() {
   return <TextField label="E-mail" type="email" required placeholder="name@example.com" className="max-w-80" />;
 }
 
+/** Every fixed word has a prop, for a page in another language. */
+function OtherLanguage() {
+  return <TextField label="Ad" required requiredLabel="Zorunlu" className="max-w-80" />;
+}
+
 /** The error takes the place of the hint. */
 function WithError() {
   return <TextField label="Year" defaultValue="20226" error="Write four figures." className="max-w-80" />;
@@ -31,6 +36,6 @@ function Disabled() {
 
 export default {
   use: "One line of text, a number or an address.",
-  examples: { Default, Required, WithError, StartAndEnd, Disabled },
+  examples: { Default, Required, OtherLanguage, WithError, StartAndEnd, Disabled },
   keys: [["Tab", "Goes to the field"]],
 } satisfies Doc;

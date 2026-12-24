@@ -15,6 +15,8 @@ export interface FieldWords {
   hint?: ReactNode;
   /** Error words in place of the hint; also turns the border to the error colour. */
   error?: ReactNode;
+  /** The word beside the label of a required control, for a page in another language. */
+  requiredLabel?: string;
 }
 
 /** Spread this on the control. */
@@ -29,8 +31,6 @@ export interface FieldControl {
 export interface FieldProps extends FieldWords {
   /** Writes "Required" beside the label. Set `required` on the control as well. */
   required?: boolean;
-  /** The word for `required`, for a page in another language. */
-  requiredLabel?: string;
   /** The control is a group, such as radios, that a `<label>` cannot name. */
   group?: boolean;
   /** Id of the control; one is made without it. */

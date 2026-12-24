@@ -36,7 +36,7 @@ export function Sparkline({ values, label, className, ...rest }: SparklineProps)
             vectorEffect="non-scaling-stroke"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="stroke-chart-rest stroke-2"
+            className="stroke-edge stroke-2"
           />
         </svg>
       )}

@@ -74,7 +74,7 @@
   /* Charts: one value in the app colour, everything else in the greys of the page. */
   --color-chart-value: var(--app-accent-text, var(--color-ink));
   --color-chart-compare: var(--color-quiet);
-  --color-chart-rest: var(--color-edge);
+  --color-chart-rest: var(--color-line);
   --color-chart-grid: var(--color-line);
 }
 

@@ -119,6 +119,30 @@
       ]
     },
     {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable picker for one value or several.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/dot",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/combobox.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",

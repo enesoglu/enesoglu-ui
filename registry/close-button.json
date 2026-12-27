@@ -1,0 +1,14 @@
+{
+  "name": "close-button",
+  "type": "registry:ui",
+  "title": "Close button",
+  "description": "The cross that closes a window, a message or a chip.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/icon",
+    "@enesoglu/icon-button"
+  ],
+  "files": [
+    "src/ui/close-button.tsx"
+  ]
+}

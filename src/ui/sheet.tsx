@@ -1,5 +1,13 @@
 import { Drawer } from "@base-ui/react/drawer";
 import type { ReactElement, ReactNode } from "react";
+import {
+  sheetSurface,
+  windowActions,
+  windowBackdrop,
+  windowText,
+  windowTitle,
+  windowViewport,
+} from "../lib/styles";
 import { cn } from "../lib/utils";
 import { Button, type ButtonProps } from "./button";
 
@@ -27,12 +35,6 @@ export interface SheetProps {
   className?: string;
 }
 
-const panel = cn(
-  "w-full max-w-160 rounded-t-3xl bg-paper p-8 text-ink dark:border dark:border-t dark:border-line",
-  "transition-[opacity,transform] duration-280 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
-  "motion-safe:data-[ending-style]:translate-y-full motion-safe:data-[ending-style]:opacity-0",
-);
-
 export function Sheet({
   trigger,
   title,
@@ -47,31 +49,16 @@ export function Sheet({
     <Drawer.Root open={open} onOpenChange={onOpenChange}>
       {trigger !== undefined && <Drawer.Trigger render={trigger} />}
       <Drawer.Portal>
-        <Drawer.Backdrop
-          className={cn(
-            "fixed inset-0 bg-black/50 dark:bg-black/70",
-            "transition-opacity duration-280 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
-            "motion-safe:data-[starting-style]:opacity-0 motion-safe:data-[ending-style]:opacity-0",
-          )}
-        />
-        <Drawer.Viewport className="fixed inset-0 grid items-end overflow-y-auto">
-          <Drawer.Popup
-            data-app={app}
-            className={cn(
-              panel,
-              "mx-auto mb-0 motion-safe:data-[starting-style]:translate-y-full",
-              className,
-            )}
-          >
-            <Drawer.Title className="text-[28px]/[1.15] font-extrabold text-ink">
-              {title}
-            </Drawer.Title>
+        <Drawer.Backdrop className={windowBackdrop} />
+        <Drawer.Viewport className={cn(windowViewport, "grid items-end")}>
+          <Drawer.Popup data-app={app} className={cn(sheetSurface, "mx-auto max-w-160", className)}>
+            <Drawer.Title className={windowTitle}>{title}</Drawer.Title>
             {description && (
-              <Drawer.Description className="mt-4 text-base text-quiet">
+              <Drawer.Description className={windowText}>
                 {description}
               </Drawer.Description>
             )}
-            {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+            {children && <div className={windowActions}>{children}</div>}
           </Drawer.Popup>
         </Drawer.Viewport>
       </Drawer.Portal>

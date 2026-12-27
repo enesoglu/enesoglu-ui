@@ -1,0 +1,16 @@
+{
+  "name": "input-group",
+  "type": "registry:ui",
+  "title": "Input group",
+  "description": "Field with a fixed part before or after the words, and a button.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/styles",
+    "@enesoglu/utils",
+    "@enesoglu/field",
+    "@enesoglu/text-field"
+  ],
+  "files": [
+    "src/ui/input-group.tsx"
+  ]
+}

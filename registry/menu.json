@@ -1,0 +1,20 @@
+{
+  "name": "menu",
+  "type": "registry:ui",
+  "title": "Menu",
+  "description": "List of actions, settings and choices that opens from a button, with groups and submenus.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/popup",
+    "@enesoglu/icon",
+    "@enesoglu/dot"
+  ],
+  "files": [
+    "src/ui/menu.tsx"
+  ]
+}

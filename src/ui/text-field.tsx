@@ -1,6 +1,7 @@
-import { Field } from "@base-ui/react/field";
 import type { ComponentProps, ReactNode } from "react";
+import { fieldBox, fieldShell, fieldShellInput } from "../lib/styles";
 import { cn } from "../lib/utils";
+import { Field, type FieldWords } from "./field";
 
 /**
  * A field with a label above and a hint below. The box is 52 px high (60 px
@@ -9,44 +10,54 @@ import { cn } from "../lib/utils";
  * `ink`; on error, 3 px `error`. A closed setting shows its current value.
  */
 
-export interface TextFieldProps extends Omit<ComponentProps<"input">, "className"> {
-  /** Label above the box, 14 px medium. */
-  label?: ReactNode;
-  /** Helper words below the box, 14 px quiet. */
-  hint?: ReactNode;
-  /** Error words below the box; also turns the border to the error colour. */
-  error?: ReactNode;
+export interface TextFieldProps extends Omit<ComponentProps<"input">, "className">, FieldWords {
+  /** Inside the box before the words, such as an icon. */
+  start?: ReactNode;
+  /** Inside the box after the words, such as a unit or a small icon button. */
+  end?: ReactNode;
   className?: string;
 }
 
-export function TextField({ label, hint, error, className, id, ...rest }: TextFieldProps) {
-  const hasError = Boolean(error);
+export function TextField({
+  label,
+  hint,
+  error,
+  start,
+  end,
+  className,
+  id,
+  required,
+  requiredLabel,
+  "aria-describedby": describedBy,
+  ...rest
+}: TextFieldProps) {
   return (
-    <Field.Root invalid={hasError} className={cn("grid w-full", className)}>
-      {label && (
-        <Field.Label className="mb-2 text-sm font-medium text-ink">
-          {label}
-        </Field.Label>
-      )}
-      <Field.Control
-        id={id}
-        className={cn(
-          "h-15 min-w-0 rounded-control border-2 border-edge bg-paper px-4 text-base text-ink caret-accent",
-          "placeholder:text-quiet md:h-13",
-          "outline-none focus:border-[3px] focus:border-ink",
-          "data-[invalid]:border-[3px] data-[invalid]:border-error",
-          "disabled:cursor-not-allowed disabled:opacity-40",
-        )}
-        {...rest}
-      />
-      {hint && !hasError && (
-        <Field.Description className="mt-1 text-sm text-quiet">{hint}</Field.Description>
-      )}
-      {hasError && (
-        <Field.Error match={true} className="mt-1 text-sm text-error">
-          {error}
-        </Field.Error>
-      )}
-    </Field.Root>
+    <Field
+      label={label}
+      hint={hint}
+      error={error}
+      required={required}
+      requiredLabel={requiredLabel}
+      id={id}
+      aria-describedby={describedBy}
+      className={className}
+    >
+      {(control) =>
+        start || end ? (
+          <div className={fieldShell}>
+            {start}
+            <input {...control} required={required} className={fieldShellInput} {...rest} />
+            {end}
+          </div>
+        ) : (
+          <input
+            {...control}
+            required={required}
+            className={cn(fieldBox, "h-control w-full min-w-0")}
+            {...rest}
+          />
+        )
+      }
+    </Field>
   );
 }

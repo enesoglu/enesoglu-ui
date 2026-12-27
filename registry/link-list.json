@@ -1,0 +1,19 @@
+{
+  "name": "link-list",
+  "type": "registry:ui",
+  "title": "Link list",
+  "description": "Places to go, as rows or in one line for a footer.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/icon",
+    "@enesoglu/dot"
+  ],
+  "files": [
+    "src/ui/link-list.tsx"
+  ]
+}

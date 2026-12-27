@@ -1,0 +1,17 @@
+{
+  "name": "segmented",
+  "type": "registry:ui",
+  "title": "Segmented",
+  "description": "Two to five short choices in one box.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/field"
+  ],
+  "files": [
+    "src/ui/segmented.tsx"
+  ]
+}

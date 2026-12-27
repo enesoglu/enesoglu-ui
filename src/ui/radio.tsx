@@ -1,11 +1,15 @@
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import type { ComponentProps, ReactNode } from "react";
+import { focusRing } from "../lib/styles";
 import { cn } from "../lib/utils";
+import { Dot } from "./dot";
+import { Field, type FieldWords } from "./field";
 
 /**
  * A 24 px circle on a 2 px ring; picked, the ring and the 12 px dot take the
  * app colour. One radio group per setting; the whole row is the hit area.
+ * Without a visible `label` it needs `aria-label`.
  */
 
 export interface RadioOption {
@@ -19,9 +23,10 @@ export interface RadioOption {
 
 export interface RadioProps
   extends Omit<
-    ComponentProps<typeof RadioGroup<string>>,
-    "children" | "className" | "render" | "onValueChange"
-  > {
+      ComponentProps<typeof RadioGroup<string>>,
+      "children" | "className" | "render" | "onValueChange"
+    >,
+    FieldWords {
   /** The choices, one per row. */
   options: RadioOption[];
   /** Called with the picked value. */
@@ -29,35 +34,68 @@ export interface RadioProps
   className?: string;
 }
 
-export function Radio({ options, className, disabled, ...group }: RadioProps) {
+export function Radio({
+  options,
+  label,
+  hint,
+  error,
+  id,
+  required,
+  requiredLabel,
+  className,
+  disabled,
+  "aria-describedby": describedBy,
+  "aria-labelledby": labelledBy,
+  ...group
+}: RadioProps) {
   return (
-    <RadioGroup
-      {...group}
-      disabled={disabled}
-      className={cn("grid gap-3", className)}
+    <Field
+      group
+      label={label}
+      hint={hint}
+      error={error}
+      required={required}
+      requiredLabel={requiredLabel}
+      id={id}
+      aria-describedby={describedBy}
+      className={className}
     >
-      {options.map((option) => (
-        <label
-          key={option.value}
-          className={cn(
-            "flex min-h-11 cursor-pointer items-center gap-3",
-            (disabled || option.disabled) && "pointer-events-none opacity-40",
-          )}
+      {(control) => (
+        <RadioGroup
+          {...group}
+          {...control}
+          aria-labelledby={labelledBy ?? control["aria-labelledby"]}
+          required={required}
+          disabled={disabled}
+          className="grid gap-3"
         >
-          <BaseRadio.Root
-            value={option.value}
-            disabled={option.disabled}
-            className={cn(
-              "grid size-6 shrink-0 place-items-center rounded-full border-2 border-edge bg-paper",
-              "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink",
-              "data-[checked]:border-accent-text",
-            )}
-          >
-            <BaseRadio.Indicator className="size-3 rounded-full bg-accent-text" />
-          </BaseRadio.Root>
-          <span className="select-none text-base text-ink">{option.label}</span>
-        </label>
-      ))}
-    </RadioGroup>
+          {options.map((option) => (
+            <label
+              key={option.value}
+              className={cn(
+                "flex min-h-11 cursor-pointer items-center gap-3",
+                (disabled || option.disabled) && "pointer-events-none opacity-40",
+              )}
+            >
+              <BaseRadio.Root
+                value={option.value}
+                disabled={option.disabled}
+                className={cn(
+                  "grid size-6 shrink-0 place-items-center rounded-full border-2 bg-paper",
+                  error ? "border-error" : "border-edge",
+                  focusRing,
+                  "data-[checked]:border-accent-text",
+                )}
+              >
+                <BaseRadio.Indicator className="grid">
+                  <Dot size={12} />
+                </BaseRadio.Indicator>
+              </BaseRadio.Root>
+              <span className="select-none text-base text-ink">{option.label}</span>
+            </label>
+          ))}
+        </RadioGroup>
+      )}
+    </Field>
   );
 }

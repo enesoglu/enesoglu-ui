@@ -1,0 +1,16 @@
+{
+  "name": "progress",
+  "type": "registry:ui",
+  "title": "Progress",
+  "description": "Progress bar in the app colour.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils"
+  ],
+  "files": [
+    "src/ui/progress.tsx"
+  ]
+}

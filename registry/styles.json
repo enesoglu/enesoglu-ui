@@ -1,0 +1,12 @@
+{
+  "name": "styles",
+  "type": "registry:lib",
+  "title": "Styles",
+  "description": "The looks that several components share: focus ring, field box, floating list, window and rows.",
+  "registryDependencies": [
+    "@enesoglu/tokens"
+  ],
+  "files": [
+    "src/lib/styles.ts"
+  ]
+}

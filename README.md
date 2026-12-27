@@ -9,7 +9,9 @@ npm ci
 npm run dev
 ```
 
-The showcase displays all six app colours. Use a theme dot below the component sheet to switch between light and dark.
+Every part has a page with its states, code, props and keys. The bar at the top changes the app colour, the width and the theme. `npm run build` writes the same showcase to `dist`, which works on any static host.
+
+To add a part, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 To check a change locally, install Chromium once with `npx playwright install chromium`, then run `npm run check`. To regenerate the CSS, WPF and Android tokens after editing `tokens/tokens.json`, run `npm run tokens:build`.
 

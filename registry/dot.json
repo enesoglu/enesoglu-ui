@@ -1,0 +1,14 @@
+{
+  "name": "dot",
+  "type": "registry:ui",
+  "title": "Dot",
+  "description": "The dot that marks what is current or going on, in the app colour.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/motion",
+    "@enesoglu/utils"
+  ],
+  "files": [
+    "src/ui/dot.tsx"
+  ]
+}

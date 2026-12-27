@@ -1,0 +1,18 @@
+{
+  "name": "accordion",
+  "type": "registry:ui",
+  "title": "Accordion",
+  "description": "Rows that open in place with the setting row look; Disclosure is a single one.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/icon"
+  ],
+  "files": [
+    "src/ui/accordion.tsx"
+  ]
+}

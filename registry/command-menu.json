@@ -1,0 +1,20 @@
+{
+  "name": "command-menu",
+  "type": "registry:ui",
+  "title": "Command menu",
+  "description": "Search over every action and place of an app, opened with Ctrl K or a button.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/icon",
+    "@enesoglu/dot",
+    "@enesoglu/close-button"
+  ],
+  "files": [
+    "src/ui/command-menu.tsx"
+  ]
+}

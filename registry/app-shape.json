@@ -1,0 +1,9 @@
+{
+  "name": "app-shape",
+  "type": "registry:file",
+  "title": "App shape",
+  "description": "System-owned six app marks. Apps never edit this file.",
+  "files": [
+    "src/brand/app-shape.tsx"
+  ]
+}

@@ -10,7 +10,11 @@ const colorNames = Object.keys(tokens.themes.light);
 const pascal = (value) => value.replace(/(^|-)(\w)/g, (_, __, letter) => letter.toUpperCase());
 const snake = (value) => value.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
 
+/** `--prefix-name: value;` for every entry of a token group. */
+const group = (prefix, values) => Object.entries(values).map(([name, value]) => `  --${prefix}-${name}: ${value};`);
+
 function renderCss(data) {
+  const { control, ...sizes } = data.size;
   const light = data.themes.light;
   const dark = data.themes.dark;
   const lines = [
@@ -27,8 +31,24 @@ function renderCss(data) {
   }
   lines.push(
     "",
-    `  --radius-control: ${data.radiusControl};`,
-    `  --ease-brand: ${data.easeBrand};`,
+    ...group("radius", data.radius),
+    ...group("ease", data.ease),
+    "",
+    "  /* duration-*, z-* and the sizes of h-*, min-h-* and size-* */",
+    ...group("transition-duration", data.duration),
+    ...group("z-index", data.layer),
+    ...group("spacing", sizes),
+    "}",
+    "",
+    "/* Controls are higher on phones. */",
+    ":root {",
+    `  --control-height: ${control.phone};`,
+    "}",
+    "",
+    "@media (width >= 48rem) {",
+    "  :root {",
+    `    --control-height: ${control.desktop};`,
+    "  }",
     "}",
     "",
     "[data-theme='dark'] {",
@@ -42,6 +62,14 @@ function renderCss(data) {
     "  --color-on-accent: var(--app-on-accent, var(--color-paper));",
     "  --color-accent-partner: var(--app-partner, #ffffff);",
     "  --color-accent-text: var(--app-accent-text, var(--color-ink));",
+    "  --spacing-control: var(--control-height);",
+    "",
+    "  /* Charts: one value in the app colour, everything else in the greys of the page. */",
+    ...Object.entries(data.chart).map(
+      // accent-text is inline itself, so it is written out
+      ([name, color]) =>
+        `  --color-chart-${name}: ${color === "accent-text" ? "var(--app-accent-text, var(--color-ink))" : `var(--color-${color})`};`,
+    ),
     "}",
     "",
   );

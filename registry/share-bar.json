@@ -1,0 +1,15 @@
+{
+  "name": "share-bar",
+  "type": "registry:ui",
+  "title": "Share bar",
+  "description": "The parts of a whole as rows with a bar, a share and an amount; small parts are added up.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/icon",
+    "@enesoglu/chart"
+  ],
+  "files": [
+    "src/ui/share-bar.tsx"
+  ]
+}

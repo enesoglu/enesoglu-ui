@@ -1,0 +1,19 @@
+{
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "Name of an icon button on hover and focus. InfoTip explains something and also works by touch; TooltipGroup shares the delay.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/popup",
+    "@enesoglu/icon"
+  ],
+  "files": [
+    "src/ui/tooltip.tsx"
+  ]
+}

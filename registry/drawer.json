@@ -1,0 +1,19 @@
+{
+  "name": "drawer",
+  "type": "registry:ui",
+  "title": "Drawer",
+  "description": "Window on the side of the screen, with a fixed title and buttons. DrawerClose makes a closing button.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/button",
+    "@enesoglu/close-button"
+  ],
+  "files": [
+    "src/ui/drawer.tsx"
+  ]
+}

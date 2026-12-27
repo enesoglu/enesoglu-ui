@@ -1,0 +1,12 @@
+{
+  "name": "utils",
+  "type": "registry:lib",
+  "title": "Utils",
+  "description": "Class name helper used by the components.",
+  "dependencies": [
+    "clsx"
+  ],
+  "files": [
+    "src/lib/utils.ts"
+  ]
+}

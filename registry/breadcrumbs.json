@@ -1,0 +1,20 @@
+{
+  "name": "breadcrumbs",
+  "type": "registry:ui",
+  "title": "Breadcrumbs",
+  "description": "The trail of pages above the current one; a long middle opens from three dots.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/icon",
+    "@enesoglu/dot",
+    "@enesoglu/menu"
+  ],
+  "files": [
+    "src/ui/breadcrumbs.tsx"
+  ]
+}

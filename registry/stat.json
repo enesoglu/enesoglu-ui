@@ -1,0 +1,14 @@
+{
+  "name": "stat",
+  "type": "registry:ui",
+  "title": "Stat",
+  "description": "One large figure with its words and its change; the digits roll when it changes.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/icon"
+  ],
+  "files": [
+    "src/ui/stat.tsx"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "heading",
+  "type": "registry:ui",
+  "title": "Heading",
+  "description": "Headlines in five sizes, with the level of the outline set apart from the size.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils"
+  ],
+  "files": [
+    "src/ui/heading.tsx"
+  ]
+}

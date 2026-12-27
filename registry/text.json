@@ -1,0 +1,14 @@
+{
+  "name": "text",
+  "type": "registry:ui",
+  "title": "Text and prose",
+  "description": "Words in three sizes and tones, and the look of plain HTML such as an article from Markdown.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils"
+  ],
+  "files": [
+    "src/ui/text.tsx",
+    "src/ui/prose.css"
+  ]
+}

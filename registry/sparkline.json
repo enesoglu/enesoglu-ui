@@ -1,0 +1,13 @@
+{
+  "name": "sparkline",
+  "type": "registry:ui",
+  "title": "Sparkline",
+  "description": "The shape of a few values in the height of a line of words, the last one as a dot.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils"
+  ],
+  "files": [
+    "src/ui/sparkline.tsx"
+  ]
+}

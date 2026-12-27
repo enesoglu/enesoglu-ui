@@ -1,0 +1,17 @@
+{
+  "name": "calendar",
+  "type": "registry:ui",
+  "title": "Calendar",
+  "description": "One month to pick a day from.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/icon",
+    "@enesoglu/utils",
+    "@enesoglu/dot",
+    "@enesoglu/icon-button"
+  ],
+  "files": [
+    "src/ui/calendar.tsx",
+    "src/lib/dates.ts"
+  ]
+}

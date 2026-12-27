@@ -1,0 +1,14 @@
+{
+  "name": "address-logo",
+  "type": "registry:file",
+  "title": "Address logo",
+  "description": "System-owned address wordmark: the dot becomes the app shape. Apps never edit these files.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/app-shape"
+  ],
+  "files": [
+    "src/brand/address-logo.tsx",
+    "src/brand/address-logo-data.ts"
+  ]
+}

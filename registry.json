@@ -4,99 +4,48 @@
   "homepage": "https://enesoglu.com",
   "items": [
     {
-      "name": "tokens",
-      "type": "registry:file",
-      "title": "Tokens",
-      "description": "System-owned design tokens: colours, radius, easing and font stack, generated from tokens/tokens.json. Apps never edit this file.",
-      "files": [
-        {
-          "path": "tokens.css",
-          "type": "registry:file",
-          "target": "~/tokens.css"
-        }
-      ]
-    },
-    {
-      "name": "font",
-      "type": "registry:file",
-      "title": "Font",
-      "description": "System-owned Onest variable font, bundled and self-hosted in latin and latin-ext with its licence. Apps never edit these files.",
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Rows that open in place with the setting row look; Disclosure is a single one.",
       "dependencies": [
-        "@fontsource-variable/onest"
+        "@base-ui/react@^1.10.0"
       ],
-      "files": [
-        {
-          "path": "src/fonts/onest.css",
-          "type": "registry:file",
-          "target": "src/fonts/onest.css"
-        },
-        {
-          "path": "src/fonts/LICENSE",
-          "type": "registry:file",
-          "target": "src/fonts/LICENSE"
-        }
-      ]
-    },
-    {
-      "name": "motion",
-      "type": "registry:file",
-      "title": "Motion",
-      "description": "System-owned motion presets and keyframes. Apps never edit these files.",
-      "files": [
-        {
-          "path": "src/brand/motion.ts",
-          "type": "registry:file",
-          "target": "src/brand/motion.ts"
-        },
-        {
-          "path": "src/brand/motion.css",
-          "type": "registry:file",
-          "target": "src/brand/motion.css"
-        }
-      ]
-    },
-    {
-      "name": "utils",
-      "type": "registry:lib",
-      "title": "Utils",
-      "description": "Class name helper used by the components.",
-      "dependencies": [
-        "clsx"
-      ],
-      "files": [
-        {
-          "path": "src/lib/utils.ts",
-          "type": "registry:lib",
-          "target": "src/lib/utils.ts"
-        }
-      ]
-    },
-    {
-      "name": "icon",
-      "type": "registry:file",
-      "title": "Icon",
-      "description": "System-owned UI icon set. Apps never edit this file.",
       "registryDependencies": [
-        "@enesoglu/utils"
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon"
       ],
       "files": [
         {
-          "path": "src/brand/icon.tsx",
-          "type": "registry:file",
-          "target": "src/brand/icon.tsx"
+          "path": "src/ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/accordion.tsx"
         }
       ]
     },
     {
-      "name": "app-shape",
-      "type": "registry:file",
-      "title": "App shape",
-      "description": "System-owned six app marks. Apps never edit this file.",
+      "name": "action-bar",
+      "type": "registry:ui",
+      "title": "Action bar",
+      "description": "Bar with the actions for the chosen rows of a list. It sticks to the bottom and announces the count.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/button",
+        "@enesoglu/close-button",
+        "@enesoglu/menu"
+      ],
       "files": [
         {
-          "path": "src/brand/app-shape.tsx",
-          "type": "registry:file",
-          "target": "src/brand/app-shape.tsx"
+          "path": "src/ui/action-bar.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/action-bar.tsx"
         }
       ]
     },
@@ -123,30 +72,21 @@
       ]
     },
     {
-      "name": "theme-dot",
-      "type": "registry:file",
-      "title": "Theme dot",
-      "description": "System-owned theme switch: the theme comes from the device or the stored choice, and the new theme spreads from the dot. Apps never edit these files.",
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message in the page, for information or a problem, with an action and a closing cross.",
       "registryDependencies": [
         "@enesoglu/tokens",
-        "@enesoglu/motion",
-        "@enesoglu/utils"
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/close-button"
       ],
       "files": [
         {
-          "path": "src/brand/theme-dot.tsx",
-          "type": "registry:file",
-          "target": "src/brand/theme-dot.tsx"
-        },
-        {
-          "path": "src/brand/theme.ts",
-          "type": "registry:file",
-          "target": "src/brand/theme.ts"
-        },
-        {
-          "path": "public/theme-init.js",
-          "type": "registry:file",
-          "target": "~/public/theme-init.js"
+          "path": "src/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/alert.tsx"
         }
       ]
     },
@@ -159,13 +99,136 @@
         "@enesoglu/tokens",
         "@enesoglu/utils",
         "@enesoglu/app-shape",
-        "@enesoglu/theme-dot"
+        "@enesoglu/theme-dot",
+        "@enesoglu/styles",
+        "@enesoglu/dot"
       ],
       "files": [
         {
           "path": "src/brand/app-header.tsx",
           "type": "registry:file",
           "target": "src/brand/app-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-shape",
+      "type": "registry:file",
+      "title": "App shape",
+      "description": "System-owned six app marks. Apps never edit this file.",
+      "files": [
+        {
+          "path": "src/brand/app-shape.tsx",
+          "type": "registry:file",
+          "target": "src/brand/app-shape.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:ui",
+      "title": "App shell",
+      "description": "Everything around the page of one app: header with sections or a side list, a phone drawer and the skip link.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot",
+        "@enesoglu/app-shape",
+        "@enesoglu/theme-dot",
+        "@enesoglu/button",
+        "@enesoglu/drawer",
+        "@enesoglu/menu"
+      ],
+      "files": [
+        {
+          "path": "src/ui/app-shell.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/app-shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person as a picture or initials, and a group of them that ends in a number.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A small count beside a word, written as 99+ when it gets long.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar chart",
+      "description": "Bars with one in the app colour, read by pointer or arrow keys, with a table for screen readers.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/chart"
+      ],
+      "files": [
+        {
+          "path": "src/ui/bar-chart.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/bar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "description": "The trail of pages above the current one; a long middle opens from three dots.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot",
+        "@enesoglu/menu"
+      ],
+      "files": [
+        {
+          "path": "src/ui/breadcrumbs.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/breadcrumbs.tsx"
         }
       ]
     },
@@ -177,7 +240,8 @@
       "registryDependencies": [
         "@enesoglu/tokens",
         "@enesoglu/utils",
-        "@enesoglu/motion"
+        "@enesoglu/styles",
+        "@enesoglu/dot"
       ],
       "files": [
         {
@@ -188,78 +252,63 @@
       ]
     },
     {
-      "name": "icon-button",
+      "name": "calendar",
       "type": "registry:ui",
-      "title": "Icon button",
-      "description": "Square button for one icon, same weights as the button.",
+      "title": "Calendar",
+      "description": "One month to pick a day from.",
       "registryDependencies": [
         "@enesoglu/tokens",
+        "@enesoglu/icon",
         "@enesoglu/utils",
-        "@enesoglu/button"
+        "@enesoglu/dot",
+        "@enesoglu/icon-button"
       ],
       "files": [
         {
-          "path": "src/ui/icon-button.tsx",
+          "path": "src/ui/calendar.tsx",
           "type": "registry:ui",
-          "target": "src/ui/icon-button.tsx"
+          "target": "src/ui/calendar.tsx"
+        },
+        {
+          "path": "src/lib/dates.ts",
+          "type": "registry:ui",
+          "target": "src/lib/dates.ts"
         }
       ]
     },
     {
-      "name": "text-field",
+      "name": "chart",
+      "type": "registry:lib",
+      "title": "Chart",
+      "description": "What the charts share: round axis numbers, reading point by point and the table for screen readers.",
+      "files": [
+        {
+          "path": "src/lib/chart.tsx",
+          "type": "registry:lib",
+          "target": "src/lib/chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-group",
       "type": "registry:ui",
-      "title": "Text field",
-      "description": "Labelled single-line field with hint and error.",
+      "title": "Checkbox group",
+      "description": "Several choices, with a row that takes all of them.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "@enesoglu/tokens",
-        "@enesoglu/utils"
-      ],
-      "files": [
-        {
-          "path": "src/ui/text-field.tsx",
-          "type": "registry:ui",
-          "target": "src/ui/text-field.tsx"
-        }
-      ]
-    },
-    {
-      "name": "textarea",
-      "type": "registry:ui",
-      "title": "Textarea",
-      "description": "Labelled multiline field with hint and error.",
-      "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils"
-      ],
-      "files": [
-        {
-          "path": "src/ui/textarea.tsx",
-          "type": "registry:ui",
-          "target": "src/ui/textarea.tsx"
-        }
-      ]
-    },
-    {
-      "name": "select",
-      "type": "registry:ui",
-      "title": "Select",
-      "description": "Option picker that looks like the text field until it opens.",
-      "dependencies": [
-        "@base-ui/react@^1.10.0"
-      ],
-      "registryDependencies": [
-        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
         "@enesoglu/utils",
-        "@enesoglu/icon"
+        "@enesoglu/field"
       ],
       "files": [
         {
-          "path": "src/ui/select.tsx",
+          "path": "src/ui/checkbox-group.tsx",
           "type": "registry:ui",
-          "target": "src/ui/select.tsx"
+          "target": "src/ui/checkbox-group.tsx"
         }
       ]
     },
@@ -274,7 +323,8 @@
       "registryDependencies": [
         "@enesoglu/tokens",
         "@enesoglu/utils",
-        "@enesoglu/icon"
+        "@enesoglu/icon",
+        "@enesoglu/styles"
       ],
       "files": [
         {
@@ -285,62 +335,196 @@
       ]
     },
     {
-      "name": "radio",
+      "name": "close-button",
       "type": "registry:ui",
-      "title": "Radio",
-      "description": "Radio group with a dot in the app colour.",
-      "dependencies": [
-        "@base-ui/react@^1.10.0"
-      ],
+      "title": "Close button",
+      "description": "The cross that closes a window, a message or a chip.",
       "registryDependencies": [
         "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "@enesoglu/icon",
+        "@enesoglu/icon-button"
       ],
       "files": [
         {
-          "path": "src/ui/radio.tsx",
+          "path": "src/ui/close-button.tsx",
           "type": "registry:ui",
-          "target": "src/ui/radio.tsx"
+          "target": "src/ui/close-button.tsx"
         }
       ]
     },
     {
-      "name": "switch",
+      "name": "code-block",
       "type": "registry:ui",
-      "title": "Switch",
-      "description": "Plain dot switch; the dot crosses in 220 ms.",
-      "dependencies": [
-        "@base-ui/react@^1.10.0"
-      ],
+      "title": "Code block",
+      "description": "Code, a command or a log with a copy button, and a word of code inside a sentence.",
       "registryDependencies": [
         "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/copy-button"
       ],
       "files": [
         {
-          "path": "src/ui/switch.tsx",
+          "path": "src/ui/code-block.tsx",
           "type": "registry:ui",
-          "target": "src/ui/switch.tsx"
+          "target": "src/ui/code-block.tsx"
         }
       ]
     },
     {
-      "name": "tabs",
+      "name": "combobox",
       "type": "registry:ui",
-      "title": "Tabs",
-      "description": "Text tabs with the current dot; row or column.",
+      "title": "Combobox",
+      "description": "Searchable picker for one value or several.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/dot",
+        "@enesoglu/field"
       ],
       "files": [
         {
-          "path": "src/ui/tabs.tsx",
+          "path": "src/ui/combobox.tsx",
           "type": "registry:ui",
-          "target": "src/ui/tabs.tsx"
+          "target": "src/ui/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "Command menu",
+      "description": "Search over every action and place of an app, opened with Ctrl K or a button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/command-menu.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/command-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "registry:ui",
+      "title": "Confirm dialog",
+      "description": "Question before something is deleted or lost. It waits for the work and says when it failed.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/button",
+        "@enesoglu/status"
+      ],
+      "files": [
+        {
+          "path": "src/ui/confirm-dialog.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/confirm-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies a value and says in its own place that it did, or could not.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/button",
+        "@enesoglu/icon-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "Table that sorts, selects and opens rows, with a look for loading, nothing and an error.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/dot",
+        "@enesoglu/table"
+      ],
+      "files": [
+        {
+          "path": "src/ui/data-table.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "Date to type or to pick from a calendar.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/calendar",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description list",
+      "description": "Names and values of one thing, in rows or stacked, with a word for what is missing.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles"
+      ],
+      "files": [
+        {
+          "path": "src/ui/description-list.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/description-list.tsx"
         }
       ]
     },
@@ -355,7 +539,8 @@
       "registryDependencies": [
         "@enesoglu/tokens",
         "@enesoglu/utils",
-        "@enesoglu/button"
+        "@enesoglu/button",
+        "@enesoglu/styles"
       ],
       "files": [
         {
@@ -366,31 +551,388 @@
       ]
     },
     {
-      "name": "sheet",
+      "name": "dot",
       "type": "registry:ui",
-      "title": "Sheet",
-      "description": "Sheet that rises from the bottom edge. SheetClose makes a closing button.",
+      "title": "Dot",
+      "description": "The dot that marks what is current or going on, in the app colour.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/motion",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/dot.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/dot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Window on the side of the screen, with a fixed title and buttons. DrawerClose makes a closing button.",
       "dependencies": [
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "@enesoglu/tokens",
         "@enesoglu/utils",
-        "@enesoglu/button"
+        "@enesoglu/styles",
+        "@enesoglu/button",
+        "@enesoglu/close-button"
       ],
       "files": [
         {
-          "path": "src/ui/sheet.tsx",
+          "path": "src/ui/drawer.tsx",
           "type": "registry:ui",
-          "target": "src/ui/sheet.tsx"
+          "target": "src/ui/drawer.tsx"
         }
       ]
     },
     {
-      "name": "status",
+      "name": "empty-state",
       "type": "registry:ui",
-      "title": "Status line",
-      "description": "Status line with a dot or an alert and its words.",
+      "title": "Empty state",
+      "description": "What a list or a page shows when there is nothing in it, with the one thing to do.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "error-state",
+      "type": "registry:ui",
+      "title": "Error state",
+      "description": "Stands in for content that failed to load, with a retry, or for a page that does not exist.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/button",
+        "@enesoglu/empty-state"
+      ],
+      "files": [
+        {
+          "path": "src/ui/error-state.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/error-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Label, hint and error around any control.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/field.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-drop",
+      "type": "registry:ui",
+      "title": "File drop",
+      "description": "Drop area with a list of files, their progress and errors.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/close-button",
+        "@enesoglu/field",
+        "@enesoglu/progress"
+      ],
+      "files": [
+        {
+          "path": "src/ui/file-drop.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/file-drop.tsx"
+        }
+      ]
+    },
+    {
+      "name": "font",
+      "type": "registry:file",
+      "title": "Font",
+      "description": "System-owned Onest variable font, bundled and self-hosted in latin and latin-ext with its licence. Apps never edit these files.",
+      "dependencies": [
+        "@fontsource-variable/onest"
+      ],
+      "files": [
+        {
+          "path": "src/fonts/onest.css",
+          "type": "registry:file",
+          "target": "src/fonts/onest.css"
+        },
+        {
+          "path": "src/fonts/LICENSE",
+          "type": "registry:file",
+          "target": "src/fonts/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Checks its fields, shows their errors and waits for the answer.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/form.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "heading",
+      "type": "registry:ui",
+      "title": "Heading",
+      "description": "Headlines in five sizes, with the level of the outline set apart from the size.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/heading.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/heading.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon button",
+      "description": "Square button for one icon, same weights as the button.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/button",
+        "@enesoglu/styles"
+      ],
+      "files": [
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/icon-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "registry:file",
+      "title": "Icon",
+      "description": "System-owned UI icon set. Apps never edit this file.",
+      "registryDependencies": [
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/brand/icon.tsx",
+          "type": "registry:file",
+          "target": "src/brand/icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-loading",
+      "type": "registry:ui",
+      "title": "Inline loading",
+      "description": "One line that follows an action: working, done or failed.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/inline-loading.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/inline-loading.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input group",
+      "description": "Field with a fixed part before or after the words, and a button.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/field",
+        "@enesoglu/text-field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/input-group.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/input-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Keys",
+      "description": "Keys to press, with the names of a Mac or of other computers.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line chart",
+      "description": "Lines over time with one in the app colour, read by pointer or arrow keys, with a table for screen readers.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/chart"
+      ],
+      "files": [
+        {
+          "path": "src/ui/line-chart.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/line-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "link-list",
+      "type": "registry:ui",
+      "title": "Link list",
+      "description": "Places to go, as rows or in one line for a footer.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/link-list.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/link-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "One link inside a sentence, underlined in the line colour, with the arrow for another site.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon"
+      ],
+      "files": [
+        {
+          "path": "src/ui/link.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "Rows with a title, a state, a value and actions; a whole row can be one link or button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/list.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "List of actions, settings and choices that opens from a button, with groups and submenus.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/popup",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/menu.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "Bar for how much of a limit is used, with the amount in words and a look for too much.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
       "registryDependencies": [
         "@enesoglu/tokens",
         "@enesoglu/utils",
@@ -398,9 +940,199 @@
       ],
       "files": [
         {
-          "path": "src/ui/status.tsx",
+          "path": "src/ui/meter.tsx",
           "type": "registry:ui",
-          "target": "src/ui/status.tsx"
+          "target": "src/ui/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "registry:file",
+      "title": "Motion",
+      "description": "System-owned motion presets and keyframes. Apps never edit these files.",
+      "files": [
+        {
+          "path": "src/brand/motion.ts",
+          "type": "registry:file",
+          "target": "src/brand/motion.ts"
+        },
+        {
+          "path": "src/brand/motion.css",
+          "type": "registry:file",
+          "target": "src/brand/motion.css"
+        }
+      ]
+    },
+    {
+      "name": "nav-list",
+      "type": "registry:ui",
+      "title": "Nav list",
+      "description": "The places of one app as rows of quiet words, with groups, icons, counts and a folding group.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/nav-list.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/nav-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number field",
+      "description": "Number with minus and plus, written the local way.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/number-field.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/number-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "OTP field",
+      "description": "Code from a message, one figure at a time.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/dot",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/otp-field.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/otp-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "Page header",
+      "description": "The head of a page: large title, one quiet line, actions and the way back.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/heading"
+      ],
+      "files": [
+        {
+          "path": "src/ui/page-header.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/page-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Walking through many pages: the numbers with the dot on the current one, or one line on a phone.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password field",
+      "description": "Password with an eye that shows and hides it.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/password-field.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/password-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Small surface beside its trigger for a few controls or words. PopoverClose makes a closing button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/popup",
+        "@enesoglu/button",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popup",
+      "type": "registry:lib",
+      "title": "Popup",
+      "description": "How menus, popovers and tooltips arrive and keep from the edge of the screen.",
+      "registryDependencies": [
+        "@enesoglu/tokens"
+      ],
+      "files": [
+        {
+          "path": "src/lib/popup.ts",
+          "type": "registry:lib",
+          "target": "src/lib/popup.ts"
         }
       ]
     },
@@ -421,6 +1153,632 @@
           "path": "src/ui/progress.tsx",
           "type": "registry:ui",
           "target": "src/ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "Radio group with a dot in the app colour.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/dot",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/radio.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/radio.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rolling-number",
+      "type": "registry:ui",
+      "title": "Rolling number",
+      "description": "A figure that rolls to its new value when a total changes.",
+      "dependencies": [
+        "@number-flow/react@^0.6.2"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/rolling-number.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/rolling-number.tsx"
+        }
+      ]
+    },
+    {
+      "name": "search-field",
+      "type": "registry:ui",
+      "title": "Search field",
+      "description": "Search box with a clear button and a loading dot.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/utils",
+        "@enesoglu/dot",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/search-field.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/search-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "Segmented",
+      "description": "Two to five short choices in one box.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/segmented.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/segmented.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Option picker that looks like the text field until it opens.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/dot",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "The 1 px line between groups, with or without a name above it.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/separator.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "setting-row",
+      "type": "registry:ui",
+      "title": "Setting row",
+      "description": "A setting that shows its value while closed and opens in place to change it.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/styles",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/setting-row.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/setting-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "share-bar",
+      "type": "registry:ui",
+      "title": "Share bar",
+      "description": "The parts of a whole as rows with a bar, a share and an amount; small parts are added up.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/chart"
+      ],
+      "files": [
+        {
+          "path": "src/ui/share-bar.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/share-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Sheet that rises from the bottom edge. SheetClose makes a closing button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/button",
+        "@enesoglu/styles"
+      ],
+      "files": [
+        {
+          "path": "src/ui/sheet.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Still lines in the shape of text, rows, a table or a picture that is loading.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Value or range on a line, with the dot as its thumb.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "The shape of a few values in the height of a line of words, the last one as a dot.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/sparkline.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "The hopping dot while something loads, alone, before words or as the full stop of a headline.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-pane",
+      "type": "registry:ui",
+      "title": "Split pane",
+      "description": "Two panes around a draggable 1 px line; on a phone they become tabs.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/tabs"
+      ],
+      "files": [
+        {
+          "path": "src/ui/split-pane.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/split-pane.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "One large figure with its words and its change; the digits roll when it changes.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon"
+      ],
+      "files": [
+        {
+          "path": "src/ui/stat.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/stat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "type": "registry:ui",
+      "title": "Status line",
+      "description": "Status line with a dot or an alert and its words.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/status.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "The way through a task: numbers, the dot on the current one, a check on what is done, an error word on what failed.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/icon",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/steps.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "styles",
+      "type": "registry:lib",
+      "title": "Styles",
+      "description": "The looks that several components share: focus ring, field box, floating list, window and rows.",
+      "registryDependencies": [
+        "@enesoglu/tokens"
+      ],
+      "files": [
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:lib",
+          "target": "src/lib/styles.ts"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Plain dot switch; the dot crosses in 220 ms.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles"
+      ],
+      "files": [
+        {
+          "path": "src/ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Table parts with a caption, aligned figures, a foot and a first column that stays in view.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles"
+      ],
+      "files": [
+        {
+          "path": "src/ui/table.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Text tabs with the current dot; row or column.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/dot"
+      ],
+      "files": [
+        {
+          "path": "src/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "Outlined short word, with a cross when it can be taken away.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/tag.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/tag.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-field",
+      "type": "registry:ui",
+      "title": "Text field",
+      "description": "Labelled single-line field with hint and error.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/text-field.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/text-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text and prose",
+      "description": "Words in three sizes and tones, and the look of plain HTML such as an article from Markdown.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils"
+      ],
+      "files": [
+        {
+          "path": "src/ui/text.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/text.tsx"
+        },
+        {
+          "path": "src/ui/prose.css",
+          "type": "registry:ui",
+          "target": "src/ui/prose.css"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Labelled multiline field with hint and error.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/field"
+      ],
+      "files": [
+        {
+          "path": "src/ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-dot",
+      "type": "registry:file",
+      "title": "Theme dot",
+      "description": "System-owned theme switch: the theme comes from the device or the stored choice, and the new theme spreads from the dot. Apps never edit these files.",
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/motion",
+        "@enesoglu/utils",
+        "@enesoglu/styles"
+      ],
+      "files": [
+        {
+          "path": "src/brand/theme-dot.tsx",
+          "type": "registry:file",
+          "target": "src/brand/theme-dot.tsx"
+        },
+        {
+          "path": "src/brand/theme.ts",
+          "type": "registry:file",
+          "target": "src/brand/theme.ts"
+        },
+        {
+          "path": "public/theme-init.js",
+          "type": "registry:file",
+          "target": "~/public/theme-init.js"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Short message after an action, with undo, errors and waiting. Toaster shows them, toast adds them from anywhere.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/dot",
+        "@enesoglu/close-button"
+      ],
+      "files": [
+        {
+          "path": "src/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tokens",
+      "type": "registry:file",
+      "title": "Tokens",
+      "description": "System-owned design tokens: colours, radius, easing and font stack, generated from tokens/tokens.json. Apps never edit this file.",
+      "files": [
+        {
+          "path": "tokens.css",
+          "type": "registry:file",
+          "target": "~/tokens.css"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A row of small actions with one tab stop; what does not fit moves into the menu behind three dots.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/icon",
+        "@enesoglu/icon-button",
+        "@enesoglu/menu"
+      ],
+      "files": [
+        {
+          "path": "src/ui/toolbar.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/toolbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Name of an icon button on hover and focus. InfoTip explains something and also works by touch; TooltipGroup shares the delay.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "@enesoglu/tokens",
+        "@enesoglu/utils",
+        "@enesoglu/styles",
+        "@enesoglu/popup",
+        "@enesoglu/icon"
+      ],
+      "files": [
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "src/ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "Class name helper used by the components.",
+      "dependencies": [
+        "clsx"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "src/lib/utils.ts"
         }
       ]
     }

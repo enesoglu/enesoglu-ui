@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ComponentProps } from "react";
+import { focusRing } from "../lib/styles";
 import { cn } from "../lib/utils";
 import { currentTheme, followDeviceTheme, setTheme } from "./theme";
 
@@ -39,7 +40,7 @@ export function ThemeDot({ size = 18, className, onClick, ...rest }: ThemeDotPro
       aria-label="Toggle dark theme"
       className={cn(
         "inline-flex size-11 cursor-pointer items-center justify-center rounded-full",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+        focusRing,
         className,
       )}
       onClick={(event) => {

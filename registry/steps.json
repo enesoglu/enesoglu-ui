@@ -1,0 +1,15 @@
+{
+  "name": "steps",
+  "type": "registry:ui",
+  "title": "Steps",
+  "description": "The way through a task: numbers, the dot on the current one, a check on what is done, an error word on what failed.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/icon",
+    "@enesoglu/dot"
+  ],
+  "files": [
+    "src/ui/steps.tsx"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Keys",
+  "description": "Keys to press, with the names of a Mac or of other computers.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils"
+  ],
+  "files": [
+    "src/ui/kbd.tsx"
+  ]
+}

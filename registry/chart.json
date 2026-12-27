@@ -1,0 +1,9 @@
+{
+  "name": "chart",
+  "type": "registry:lib",
+  "title": "Chart",
+  "description": "What the charts share: round axis numbers, reading point by point and the table for screen readers.",
+  "files": [
+    "src/lib/chart.tsx"
+  ]
+}

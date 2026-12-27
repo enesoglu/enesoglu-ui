@@ -1,0 +1,12 @@
+{
+  "name": "icon",
+  "type": "registry:file",
+  "title": "Icon",
+  "description": "System-owned UI icon set. Apps never edit this file.",
+  "registryDependencies": [
+    "@enesoglu/utils"
+  ],
+  "files": [
+    "src/brand/icon.tsx"
+  ]
+}

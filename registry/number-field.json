@@ -1,0 +1,19 @@
+{
+  "name": "number-field",
+  "type": "registry:ui",
+  "title": "Number field",
+  "description": "Number with minus and plus, written the local way.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/icon",
+    "@enesoglu/styles",
+    "@enesoglu/utils",
+    "@enesoglu/field"
+  ],
+  "files": [
+    "src/ui/number-field.tsx"
+  ]
+}

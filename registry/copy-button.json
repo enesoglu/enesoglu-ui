@@ -1,0 +1,16 @@
+{
+  "name": "copy-button",
+  "type": "registry:ui",
+  "title": "Copy button",
+  "description": "Copies a value and says in its own place that it did, or could not.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/icon",
+    "@enesoglu/button",
+    "@enesoglu/icon-button"
+  ],
+  "files": [
+    "src/ui/copy-button.tsx"
+  ]
+}

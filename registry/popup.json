@@ -1,0 +1,12 @@
+{
+  "name": "popup",
+  "type": "registry:lib",
+  "title": "Popup",
+  "description": "How menus, popovers and tooltips arrive and keep from the edge of the screen.",
+  "registryDependencies": [
+    "@enesoglu/tokens"
+  ],
+  "files": [
+    "src/lib/popup.ts"
+  ]
+}

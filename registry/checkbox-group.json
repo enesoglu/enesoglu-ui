@@ -1,0 +1,19 @@
+{
+  "name": "checkbox-group",
+  "type": "registry:ui",
+  "title": "Checkbox group",
+  "description": "Several choices, with a row that takes all of them.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/icon",
+    "@enesoglu/styles",
+    "@enesoglu/utils",
+    "@enesoglu/field"
+  ],
+  "files": [
+    "src/ui/checkbox-group.tsx"
+  ]
+}

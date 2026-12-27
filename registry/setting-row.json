@@ -1,0 +1,19 @@
+{
+  "name": "setting-row",
+  "type": "registry:ui",
+  "title": "Setting row",
+  "description": "A setting that shows its value while closed and opens in place to change it.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/icon",
+    "@enesoglu/styles",
+    "@enesoglu/dot"
+  ],
+  "files": [
+    "src/ui/setting-row.tsx"
+  ]
+}

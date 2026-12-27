@@ -1,0 +1,20 @@
+{
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "Toast",
+  "description": "Short message after an action, with undo, errors and waiting. Toaster shows them, toast adds them from anywhere.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/styles",
+    "@enesoglu/icon",
+    "@enesoglu/dot",
+    "@enesoglu/close-button"
+  ],
+  "files": [
+    "src/ui/toast.tsx"
+  ]
+}

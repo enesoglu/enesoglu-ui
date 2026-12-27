@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import { focusRing } from "../lib/styles";
 import { cn } from "../lib/utils";
+import { Dot } from "../ui/dot";
 import { AppShape, type AppName } from "./app-shape";
 import { ThemeDot } from "./theme-dot";
 
@@ -36,7 +38,7 @@ export function AppHeader({ app, sections = [], homeHref = "/", children }: AppH
       <a
         href={homeHref}
         aria-label={`${app} home`}
-        className="inline-flex min-h-11 min-w-11 items-center rounded-control text-accent-text focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className={cn("inline-flex min-h-11 min-w-11 items-center rounded-control text-accent-text", focusRing)}
       >
         <AppShape app={app} height={34} />
       </a>
@@ -51,16 +53,17 @@ export function AppHeader({ app, sections = [], homeHref = "/", children }: AppH
                 section.current ? "font-extrabold text-ink" : "font-medium text-quiet",
               )}
             >
-              {section.current && (
-                <span aria-hidden="true" className="size-[9px] rounded-full bg-accent-text" />
-              )}
+              {section.current && <Dot />}
               {section.label}
             </span>
           ) : (
             <a
               key={section.label}
               href={section.href}
-              className="inline-flex min-h-11 min-w-11 items-center rounded-control pt-0.5 text-lg/5 font-medium text-quiet focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className={cn(
+                "inline-flex min-h-11 min-w-11 items-center rounded-control pt-0.5 text-lg/5 font-medium text-quiet",
+                focusRing,
+              )}
             >
               {section.label}
             </a>
@@ -72,7 +75,10 @@ export function AppHeader({ app, sections = [], homeHref = "/", children }: AppH
         <ThemeDot size={16} />
         <a
           href="https://enesoglu.com"
-          className="inline-flex min-h-11 items-center text-xl/8 font-extrabold tracking-[-0.025em] text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className={cn(
+            "inline-flex min-h-11 items-center text-xl/8 font-extrabold tracking-[-0.025em] text-ink",
+            focusRing,
+          )}
         >
           enesoglu
         </a>

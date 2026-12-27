@@ -1,30 +1,25 @@
 import type { ComponentProps } from "react";
+import { disabledControl, focusRing } from "../lib/styles";
 import { cn } from "../lib/utils";
+import { buttonKinds, type ButtonKind } from "./button";
 
 /**
- * A square button for one icon, 52 px (60 px on phones), radius 14 px, the
- * same four weights as the button. The icon is 24 px and inherits the label
- * colour.
+ * A square button for one icon, 52 px (60 px on phones) or 44 px when small,
+ * radius 14 px, the same four weights as the button. The icon is 24 px and
+ * inherits the label colour. It always needs an `aria-label`.
  */
-
-import type { ButtonKind } from "./button";
 
 export interface IconButtonProps extends ComponentProps<"button"> {
   /** Visual weight, as the button. */
   kind?: ButtonKind;
+  /** `small` is 44 px, for a field, a toolbar or a row. */
+  size?: "default" | "small";
 }
-
-const kinds: Record<ButtonKind, string> = {
-  primary: "bg-accent text-on-accent focus-visible:outline-ink",
-  secondary: "border-2 border-ink bg-paper text-ink focus-visible:outline-ink",
-  quiet: "bg-transparent text-ink focus-visible:outline-ink",
-  destructive: "border-2 border-error bg-paper text-error focus-visible:outline-ink",
-};
 
 export function IconButton({
   kind = "quiet",
+  size = "default",
   className,
-  children,
   type = "button",
   ...rest
 }: IconButtonProps) {
@@ -32,16 +27,15 @@ export function IconButton({
     <button
       type={type}
       className={cn(
-        "inline-flex size-15 cursor-pointer items-center justify-center rounded-control md:size-13",
-        "focus-visible:outline-3 focus-visible:outline-offset-2",
-        "transition-transform duration-120 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-safe:active:scale-[0.97]",
-        "disabled:pointer-events-none disabled:opacity-40",
-        kinds[kind],
+        "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control",
+        size === "small" ? "size-target" : "size-control",
+        "transition-transform duration-press ease-brand motion-safe:active:scale-[0.97]",
+        focusRing,
+        disabledControl,
+        buttonKinds[kind],
         className,
       )}
       {...rest}
-    >
-      {children}
-    </button>
+    />
   );
 }

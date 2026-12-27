@@ -1,0 +1,20 @@
+{
+  "name": "data-table",
+  "type": "registry:ui",
+  "title": "Data table",
+  "description": "Table that sorts, selects and opens rows, with a look for loading, nothing and an error.",
+  "dependencies": [
+    "@base-ui/react@^1.10.0"
+  ],
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/icon",
+    "@enesoglu/styles",
+    "@enesoglu/dot",
+    "@enesoglu/table"
+  ],
+  "files": [
+    "src/ui/data-table.tsx"
+  ]
+}

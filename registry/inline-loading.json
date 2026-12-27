@@ -1,0 +1,15 @@
+{
+  "name": "inline-loading",
+  "type": "registry:ui",
+  "title": "Inline loading",
+  "description": "One line that follows an action: working, done or failed.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/utils",
+    "@enesoglu/icon",
+    "@enesoglu/dot"
+  ],
+  "files": [
+    "src/ui/inline-loading.tsx"
+  ]
+}

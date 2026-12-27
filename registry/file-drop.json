@@ -1,0 +1,18 @@
+{
+  "name": "file-drop",
+  "type": "registry:ui",
+  "title": "File drop",
+  "description": "Drop area with a list of files, their progress and errors.",
+  "registryDependencies": [
+    "@enesoglu/tokens",
+    "@enesoglu/icon",
+    "@enesoglu/styles",
+    "@enesoglu/utils",
+    "@enesoglu/close-button",
+    "@enesoglu/field",
+    "@enesoglu/progress"
+  ],
+  "files": [
+    "src/ui/file-drop.tsx"
+  ]
+}

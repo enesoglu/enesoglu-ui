@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "../tokens.css";
+@import "./fonts/onest.css";
+@import "./brand/motion.css";
+
+/* The dark theme lives on <html data-theme="dark">, not on a class or on the
+   device setting alone: the visitor's choice wins. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}

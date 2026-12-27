@@ -1,0 +1,53 @@
+<!-- Generated from tokens/tokens.json. Do not edit directly. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Color x:Key="InkColor">#ffffff</Color>
+  <SolidColorBrush x:Key="InkBrush" Color="#ffffff" />
+  <Color x:Key="PaperColor">#0e0e0e</Color>
+  <SolidColorBrush x:Key="PaperBrush" Color="#0e0e0e" />
+  <Color x:Key="FixedColor">#787878</Color>
+  <SolidColorBrush x:Key="FixedBrush" Color="#787878" />
+  <Color x:Key="QuietColor">#a3a3a3</Color>
+  <SolidColorBrush x:Key="QuietBrush" Color="#a3a3a3" />
+  <Color x:Key="LineColor">#303030</Color>
+  <SolidColorBrush x:Key="LineBrush" Color="#303030" />
+  <Color x:Key="EdgeColor">#787878</Color>
+  <SolidColorBrush x:Key="EdgeBrush" Color="#787878" />
+  <Color x:Key="ErrorColor">#ff6b78</Color>
+  <SolidColorBrush x:Key="ErrorBrush" Color="#ff6b78" />
+  <Color x:Key="RollaAccentColor">#1747ff</Color>
+  <SolidColorBrush x:Key="RollaAccentBrush" Color="#1747ff" />
+  <Color x:Key="RollaOnAccentColor">#ffffff</Color>
+  <SolidColorBrush x:Key="RollaOnAccentBrush" Color="#ffffff" />
+  <Color x:Key="RollaAccentTextColor">#5478ff</Color>
+  <SolidColorBrush x:Key="RollaAccentTextBrush" Color="#5478ff" />
+  <Color x:Key="RollaPartnerColor">#ffc71f</Color>
+  <SolidColorBrush x:Key="RollaPartnerBrush" Color="#ffc71f" />
+  <Color x:Key="ReceiptAccentColor">#008748</Color>
+  <SolidColorBrush x:Key="ReceiptAccentBrush" Color="#008748" />
+  <Color x:Key="ReceiptOnAccentColor">#ffffff</Color>
+  <SolidColorBrush x:Key="ReceiptOnAccentBrush" Color="#ffffff" />
+  <Color x:Key="ReceiptAccentTextColor">#00b35f</Color>
+  <SolidColorBrush x:Key="ReceiptAccentTextBrush" Color="#00b35f" />
+  <Color x:Key="QrAccentColor">#d61f34</Color>
+  <SolidColorBrush x:Key="QrAccentBrush" Color="#d61f34" />
+  <Color x:Key="QrOnAccentColor">#ffffff</Color>
+  <SolidColorBrush x:Key="QrOnAccentBrush" Color="#ffffff" />
+  <Color x:Key="QrAccentTextColor">#f2495a</Color>
+  <SolidColorBrush x:Key="QrAccentTextBrush" Color="#f2495a" />
+  <Color x:Key="CvAccentColor">#8021ff</Color>
+  <SolidColorBrush x:Key="CvAccentBrush" Color="#8021ff" />
+  <Color x:Key="CvOnAccentColor">#ffffff</Color>
+  <SolidColorBrush x:Key="CvOnAccentBrush" Color="#ffffff" />
+  <Color x:Key="CvAccentTextColor">#a366ff</Color>
+  <SolidColorBrush x:Key="CvAccentTextBrush" Color="#a366ff" />
+  <Color x:Key="RelayAccentColor">#0b5cad</Color>
+  <SolidColorBrush x:Key="RelayAccentBrush" Color="#0b5cad" />
+  <Color x:Key="RelayOnAccentColor">#ffffff</Color>
+  <SolidColorBrush x:Key="RelayOnAccentBrush" Color="#ffffff" />
+  <Color x:Key="RelayAccentTextColor">#5ba3ee</Color>
+  <SolidColorBrush x:Key="RelayAccentTextBrush" Color="#5ba3ee" />
+  <Color x:Key="RelayPartnerColor">#ee6530</Color>
+  <SolidColorBrush x:Key="RelayPartnerBrush" Color="#ee6530" />
+  <CornerRadius x:Key="ControlRadius">14</CornerRadius>
+</ResourceDictionary>

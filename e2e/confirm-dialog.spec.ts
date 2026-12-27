@@ -55,3 +55,16 @@ for (const theme of ["light", "dark"] as const) {
     await expectFits(page);
   });
 }
+
+for (const scheme of ["light", "dark"] as const) {
+  test(`the main button can be read when no app colour is set, ${scheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto("/e2e/fixtures/overlays.html");
+    await page.evaluate(() => document.documentElement.removeAttribute("data-app"));
+    await page.getByRole("button", { name: "Ask" }).click();
+    const button = page.getByRole("alertdialog").getByRole("button", { name: "Send" });
+    const [ink, paper] = scheme === "dark" ? ["rgb(255, 255, 255)", "rgb(14, 14, 14)"] : ["rgb(14, 14, 14)", "rgb(255, 255, 255)"];
+    await expect(button).toHaveCSS("background-color", ink);
+    await expect(button).toHaveCSS("color", paper);
+  });
+}

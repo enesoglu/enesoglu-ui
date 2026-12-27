@@ -58,7 +58,7 @@ function renderCss(data) {
     "",
     "/* Inline values follow data-app wherever it is placed. */",
     "@theme inline {",
-    "  --color-accent: var(--app-accent, #0e0e0e);",
+    "  --color-accent: var(--app-accent, var(--color-ink));",
     "  --color-on-accent: var(--app-on-accent, var(--color-paper));",
     "  --color-accent-partner: var(--app-partner, #ffffff);",
     "  --color-accent-text: var(--app-accent-text, var(--color-ink));",

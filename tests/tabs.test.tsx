@@ -20,4 +20,20 @@ describe("Tabs", () => {
     await userEvent.click(screen.getByRole("tab", { name: "Kapalı" }));
     expect(screen.getByRole("tabpanel")).toHaveTextContent("Kapanan işler");
   });
+
+  it("keeps what was typed in a panel while another one is shown", async () => {
+    render(
+      <Tabs
+        items={[
+          { value: "not", label: "Not", content: <input aria-label="Not metni" /> },
+          { value: "liste", label: "Liste", content: "Liste" },
+        ]}
+      />,
+    );
+    await userEvent.type(screen.getByRole("textbox"), "yarım cümle");
+    await userEvent.click(screen.getByRole("tab", { name: "Liste" }));
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("Liste");
+    await userEvent.click(screen.getByRole("tab", { name: "Not" }));
+    expect(screen.getByRole("textbox")).toHaveValue("yarım cümle");
+  });
 });

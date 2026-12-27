@@ -1,3 +1,5 @@
+"use client";
+
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { ReactNode } from "react";
 import { focusRing } from "../lib/styles";

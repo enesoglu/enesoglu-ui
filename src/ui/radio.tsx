@@ -1,3 +1,5 @@
+"use client";
+
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import type { ComponentProps, ReactNode } from "react";

@@ -1,3 +1,5 @@
+"use client";
+
 import { useDirection } from "@base-ui/react/direction-provider";
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";

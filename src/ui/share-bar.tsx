@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentProps, MouseEventHandler, ReactNode } from "react";
 import { Icon } from "../brand/icon";
 import { plainNumber } from "../lib/chart";

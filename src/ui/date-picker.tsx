@@ -1,3 +1,5 @@
+"use client";
+
 import { Popover } from "@base-ui/react/popover";
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from "react";
 import { Icon } from "../brand/icon";

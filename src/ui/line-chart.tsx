@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentProps, ReactNode } from "react";
 import { ChartTable, plainNumber, showsLabel, ticks, useReadout } from "../lib/chart";
 import { focusRing } from "../lib/styles";

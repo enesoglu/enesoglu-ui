@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useId, useState, type ComponentProps, type ReactNode } from "react";
 import { focusRing } from "../lib/styles";
 import { cn } from "../lib/utils";

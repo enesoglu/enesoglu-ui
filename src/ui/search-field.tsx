@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, type ComponentProps, type Ref } from "react";
 import { Icon } from "../brand/icon";
 import { fieldShell, fieldShellInput, focusRing } from "../lib/styles";

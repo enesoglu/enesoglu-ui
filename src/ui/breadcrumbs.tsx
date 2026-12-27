@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { useRender } from "@base-ui/react/use-render";
 import { Icon } from "../brand/icon";

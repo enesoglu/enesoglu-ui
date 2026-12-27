@@ -50,6 +50,7 @@ export default {
 - `Field` for label, hint, error and required; `FieldWords` for their props. Set `group` for a set of controls.
 - `Dot`, `CloseButton`, `IconButton` and `Button` with `size="small"`, `Icon`.
 - Tokens as classes: `h-control`, `min-h-target`, `min-h-row`, `h-row-tall`, `rounded-mark`, `rounded-item`, `rounded-control`, `rounded-window`, `duration-press`, `duration-dot`, `duration-row`, `duration-figures`, `duration-wide`, `ease-brand`, `ease-wide`, `z-sticky`, `z-window`, `z-popup`, `z-toast`, `bg-chart-value`, `bg-chart-compare`, `bg-chart-rest`, `border-chart-grid`.
+- `"use client"` on the first line of a part with a hook or an event handler, so that a server page of Next.js can import it.
 - Behaviour comes from Base UI. `cn` joins classes and does not settle conflicts between them.
 
 ## Brand rules in code

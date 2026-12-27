@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useSyncExternalStore, type ComponentProps } from "react";
 import { focusRing } from "../lib/styles";
 import { cn } from "../lib/utils";

@@ -1,3 +1,5 @@
+"use client";
+
 import { OTPField as BaseOTPField } from "@base-ui/react/otp-field";
 import { Fragment, type ReactNode, type Ref } from "react";
 import { fieldShell } from "../lib/styles";

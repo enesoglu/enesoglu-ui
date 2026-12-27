@@ -1,3 +1,5 @@
+"use client";
+
 import { useDirection } from "@base-ui/react/direction-provider";
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import type { ReactElement, ReactNode } from "react";

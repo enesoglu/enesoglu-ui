@@ -1,3 +1,5 @@
+"use client";
+
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import { Icon } from "../brand/icon";

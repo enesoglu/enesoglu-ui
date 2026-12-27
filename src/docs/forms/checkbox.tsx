@@ -23,8 +23,12 @@ function Disabled() {
   return <Checkbox label="Always counted" defaultChecked disabled />;
 }
 
+function WithError() {
+  return <Checkbox label="I accept the terms" error="Accept the terms to go on." />;
+}
+
 export default {
   use: "Something to agree to, or several choices out of a list.",
-  examples: { Default, WithoutWords, Disabled },
+  examples: { Default, WithoutWords, WithError, Disabled },
   keys: [["Space", "Checks or unchecks"]],
 } satisfies Doc;

@@ -14,8 +14,12 @@ function Disabled() {
   return <Switch label="Back up every night" defaultChecked disabled />;
 }
 
+function WithError() {
+  return <Switch label="Share my location" error="Turn it on to find shops near you." />;
+}
+
 export default {
   use: "A setting that works at once, without a save button.",
-  examples: { Default, Disabled },
+  examples: { Default, WithError, Disabled },
   keys: [["Space or Enter", "Switches"]],
 } satisfies Doc;

@@ -1,5 +1,7 @@
+"use client";
+
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
-import type { ComponentProps, ReactNode } from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 import { Icon } from "../brand/icon";
 import { focusRing } from "../lib/styles";
 import { cn } from "../lib/utils";
@@ -12,7 +14,11 @@ import { cn } from "../lib/utils";
 
 type RootProps = Omit<ComponentProps<typeof BaseCheckbox.Root>, "children" | "className" | "render" | "indeterminate">;
 
-export type CheckboxProps = RootProps & { className?: string } & (
+export type CheckboxProps = RootProps & {
+  /** Error words under the row; also turns the border to the error colour. */
+  error?: ReactNode;
+  className?: string;
+} & (
     | {
         /** Words beside the box; the row is one hit area. */
         label: Exclude<ReactNode, boolean | null | undefined>;
@@ -24,31 +30,41 @@ export type CheckboxProps = RootProps & { className?: string } & (
       }
   );
 
-export function Checkbox({ label, id, disabled, className, ...rest }: CheckboxProps) {
+export function Checkbox({ label, error, id, disabled, className, "aria-describedby": describedBy, ...rest }: CheckboxProps) {
+  const wordsId = useId();
   return (
-    <label
-      htmlFor={id}
-      className={cn(
-        "flex min-h-11 min-w-11 cursor-pointer items-center gap-3",
-        disabled && "pointer-events-none opacity-40",
-        className,
-      )}
-    >
-      <BaseCheckbox.Root
-        {...rest}
-        id={id}
-        disabled={disabled}
+    <div className={className}>
+      <label
+        htmlFor={id}
         className={cn(
-          "grid size-6 shrink-0 place-items-center rounded-mark border-2 border-edge bg-paper",
-          focusRing,
-          "data-[checked]:border-transparent data-[checked]:bg-accent",
+          "flex min-h-11 min-w-11 cursor-pointer items-center gap-3",
+          disabled && "pointer-events-none opacity-40",
         )}
       >
-        <BaseCheckbox.Indicator>
-          <Icon name="check" size={16} strokeWidth={2.6} className="text-on-accent" />
-        </BaseCheckbox.Indicator>
-      </BaseCheckbox.Root>
-      {label && <span className="select-none text-base text-ink">{label}</span>}
-    </label>
+        <BaseCheckbox.Root
+          {...rest}
+          id={id}
+          disabled={disabled}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={cn(describedBy, error && wordsId) || undefined}
+          className={cn(
+            "grid size-6 shrink-0 place-items-center rounded-mark border-2 border-edge bg-paper",
+            focusRing,
+            "aria-invalid:border-error",
+            "data-[checked]:border-transparent data-[checked]:bg-accent",
+          )}
+        >
+          <BaseCheckbox.Indicator>
+            <Icon name="check" size={16} strokeWidth={2.6} className="text-on-accent" />
+          </BaseCheckbox.Indicator>
+        </BaseCheckbox.Root>
+        {label && <span className="select-none text-base text-ink">{label}</span>}
+      </label>
+      {error && (
+        <p id={wordsId} className="mt-1 text-sm text-error">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }

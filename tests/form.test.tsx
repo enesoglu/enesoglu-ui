@@ -2,10 +2,12 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../src/ui/button";
+import { Checkbox } from "../src/ui/checkbox";
 import { CheckboxGroup } from "../src/ui/checkbox-group";
 import { Combobox } from "../src/ui/combobox";
 import { Form, useFormState, type FormErrors } from "../src/ui/form";
 import { Select } from "../src/ui/select";
+import { Switch } from "../src/ui/switch";
 import { TextField } from "../src/ui/text-field";
 
 function Mail() {
@@ -174,5 +176,33 @@ describe("Form", () => {
     );
     await send();
     expect(screen.getByRole("alert")).toHaveTextContent("Gönderilemedi: çevrimdışı");
+  });
+
+  it.each([
+    ["checkbox", Checkbox],
+    ["switch", Switch],
+  ] as const)("says why an empty required %s holds the form back", async (role, Part) => {
+    const onSubmit = vi.fn();
+    render(
+      <Form onSubmit={onSubmit} messageFor={() => "Şartları kabul et."}>
+        {({ error }) => (
+          <>
+            <Part label="Kabul ediyorum" name="terms" required error={error("terms")} />
+            <Button type="submit">Gönder</Button>
+          </>
+        )}
+      </Form>,
+    );
+    await send();
+    const box = screen.getByRole(role, { name: "Kabul ediyorum" });
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(screen.getByText("Şartları kabul et.")).toBeVisible();
+    expect(box).toHaveAccessibleDescription("Şartları kabul et.");
+    expect(box).toHaveAttribute("aria-invalid", "true");
+    await userEvent.click(box);
+    await waitFor(() => expect(screen.queryByText("Şartları kabul et.")).not.toBeInTheDocument());
+    expect(box).toHaveAttribute("aria-checked", "true");
+    await send();
+    expect(onSubmit).toHaveBeenCalledOnce();
   });
 });

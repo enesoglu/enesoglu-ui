@@ -1,3 +1,5 @@
+"use client";
+
 import { useDirection } from "@base-ui/react/direction-provider";
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -54,24 +56,19 @@ export function Toolbar({ items, label, moreLabel = "More", className }: Toolbar
   const box = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const more = useRef<HTMLButtonElement | null>(null);
-  const widths = useRef<number[]>([]);
   const [hiddenCount, setHiddenCount] = useState(items.length);
-  const [remeasure, setRemeasure] = useState(0);
   const [stop, setStop] = useState(0);
-
-  // new actions: show everything again, so the next measure is honest
-  const lastItems = useRef(items);
-  if (lastItems.current !== items) {
-    lastItems.current = items;
-    setHiddenCount(items.length);
-    setRemeasure((count) => count + 1);
-  }
 
   const fit = useCallback(() => {
     const row = box.current;
-    if (!row || row.clientWidth === 0) return; // no layout yet: leave everything in the row
+    if (!row || row.clientWidth === 0) return; // no layout yet, or in a hidden tab
     const budget = row.clientWidth;
-    const drawn = widths.current;
+    const all = buttons.current.filter((button) => button !== null);
+    // a hidden button has no width: draw them all, measure, and hide them again before the browser paints
+    const off = all.map((button) => button.hidden);
+    all.forEach((button) => (button.hidden = false));
+    const drawn = all.map((button) => button.offsetWidth);
+    all.forEach((button, index) => (button.hidden = off[index]));
     const whole = drawn.reduce((sum, width) => sum + width, 0) + gap * Math.max(0, drawn.length - 1);
     if (whole <= budget) {
       setHiddenCount(drawn.length);
@@ -93,28 +90,18 @@ export function Toolbar({ items, label, moreLabel = "More", className }: Toolbar
     setHiddenCount(fits);
   }, []);
 
-  // a fresh pass: everything is in the row right now, so every width is honest
-  useLayoutEffect(() => {
-    widths.current = buttons.current.slice(0, items.length).map((button) => button?.offsetWidth ?? 0);
-    fit();
-  }, [items, remeasure, fit]);
+  // `items` written inline are new on every render: the row is measured again, the open menu stays
+  useLayoutEffect(fit, [items, fit]);
 
   // measure again whenever the row changes size, and once the font is there
   useEffect(() => {
+    void document.fonts?.ready.then(fit);
     const row = box.current;
     if (!row || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(() => fit());
     observer.observe(row);
     return () => observer.disconnect();
   }, [fit]);
-
-  useEffect(() => {
-    if (!document.fonts?.ready) return;
-    document.fonts.ready.then(() => {
-      setHiddenCount(items.length);
-      setRemeasure((count) => count + 1);
-    });
-  }, [items.length]);
 
   const shown = hiddenCount < items.length;
   // where Tab may land: the actions in the row that are on, and the three dots when they show
@@ -126,6 +113,8 @@ export function Toolbar({ items, label, moreLabel = "More", className }: Toolbar
   const stopAt = stops.includes(stop) ? stop : (stops[0] ?? 0);
 
   const walk = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    // the open menu hangs at the end of the page, but React sends its keys here too
+    if (!event.currentTarget.contains(event.target as Node)) return;
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") return;
     event.preventDefault();
     // read the buttons where they stand, not where a render saw them

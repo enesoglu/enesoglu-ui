@@ -59,3 +59,40 @@ test("the row stays whole on a phone", async ({ page }) => {
   await expectFits(page);
   await expectAccessible(page);
 });
+
+test("a toolbar in a tab that was hidden still moves what does not fit into its menu", async ({ page }) => {
+  await page.goto("/e2e/fixtures/toolbar.html");
+  await page.getByRole("tab", { name: "Actions" }).click();
+  const row = page.getByRole("toolbar", { name: "In a tab" });
+  await expect(row.getByRole("button", { name: "More" })).toBeVisible();
+  await expect(row.getByRole("button", { name: "Edit" })).toBeVisible();
+  await expect(row.getByRole("button", { name: "Delete" })).toBeHidden();
+});
+
+test("the menu stays open while the app renders with new items, and picks the newest one", async ({ page }) => {
+  await page.goto("/e2e/fixtures/toolbar.html");
+  const ticks = page.getByRole("status", { name: "Ticks" });
+  await page.getByRole("toolbar", { name: "Busy" }).getByRole("button", { name: "More" }).click();
+  const menu = page.getByRole("menu");
+  await expect(menu).toBeVisible();
+  const opened = Number(await ticks.textContent());
+  await expect.poll(async () => Number(await ticks.textContent())).toBeGreaterThan(opened + 3);
+  await expect(menu).toBeVisible();
+  await menu.getByRole("menuitem", { name: "Delete" }).click();
+  const picked = await page.getByRole("status", { name: "Picked" }).textContent();
+  expect(Number(picked!.replace("Delete at ", ""))).toBeGreaterThan(opened + 3);
+});
+
+test("the keys of the open menu do not walk the row behind it", async ({ page }) => {
+  await page.goto("/e2e/fixtures/toolbar.html");
+  await page.getByRole("toolbar", { name: "Busy" }).getByRole("button", { name: "More" }).focus();
+  await page.keyboard.press("Enter");
+  const menu = page.getByRole("menu");
+  await expect(menu.getByRole("menuitem").first()).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(menu.getByRole("menuitem", { name: "Delete" })).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(menu.getByRole("menuitem", { name: "Delete" })).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(menu.getByRole("menuitem").first()).toBeFocused();
+});

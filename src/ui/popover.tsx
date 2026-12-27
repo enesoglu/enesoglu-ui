@@ -1,3 +1,5 @@
+"use client";
+
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { popupMove, popupPadding, type PopupAlign, type PopupSide } from "../lib/popup";

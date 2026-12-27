@@ -1,3 +1,5 @@
+"use client";
+
 import { Icon } from "../brand/icon";
 import { disabledControl, focusRing } from "../lib/styles";
 import { cn } from "../lib/utils";

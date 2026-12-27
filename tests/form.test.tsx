@@ -1,11 +1,13 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../src/ui/button";
+import { Checkbox } from "../src/ui/checkbox";
 import { CheckboxGroup } from "../src/ui/checkbox-group";
 import { Combobox } from "../src/ui/combobox";
 import { Form, useFormState, type FormErrors } from "../src/ui/form";
 import { Select } from "../src/ui/select";
+import { Switch } from "../src/ui/switch";
 import { TextField } from "../src/ui/text-field";
 
 function Mail() {
@@ -16,6 +18,8 @@ function Mail() {
 const send = () => userEvent.click(screen.getByRole("button", { name: "Gönder" }));
 
 describe("Form", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   it("shows what is wrong, goes to the first field, and lets an error go when its field changes", async () => {
     const onSubmit = vi.fn();
     render(
@@ -134,5 +138,71 @@ describe("Form", () => {
     expect(screen.getByRole("textbox")).toBeValid();
     rerender(form(errors));
     expect(screen.getByRole("textbox")).toHaveAccessibleDescription("Bu ad alınmış.");
+  });
+
+  it("says so when sending fails, keeps what was typed and can be tried again", async () => {
+    const offline = new TypeError("Failed to fetch");
+    // every browser has it, jsdom does not
+    const reported = vi.fn();
+    vi.stubGlobal("reportError", reported);
+    const onSubmit = vi.fn().mockRejectedValueOnce(offline).mockResolvedValueOnce(undefined);
+    render(
+      <Form onSubmit={onSubmit}>
+        <TextField label="Ad" name="name" />
+        <Button type="submit">Gönder</Button>
+      </Form>,
+    );
+    await userEvent.type(screen.getByRole("textbox"), "Ada");
+    await send();
+    expect(await screen.findByRole("alert")).toHaveTextContent("That did not work. Try again.");
+    expect(screen.getByRole("textbox")).toHaveValue("Ada");
+    expect(reported).toHaveBeenCalledExactlyOnceWith(offline);
+    await send();
+    expect(onSubmit).toHaveBeenCalledTimes(2);
+    expect(screen.queryByText("That did not work. Try again.")).not.toBeInTheDocument();
+  });
+
+  it("takes other words for a failed send, made from the error", async () => {
+    vi.stubGlobal("reportError", vi.fn());
+    render(
+      <Form
+        onSubmit={() => {
+          throw new Error("çevrimdışı");
+        }}
+        failedLabel={(error) => `Gönderilemedi: ${(error as Error).message}`}
+      >
+        <Button type="submit">Gönder</Button>
+      </Form>,
+    );
+    await send();
+    expect(screen.getByRole("alert")).toHaveTextContent("Gönderilemedi: çevrimdışı");
+  });
+
+  it.each([
+    ["checkbox", Checkbox],
+    ["switch", Switch],
+  ] as const)("says why an empty required %s holds the form back", async (role, Part) => {
+    const onSubmit = vi.fn();
+    render(
+      <Form onSubmit={onSubmit} messageFor={() => "Şartları kabul et."}>
+        {({ error }) => (
+          <>
+            <Part label="Kabul ediyorum" name="terms" required error={error("terms")} />
+            <Button type="submit">Gönder</Button>
+          </>
+        )}
+      </Form>,
+    );
+    await send();
+    const box = screen.getByRole(role, { name: "Kabul ediyorum" });
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(screen.getByText("Şartları kabul et.")).toBeVisible();
+    expect(box).toHaveAccessibleDescription("Şartları kabul et.");
+    expect(box).toHaveAttribute("aria-invalid", "true");
+    await userEvent.click(box);
+    await waitFor(() => expect(screen.queryByText("Şartları kabul et.")).not.toBeInTheDocument());
+    expect(box).toHaveAttribute("aria-checked", "true");
+    await send();
+    expect(onSubmit).toHaveBeenCalledOnce();
   });
 });

@@ -1,3 +1,5 @@
+"use client";
+
 import { Toolbar } from "@base-ui/react/toolbar";
 import { useId, useLayoutEffect, useRef, type ComponentProps } from "react";
 import { Icon, type IconName } from "../brand/icon";

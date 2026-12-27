@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentProps } from "react";
 import { disabledControl, focusRing } from "../lib/styles";
 import { cn } from "../lib/utils";

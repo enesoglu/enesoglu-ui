@@ -1,8 +1,26 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { SplitPane } from "../src/ui/split-pane";
+
+/** A screen that can be turned: `turn(false)` makes it narrower than 768 px. */
+function screenThatTurns(wide: boolean) {
+  const listeners = new Set<() => void>();
+  const media = {
+    matches: wide,
+    addEventListener: (_: string, listener: () => void) => listeners.add(listener),
+    removeEventListener: (_: string, listener: () => void) => listeners.delete(listener),
+  };
+  vi.stubGlobal("matchMedia", () => media);
+  return (next: boolean) =>
+    act(() => {
+      media.matches = next;
+      listeners.forEach((listener) => listener());
+    });
+}
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe("SplitPane", () => {
   it("is two named panes around a separator that says its size", () => {
@@ -83,5 +101,29 @@ describe("SplitPane", () => {
     expect(line).toHaveAttribute("aria-valuenow", "0");
     await userEvent.keyboard("{Enter}");
     expect(line).toHaveAttribute("aria-valuenow", "64");
+  });
+
+  it("keeps what was typed when the screen turns and when a phone switches tabs", async () => {
+    const turn = screenThatTurns(true);
+    render(
+      <SplitPane labels={["Kod", "Baskı"]}>
+        <textarea aria-label="Kod metni" />
+        <p>Right</p>
+      </SplitPane>,
+    );
+    await userEvent.type(screen.getByRole("textbox"), "yarım cümle");
+    turn(false);
+    expect(screen.getByRole("tabpanel", { name: "Kod" })).toBeInTheDocument();
+    expect(screen.getByRole("textbox")).toHaveValue("yarım cümle");
+
+    await userEvent.click(screen.getByRole("tab", { name: "Baskı" }));
+    expect(screen.getByRole("tabpanel", { name: "Baskı" })).toHaveTextContent("Right");
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("tab", { name: "Kod" }));
+    expect(screen.getByRole("textbox")).toHaveValue("yarım cümle");
+
+    turn(true);
+    expect(screen.getByRole("separator")).toBeInTheDocument();
+    expect(screen.getByRole("textbox")).toHaveValue("yarım cümle");
   });
 });

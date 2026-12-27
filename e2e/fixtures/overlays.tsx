@@ -45,6 +45,7 @@ function Fixture() {
       <Popover trigger={<Button>Open popover</Button>} title="Popover">
         <Confirm name="note" />
       </Popover>
+      <ConfirmDialog trigger={<Button>Ask</Button>} title="Send it?" confirmLabel="Send" onConfirm={() => {}} />
       <Toaster />
     </main>
   );

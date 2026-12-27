@@ -1,3 +1,5 @@
+"use client";
+
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { Collapsible } from "@base-ui/react/collapsible";
 import type { ReactNode } from "react";

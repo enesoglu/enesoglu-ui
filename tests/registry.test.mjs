@@ -24,6 +24,21 @@ function resolveImport(from, specifier) {
 const packageName = (specifier) =>
   specifier.split("/").slice(0, specifier.startsWith("@") ? 2 : 1).join("/");
 
+const isClient = (path) => read(path).startsWith('"use client";');
+
+/** Why a file only works in the browser half of a React Server Components app, or undefined when a server can run it. */
+function clientReason(path) {
+  const code = read(path).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "");
+  if (/\buse[A-Z]\w*[<(]/.test(code)) return "calls a hook";
+  if (/\son[A-Z]\w*=\{/.test(code)) return "sets an event handler";
+  if (/<Field\b/.test(code)) return "hands Field a function";
+  // only components survive the way from a client file to a server file, plain values do not
+  for (const [, names, specifier] of code.matchAll(/import \{([^}]*)\} from "(\.[^"]+)"/g)) {
+    const value = names.split(",").map((name) => name.trim()).find((name) => /^[a-z]/.test(name) && !name.startsWith("type "));
+    if (value && isClient(resolveImport(path, specifier))) return `reads ${value} of a client file`;
+  }
+}
+
 describe("registry", () => {
   it("registry.json is up to date: run `npm run registry:assemble`", () => {
     expect(read("registry.json")).toBe(renderRegistry());
@@ -34,6 +49,12 @@ describe("registry", () => {
     expect(listed.filter((path, index) => listed.indexOf(path) !== index)).toEqual([]);
     const source = files("src/{ui,brand,lib,fonts}/**/*.{ts,tsx,css}");
     expect(source.filter((path) => !ownerOf.has(path))).toEqual([]);
+  });
+
+  it('starts what needs the browser with "use client", for server pages such as those of Next.js', () => {
+    const parts = files("src/{ui,brand}/*.tsx");
+    const missing = parts.filter((path) => !isClient(path)).map((path) => [path, clientReason(path)]);
+    expect(missing.filter(([, reason]) => reason)).toEqual([]);
   });
 
   describe.each(items.map((item) => [item.name, item]))("%s", (name, item) => {

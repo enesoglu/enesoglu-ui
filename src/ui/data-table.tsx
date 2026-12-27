@@ -1,3 +1,5 @@
+"use client";
+
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { useState, type ComponentProps, type MouseEvent, type ReactNode } from "react";
 import { Icon } from "../brand/icon";

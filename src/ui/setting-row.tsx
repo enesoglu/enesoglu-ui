@@ -1,3 +1,5 @@
+"use client";
+
 import { Collapsible } from "@base-ui/react/collapsible";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { Icon } from "../brand/icon";

@@ -1,3 +1,5 @@
+"use client";
+
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { Icon } from "../brand/icon";
 import { cn } from "../lib/utils";

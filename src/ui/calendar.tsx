@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ComponentProps, type KeyboardEvent } from "react";
 import { Icon } from "../brand/icon";
 import { addDays, addMonths, clampDay, formatDay, makeDay, monthOf, weekday } from "../lib/dates";

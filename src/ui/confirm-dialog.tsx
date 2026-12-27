@@ -1,3 +1,5 @@
+"use client";
+
 import { AlertDialog } from "@base-ui/react/alert-dialog";
 import { useRef, useState, type ReactElement, type ReactNode } from "react";
 import {

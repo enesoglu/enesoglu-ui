@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState, type ComponentProps } from "react";
+"use client";
+
+import { useRef, useSyncExternalStore, type ComponentProps } from "react";
 import { focusRing } from "../lib/styles";
 import { cn } from "../lib/utils";
 import { currentTheme, followDeviceTheme, setTheme } from "./theme";
@@ -15,20 +17,18 @@ export interface ThemeDotProps extends ComponentProps<"button"> {
   size?: number;
 }
 
-function useTheme() {
-  const [theme, setLocal] = useState(currentTheme);
-  useEffect(() => {
-    const root = document.documentElement;
-    const observer = new MutationObserver(() => setLocal(currentTheme()));
-    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-    const stop = followDeviceTheme();
-    return () => {
-      stop();
-      observer.disconnect();
-    };
-  }, []);
-  return theme;
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  const stop = followDeviceTheme();
+  return () => {
+    stop();
+    observer.disconnect();
+  };
 }
+
+/** The theme on `<html>`; a server cannot know it and draws the light one. */
+const useTheme = () => useSyncExternalStore(subscribe, currentTheme, () => "light" as const);
 
 export function ThemeDot({ size = 18, className, onClick, ...rest }: ThemeDotProps) {
   const theme = useTheme();

@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { Icon, type IconName } from "../brand/icon";
 import { cn } from "../lib/utils";

@@ -1,3 +1,5 @@
+"use client";
+
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { useEffect, useEffectEvent, useRef, useState, type ReactElement, type ReactNode } from "react";

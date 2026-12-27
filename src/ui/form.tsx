@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Fragment,
   createContext,
@@ -18,8 +20,9 @@ import { cn } from "../lib/utils";
  * A form that writes its errors into its fields. On send it asks the browser
  * which fields are wrong, shows their words in place, and goes to the first
  * one. What `onSubmit` returns, such as the errors of a server, is shown the
- * same way. An error leaves as soon as its field changes. A reset gives every
- * field its first value back.
+ * same way. When `onSubmit` fails, the form says so and can be sent again. An
+ * error leaves as soon as its field changes. A reset gives every field its
+ * first value back.
  */
 
 /** Words by the `name` of a field. Under a name that no field has, they stand above the form. */
@@ -37,6 +40,8 @@ export interface FormProps extends Omit<ComponentProps<"form">, "onSubmit" | "ch
   children: ReactNode | ((form: FormState) => ReactNode);
   /** Runs when every field is right. Return errors by field name, or a promise of them, to show them. */
   onSubmit?: (data: FormData, event: FormEvent<HTMLFormElement>) => unknown;
+  /** Words above the form when `onSubmit` throws or its promise fails, or a function that makes them from the error. */
+  failedLabel?: ReactNode | ((error: unknown) => ReactNode);
   /** Errors from outside, such as those of a page that a server rendered. */
   errors?: FormErrors;
   /** Words for what the browser finds wrong; without it, the browser's own words in its own language. */
@@ -61,10 +66,21 @@ const valueOf = (form: HTMLFormElement, name: string) =>
     new FormData(form).getAll(name).map((one) => (typeof one === "string" ? one : [one.name, one.size, one.lastModified])),
   );
 
-export function Form({ children, onSubmit, errors, messageFor, summary, className, ref, ...rest }: FormProps) {
+export function Form({
+  children,
+  onSubmit,
+  failedLabel = "That did not work. Try again.",
+  errors,
+  messageFor,
+  summary,
+  className,
+  ref,
+  ...rest
+}: FormProps) {
   const [shown, setShown] = useState<FormErrors>(errors ?? {});
   const [submitting, setSubmitting] = useState(false);
   const [unknown, setUnknown] = useState<string[]>([]);
+  const [failed, setFailed] = useState<{ error: unknown }>();
   const [round, setRound] = useState(0);
   const running = useRef(false);
   const inside = useRef<HTMLDivElement>(null);
@@ -107,6 +123,7 @@ export function Form({ children, onSubmit, errors, messageFor, summary, classNam
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     const form = event.currentTarget;
     if (running.current) return event.preventDefault();
+    setFailed(undefined);
 
     const wrong = controlsOf(form).filter((control) => control.willValidate && !control.validity.valid);
     if (wrong.length > 0) {
@@ -132,6 +149,10 @@ export function Form({ children, onSubmit, errors, messageFor, summary, classNam
       if (answer instanceof Promise) setSubmitting(true);
       const next = await answer;
       if (next && typeof next === "object" && Object.values(next).some(Boolean)) showAndGo(next as FormErrors);
+    } catch (error) {
+      setFailed({ error });
+      // the visitor has words now; the console and the error tracker of the app still hear of it
+      reportError(error);
     } finally {
       running.current = false;
       setSubmitting(false);
@@ -179,12 +200,19 @@ export function Form({ children, onSubmit, errors, messageFor, summary, classNam
           rest.onReset?.(event);
           if (event.defaultPrevented) return;
           setShown({});
+          setFailed(undefined);
           // lists, switches and sliders do not hear a reset: they start again
           setRound((now) => now + 1);
         }}
         className={cn("grid gap-6", className)}
       >
         <div ref={inside} role="alert" className="grid gap-4 empty:hidden">
+          {failed && (
+            <p className="flex gap-2 text-base text-error">
+              <Icon name="alert" size={20} className="mt-0.5" />
+              <span className="min-w-0">{typeof failedLabel === "function" ? failedLabel(failed.error) : failedLabel}</span>
+            </p>
+          )}
           {general.map((name) => (
             <p key={name} className="flex gap-2 text-base text-error">
               <Icon name="alert" size={20} className="mt-0.5" />

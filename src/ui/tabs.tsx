@@ -1,3 +1,5 @@
+"use client";
+
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { ReactNode } from "react";
 import { focusRing } from "../lib/styles";
@@ -7,7 +9,7 @@ import { Dot } from "./dot";
 /**
  * Text tabs, 18 px: the current one is 800 `ink` and marked by a 9 px dot in
  * the app colour before its words; the others are 500 `quiet`. Arrow keys walk
- * the row.
+ * the row. Every panel stays on the page, hidden, so nothing typed is lost.
  */
 
 export interface TabItem {
@@ -84,7 +86,7 @@ export function Tabs({
       {items
         .filter((item) => item.content !== undefined)
         .map((item) => (
-          <BaseTabs.Panel key={item.value} value={item.value} className="mt-6">
+          <BaseTabs.Panel key={item.value} value={item.value} keepMounted className="mt-6">
             {item.content}
           </BaseTabs.Panel>
         ))}

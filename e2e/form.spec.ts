@@ -81,6 +81,26 @@ test("error and disabled states are drawn", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Off button" })).toHaveCSS("opacity", "0.4");
 });
 
+test("a field with an error shows a ring when it has focus", async ({ page }) => {
+  // the box draws it: the control itself, or the shell around an input with something beside it
+  const boxes = {
+    text: page.getByLabel("Wrong field"),
+    lines: page.getByLabel("Wrong note"),
+    select: page.getByRole("combobox", { name: "Wrong choice" }),
+    shell: page.getByLabel("Wrong password"),
+  };
+  for (const [name, control] of Object.entries(boxes)) {
+    const box = name === "shell" ? control.locator("..") : control;
+    await expect(box, name).toHaveCSS("border-top-color", "rgb(196, 18, 42)");
+    await expect(box, name).toHaveCSS("outline-style", "none");
+    await control.focus();
+    await expect(box, name).toHaveCSS("outline-style", "solid");
+    await expect(box, name).toHaveCSS("outline-width", "3px");
+    await expect(box, name).toHaveCSS("outline-color", "rgb(14, 14, 14)");
+    await expect(box, name).toHaveCSS("border-top-color", "rgb(196, 18, 42)");
+  }
+});
+
 test("the primary icon button is square and shows its focus ring", async ({ page }) => {
   const button = page.getByRole("button", { name: "Primary icon" });
   expect(await button.boundingBox()).toMatchObject({ width: 52, height: 52 });

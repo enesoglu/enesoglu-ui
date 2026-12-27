@@ -1,3 +1,5 @@
+"use client";
+
 import { useId, type ReactNode } from "react";
 import { fieldShell, fieldShellInput } from "../lib/styles";
 import { cn } from "../lib/utils";

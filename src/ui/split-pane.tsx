@@ -1,3 +1,5 @@
+"use client";
+
 import { useDirection } from "@base-ui/react/direction-provider";
 import { useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { cn } from "../lib/utils";
@@ -10,7 +12,8 @@ import { Tabs } from "./tabs";
  * dragged with the pointer or walked with the arrow keys, Home and End,
  * and Enter folds the first pane away and brings it back. The size is a
  * share of the row, so the page is drawn whole before any measuring. On a
- * phone the panes become tabs.
+ * phone the panes become tabs. Both panes stay on the page all the time, so
+ * nothing typed is lost when the screen turns or the tab changes.
  */
 
 export interface SplitPaneProps {
@@ -62,6 +65,8 @@ export function SplitPane({
   const box = useRef<HTMLDivElement>(null);
   const [own, setOwn] = useState(defaultSize);
   const [dragging, setDragging] = useState(false);
+  const [tab, setTab] = useState("first");
+  const wide = useWide();
   const folded = useRef<number | undefined>(undefined);
   const at = Math.min(max, Math.max(min, size ?? own));
 
@@ -97,55 +102,65 @@ export function SplitPane({
     set((along / rect.width) * 100);
   };
 
-  if (!useWide()) {
-    return (
-      <Tabs
-        aria-label={`${labels[0]} and ${labels[1]}`}
-        items={[
-          { value: "first", label: labels[0], content: children[0] },
-          { value: "second", label: labels[1], content: children[1] },
-        ]}
-        className={className}
-      />
-    );
-  }
+  // one tree for both widths: another one would build the panes anew
+  const pane = (value: string, label: string) =>
+    wide
+      ? { "aria-label": label }
+      : { "aria-label": label, role: "tabpanel", tabIndex: 0, hidden: tab !== value };
 
   return (
-    <div ref={box} className={cn("relative flex h-full min-h-44 w-full overflow-x-clip", className)}>
-      <section aria-label={labels[0]} className="min-h-0 min-w-0 overflow-auto" style={{ width: `${at}%` }}>
+    <div ref={box} className={cn(wide && "relative flex h-full min-h-44 w-full overflow-x-clip", className)}>
+      {!wide && (
+        <Tabs
+          aria-label={`${labels[0]} and ${labels[1]}`}
+          items={[
+            { value: "first", label: labels[0] },
+            { value: "second", label: labels[1] },
+          ]}
+          value={tab}
+          onValueChange={setTab}
+        />
+      )}
+      <section
+        {...pane("first", labels[0])}
+        className={wide ? "min-h-0 min-w-0 overflow-auto" : "mt-6"}
+        style={wide ? { width: `${at}%` } : undefined}
+      >
         {children[0]}
       </section>
-      <div
-        role="separator"
-        aria-orientation="vertical"
-        aria-label={`${labels[0]} size`}
-        aria-valuemin={min}
-        aria-valuemax={max}
-        aria-valuenow={Math.round(at)}
-        tabIndex={0}
-        data-dragging={dragging || undefined}
-        onKeyDown={keys}
-        onPointerDown={(event) => {
-          event.preventDefault();
-          event.currentTarget.setPointerCapture(event.pointerId);
-          setDragging(true);
-        }}
-        onPointerMove={(event) => dragging && move(event.clientX)}
-        onPointerUp={() => setDragging(false)}
-        onPointerCancel={() => setDragging(false)}
-        className="group relative z-1 -mx-[22px] w-11 shrink-0 cursor-col-resize touch-none"
-      >
-        <span
-          aria-hidden="true"
-          className={cn(
-            "pointer-events-none absolute inset-y-0 start-1/2 -translate-x-1/2 w-px bg-line",
-            "transition-[width,background-color] duration-press ease-brand motion-reduce:transition-none",
-            "group-hover:w-0.5 group-hover:bg-ink group-focus-visible:w-0.5 group-focus-visible:bg-ink",
-            "group-data-[dragging]:w-0.5 group-data-[dragging]:bg-ink",
-          )}
-        />
-      </div>
-      <section aria-label={labels[1]} className="min-h-0 min-w-0 flex-1 overflow-auto">
+      {wide && (
+        <div
+          role="separator"
+          aria-orientation="vertical"
+          aria-label={`${labels[0]} size`}
+          aria-valuemin={min}
+          aria-valuemax={max}
+          aria-valuenow={Math.round(at)}
+          tabIndex={0}
+          data-dragging={dragging || undefined}
+          onKeyDown={keys}
+          onPointerDown={(event) => {
+            event.preventDefault();
+            event.currentTarget.setPointerCapture(event.pointerId);
+            setDragging(true);
+          }}
+          onPointerMove={(event) => dragging && move(event.clientX)}
+          onPointerUp={() => setDragging(false)}
+          onPointerCancel={() => setDragging(false)}
+          className="group relative z-1 -mx-[22px] w-11 shrink-0 cursor-col-resize touch-none"
+        >
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-y-0 start-1/2 -translate-x-1/2 w-px bg-line",
+              "transition-[width,background-color] duration-press ease-brand motion-reduce:transition-none",
+              "group-hover:w-0.5 group-hover:bg-ink group-focus-visible:w-0.5 group-focus-visible:bg-ink",
+              "group-data-[dragging]:w-0.5 group-data-[dragging]:bg-ink",
+            )}
+          />
+        </div>
+      )}
+      <section {...pane("second", labels[1])} className={wide ? "min-h-0 min-w-0 flex-1 overflow-auto" : "mt-6"}>
         {children[1]}
       </section>
     </div>

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, type ComponentProps } from "react";
 import { Icon } from "../brand/icon";
 import { cn } from "../lib/utils";

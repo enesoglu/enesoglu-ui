@@ -26,12 +26,19 @@ const expandFile = (type) => (path) => ({
   target: path.startsWith("src/") ? path : `~/${path}`,
 });
 
+/** Parts name each other `@enesoglu/<name>` here; an app finds them by their address on GitHub, with nothing to set up. */
+const address = (dependency) => dependency.replace(/^@enesoglu\//, "enesoglu/enesoglu-ui/");
+
 export function renderRegistry(fragments = readFragments()) {
   const registry = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "enesoglu-ui",
     homepage: "https://enesoglu.com",
-    items: fragments.map((item) => ({ ...item, files: item.files.map(expandFile(item.type)) })),
+    items: fragments.map((item) => ({
+      ...item,
+      ...(item.registryDependencies && { registryDependencies: item.registryDependencies.map(address) }),
+      files: item.files.map(expandFile(item.type)),
+    })),
   };
   return `${JSON.stringify(registry, null, 2)}\n`;
 }

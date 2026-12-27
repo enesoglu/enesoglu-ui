@@ -15,20 +15,23 @@ To add a part, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 To check a change locally, install Chromium once with `npx playwright install chromium`, then run `npm run check`. To regenerate the CSS, WPF and Android tokens after editing `tokens/tokens.json`, run `npm run tokens:build`.
 
-## Install from the local registry
+## Install in an app
 
-In the registry checkout, build the item JSON and serve it using Vite:
+This repository is the registry: the shadcn CLI reads `registry.json` and the files from GitHub, so there is no server to run and nothing to set up. In a React app with Tailwind 4 and a `components.json`:
 
 ```sh
-npm run registry:build
-npm run dev -- --host 127.0.0.1 --port 4173 --strictPort
+npx shadcn@latest add enesoglu/enesoglu-ui/button enesoglu/enesoglu-ui/font
+npx shadcn@latest list enesoglu/enesoglu-ui
+npx shadcn@latest search enesoglu/enesoglu-ui --query date
 ```
 
-In another terminal, from an empty scratch directory, create a React + TypeScript Vite app and add a minimal shadcn configuration:
+A part brings what it needs: the button pulls in `tokens.css`, the motion presets and its class name helper. To see what an update would change, add `--diff`.
+
+### Start a new app
 
 ```sh
-npm create vite@9.4.2 registry-smoke -- --template react-ts --no-interactive
-cd registry-smoke
+npm create vite@latest my-app -- --template react-ts --no-interactive
+cd my-app
 npm install
 npm install -D tailwindcss@4 @tailwindcss/vite@4
 cat > components.json <<'JSON'
@@ -38,16 +41,13 @@ cat > components.json <<'JSON'
   "rsc": false,
   "tsx": true,
   "tailwind": { "config": "", "css": "src/index.css", "baseColor": "neutral", "cssVariables": true },
-  "aliases": { "components": "@/components", "utils": "@/lib/utils", "ui": "@/ui", "lib": "@/lib" },
-  "registries": { "@enesoglu": "http://127.0.0.1:4173/r/{name}.json" }
+  "aliases": { "components": "@/components", "utils": "@/lib/utils", "ui": "@/ui", "lib": "@/lib" }
 }
 JSON
-npx shadcn@4.24.1 add @enesoglu/button @enesoglu/font --yes
+npx shadcn@latest add enesoglu/enesoglu-ui/button enesoglu/enesoglu-ui/font --yes
 ```
 
-The registry key must be exactly `@enesoglu`: the items depend on each other by that name, so a renamed key cannot resolve them.
-
-The button pulls in `tokens.css`, the motion presets and its class name helper. The `font` item adds Onest from npm; Vite bundles latin and latin-ext locally. In `vite.config.ts`, import `tailwindcss` from `@tailwindcss/vite` and add `tailwindcss()` to `plugins`. Replace `src/index.css` with:
+In `vite.config.ts`, import `tailwindcss` from `@tailwindcss/vite` and add `tailwindcss()` to `plugins`. Replace `src/index.css` with:
 
 ```css
 @import "tailwindcss";
@@ -58,7 +58,7 @@ The button pulls in `tokens.css`, the motion presets and its class name helper. 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 ```
 
-Replace `src/App.tsx` with:
+Then a part is an import away:
 
 ```tsx
 import { Button } from "./ui/button";
@@ -68,7 +68,19 @@ export default function App() {
 }
 ```
 
-Run `npm run build` or `npm run dev` in the scratch app. The button uses the qr accent from the installed tokens.
+### For coding agents
+
+Put this in the `AGENTS.md` or `CLAUDE.md` of the app:
+
+```md
+The interface is built from enesoglu-ui. Before writing a component, look for it with
+`npx shadcn@latest search enesoglu/enesoglu-ui --query <word>` and install it with
+`npx shadcn@latest add enesoglu/enesoglu-ui/<name>`. Setup and rules:
+https://github.com/enesoglu/enesoglu-ui#readme
+Use token colours only. Do not edit `tokens.css`, `src/brand` or `src/fonts`.
+```
+
+An agent that can run commands needs nothing else.
 
 ## Use in an app
 
@@ -78,7 +90,7 @@ Set `data-app` on `<html>` (`enesoglu`, `rolla`, `receipt`, `qr`, `cv` or `relay
 
 ### Theme before the first paint
 
-`@enesoglu/theme-dot` (also pulled in by `@enesoglu/app-header`) installs `public/theme-init.js`. Load it in `<head>` with a plain blocking script, before the stylesheet:
+`enesoglu/enesoglu-ui/theme-dot` (also pulled in by `enesoglu/enesoglu-ui/app-shell`) installs `public/theme-init.js`. Load it in `<head>` with a plain blocking script, before the stylesheet:
 
 ```html
 <script src="/theme-init.js"></script>

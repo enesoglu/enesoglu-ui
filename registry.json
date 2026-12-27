@@ -12,10 +12,10 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/icon"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/icon"
       ],
       "files": [
         {
@@ -34,12 +34,12 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon",
-        "@enesoglu/button",
-        "@enesoglu/close-button",
-        "@enesoglu/menu"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/button",
+        "enesoglu/enesoglu-ui/close-button",
+        "enesoglu/enesoglu-ui/menu"
       ],
       "files": [
         {
@@ -55,8 +55,8 @@
       "title": "Address logo",
       "description": "System-owned address wordmark: the dot becomes the app shape. Apps never edit these files.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/app-shape"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/app-shape"
       ],
       "files": [
         {
@@ -77,10 +77,10 @@
       "title": "Alert",
       "description": "A message in the page, for information or a problem, with an action and a closing cross.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon",
-        "@enesoglu/close-button"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/close-button"
       ],
       "files": [
         {
@@ -112,16 +112,16 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/icon",
-        "@enesoglu/dot",
-        "@enesoglu/app-shape",
-        "@enesoglu/theme-dot",
-        "@enesoglu/button",
-        "@enesoglu/drawer",
-        "@enesoglu/menu"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/dot",
+        "enesoglu/enesoglu-ui/app-shape",
+        "enesoglu/enesoglu-ui/theme-dot",
+        "enesoglu/enesoglu-ui/button",
+        "enesoglu/enesoglu-ui/drawer",
+        "enesoglu/enesoglu-ui/menu"
       ],
       "files": [
         {
@@ -140,8 +140,8 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils"
       ],
       "files": [
         {
@@ -157,8 +157,8 @@
       "title": "Badge",
       "description": "A small count beside a word, written as 99+ when it gets long.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils"
       ],
       "files": [
         {
@@ -174,10 +174,10 @@
       "title": "Bar chart",
       "description": "Bars with one in the app colour, read by pointer or arrow keys, with a table for screen readers.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/chart"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/chart"
       ],
       "files": [
         {
@@ -196,12 +196,12 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/icon",
-        "@enesoglu/dot",
-        "@enesoglu/menu"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/dot",
+        "enesoglu/enesoglu-ui/menu"
       ],
       "files": [
         {
@@ -217,10 +217,10 @@
       "title": "Button",
       "description": "Primary, secondary, quiet and destructive button, with the hopping dot while busy.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/dot"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/dot"
       ],
       "files": [
         {
@@ -236,11 +236,11 @@
       "title": "Calendar",
       "description": "One month to pick a day from.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/icon",
-        "@enesoglu/utils",
-        "@enesoglu/dot",
-        "@enesoglu/icon-button"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/dot",
+        "enesoglu/enesoglu-ui/icon-button"
       ],
       "files": [
         {
@@ -277,11 +277,11 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/icon",
-        "@enesoglu/styles",
-        "@enesoglu/utils",
-        "@enesoglu/field"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/field"
       ],
       "files": [
         {
@@ -300,10 +300,10 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon",
-        "@enesoglu/styles"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/styles"
       ],
       "files": [
         {
@@ -319,9 +319,9 @@
       "title": "Close button",
       "description": "The cross that closes a window, a message or a chip.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/icon",
-        "@enesoglu/icon-button"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/icon-button"
       ],
       "files": [
         {
@@ -337,10 +337,10 @@
       "title": "Code block",
       "description": "Code, a command or a log with a copy button, and a word of code inside a sentence.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/copy-button"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/copy-button"
       ],
       "files": [
         {
@@ -359,12 +359,12 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/icon",
-        "@enesoglu/styles",
-        "@enesoglu/utils",
-        "@enesoglu/dot",
-        "@enesoglu/field"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/dot",
+        "enesoglu/enesoglu-ui/field"
       ],
       "files": [
         {
@@ -383,12 +383,12 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/icon",
-        "@enesoglu/dot",
-        "@enesoglu/close-button"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/dot",
+        "enesoglu/enesoglu-ui/close-button"
       ],
       "files": [
         {
@@ -407,11 +407,11 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/button",
-        "@enesoglu/status"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/button",
+        "enesoglu/enesoglu-ui/status"
       ],
       "files": [
         {
@@ -427,11 +427,11 @@
       "title": "Copy button",
       "description": "Copies a value and says in its own place that it did, or could not.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon",
-        "@enesoglu/button",
-        "@enesoglu/icon-button"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/button",
+        "enesoglu/enesoglu-ui/icon-button"
       ],
       "files": [
         {
@@ -450,12 +450,12 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon",
-        "@enesoglu/styles",
-        "@enesoglu/dot",
-        "@enesoglu/table"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/dot",
+        "enesoglu/enesoglu-ui/table"
       ],
       "files": [
         {
@@ -474,12 +474,12 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/icon",
-        "@enesoglu/calendar",
-        "@enesoglu/styles",
-        "@enesoglu/utils",
-        "@enesoglu/field"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/calendar",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/field"
       ],
       "files": [
         {
@@ -495,9 +495,9 @@
       "title": "Description list",
       "description": "Names and values of one thing, in rows or stacked, with a word for what is missing.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles"
       ],
       "files": [
         {
@@ -516,10 +516,10 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/button",
-        "@enesoglu/styles"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/button",
+        "enesoglu/enesoglu-ui/styles"
       ],
       "files": [
         {
@@ -535,9 +535,9 @@
       "title": "Dot",
       "description": "The dot that marks what is current or going on, in the app colour.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/motion",
-        "@enesoglu/utils"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/motion",
+        "enesoglu/enesoglu-ui/utils"
       ],
       "files": [
         {
@@ -556,11 +556,11 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/button",
-        "@enesoglu/close-button"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/button",
+        "enesoglu/enesoglu-ui/close-button"
       ],
       "files": [
         {
@@ -576,8 +576,8 @@
       "title": "Empty state",
       "description": "What a list or a page shows when there is nothing in it, with the one thing to do.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils"
       ],
       "files": [
         {
@@ -593,10 +593,10 @@
       "title": "Error state",
       "description": "Stands in for content that failed to load, with a retry, or for a page that does not exist.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/icon",
-        "@enesoglu/button",
-        "@enesoglu/empty-state"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/button",
+        "enesoglu/enesoglu-ui/empty-state"
       ],
       "files": [
         {
@@ -612,8 +612,8 @@
       "title": "Field",
       "description": "Label, hint and error around any control.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils"
       ],
       "files": [
         {
@@ -629,13 +629,13 @@
       "title": "File drop",
       "description": "Drop area with a list of files, their progress and errors.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/icon",
-        "@enesoglu/styles",
-        "@enesoglu/utils",
-        "@enesoglu/close-button",
-        "@enesoglu/field",
-        "@enesoglu/progress"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/close-button",
+        "enesoglu/enesoglu-ui/field",
+        "enesoglu/enesoglu-ui/progress"
       ],
       "files": [
         {
@@ -672,10 +672,10 @@
       "title": "Form",
       "description": "Checks its fields, shows their errors and waits for the answer.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/icon",
-        "@enesoglu/styles",
-        "@enesoglu/utils"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/utils"
       ],
       "files": [
         {
@@ -691,8 +691,8 @@
       "title": "Heading",
       "description": "Headlines in five sizes, with the level of the outline set apart from the size.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils"
       ],
       "files": [
         {
@@ -708,10 +708,10 @@
       "title": "Icon button",
       "description": "Square button for one icon, same weights as the button.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/button",
-        "@enesoglu/styles"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/button",
+        "enesoglu/enesoglu-ui/styles"
       ],
       "files": [
         {
@@ -727,7 +727,7 @@
       "title": "Icon",
       "description": "System-owned UI icon set. Apps never edit this file.",
       "registryDependencies": [
-        "@enesoglu/utils"
+        "enesoglu/enesoglu-ui/utils"
       ],
       "files": [
         {
@@ -743,10 +743,10 @@
       "title": "Inline loading",
       "description": "One line that follows an action: working, done or failed.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon",
-        "@enesoglu/dot"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/dot"
       ],
       "files": [
         {
@@ -762,11 +762,11 @@
       "title": "Input group",
       "description": "Field with a fixed part before or after the words, and a button.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/styles",
-        "@enesoglu/utils",
-        "@enesoglu/field",
-        "@enesoglu/text-field"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/field",
+        "enesoglu/enesoglu-ui/text-field"
       ],
       "files": [
         {
@@ -782,8 +782,8 @@
       "title": "Keys",
       "description": "Keys to press, with the names of a Mac or of other computers.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils"
       ],
       "files": [
         {
@@ -799,10 +799,10 @@
       "title": "Line chart",
       "description": "Lines over time with one in the app colour, read by pointer or arrow keys, with a table for screen readers.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/chart"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/chart"
       ],
       "files": [
         {
@@ -821,11 +821,11 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/icon",
-        "@enesoglu/dot"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/dot"
       ],
       "files": [
         {
@@ -844,10 +844,10 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/icon"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/icon"
       ],
       "files": [
         {
@@ -866,11 +866,11 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon",
-        "@enesoglu/styles",
-        "@enesoglu/dot"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/dot"
       ],
       "files": [
         {
@@ -889,12 +889,12 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/popup",
-        "@enesoglu/icon",
-        "@enesoglu/dot"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/popup",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/dot"
       ],
       "files": [
         {
@@ -913,9 +913,9 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/icon"
       ],
       "files": [
         {
@@ -952,11 +952,11 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/icon",
-        "@enesoglu/dot"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/dot"
       ],
       "files": [
         {
@@ -975,11 +975,11 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/icon",
-        "@enesoglu/styles",
-        "@enesoglu/utils",
-        "@enesoglu/field"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/field"
       ],
       "files": [
         {
@@ -998,11 +998,11 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/styles",
-        "@enesoglu/utils",
-        "@enesoglu/dot",
-        "@enesoglu/field"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/dot",
+        "enesoglu/enesoglu-ui/field"
       ],
       "files": [
         {
@@ -1021,11 +1021,11 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/icon",
-        "@enesoglu/heading"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/heading"
       ],
       "files": [
         {
@@ -1041,11 +1041,11 @@
       "title": "Pagination",
       "description": "Walking through many pages: the numbers with the dot on the current one, or one line on a phone.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/icon",
-        "@enesoglu/dot"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/dot"
       ],
       "files": [
         {
@@ -1061,11 +1061,11 @@
       "title": "Password field",
       "description": "Password with an eye that shows and hides it.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/icon",
-        "@enesoglu/styles",
-        "@enesoglu/utils",
-        "@enesoglu/field"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/field"
       ],
       "files": [
         {
@@ -1084,12 +1084,12 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/popup",
-        "@enesoglu/button",
-        "@enesoglu/close-button"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/popup",
+        "enesoglu/enesoglu-ui/button",
+        "enesoglu/enesoglu-ui/close-button"
       ],
       "files": [
         {
@@ -1105,7 +1105,7 @@
       "title": "Popup",
       "description": "How menus, popovers and tooltips arrive and keep from the edge of the screen.",
       "registryDependencies": [
-        "@enesoglu/tokens"
+        "enesoglu/enesoglu-ui/tokens"
       ],
       "files": [
         {
@@ -1124,8 +1124,8 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils"
       ],
       "files": [
         {
@@ -1144,11 +1144,11 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/dot",
-        "@enesoglu/field"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/dot",
+        "enesoglu/enesoglu-ui/field"
       ],
       "files": [
         {
@@ -1167,8 +1167,8 @@
         "@number-flow/react@^0.6.2"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils"
       ],
       "files": [
         {
@@ -1184,12 +1184,12 @@
       "title": "Search field",
       "description": "Search box with a clear button and a loading dot.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/icon",
-        "@enesoglu/styles",
-        "@enesoglu/utils",
-        "@enesoglu/dot",
-        "@enesoglu/field"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/dot",
+        "enesoglu/enesoglu-ui/field"
       ],
       "files": [
         {
@@ -1208,9 +1208,9 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/field"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/field"
       ],
       "files": [
         {
@@ -1229,12 +1229,12 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon",
-        "@enesoglu/styles",
-        "@enesoglu/dot",
-        "@enesoglu/field"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/dot",
+        "enesoglu/enesoglu-ui/field"
       ],
       "files": [
         {
@@ -1250,8 +1250,8 @@
       "title": "Separator",
       "description": "The 1 px line between groups, with or without a name above it.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils"
       ],
       "files": [
         {
@@ -1270,11 +1270,11 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon",
-        "@enesoglu/styles",
-        "@enesoglu/dot"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/dot"
       ],
       "files": [
         {
@@ -1290,10 +1290,10 @@
       "title": "Share bar",
       "description": "The parts of a whole as rows with a bar, a share and an amount; small parts are added up.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon",
-        "@enesoglu/chart"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/chart"
       ],
       "files": [
         {
@@ -1312,10 +1312,10 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/button",
-        "@enesoglu/styles"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/button",
+        "enesoglu/enesoglu-ui/styles"
       ],
       "files": [
         {
@@ -1331,10 +1331,10 @@
       "title": "Skeleton",
       "description": "Still lines in the shape of text, rows, a table or a picture that is loading.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/dot"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/dot"
       ],
       "files": [
         {
@@ -1353,9 +1353,9 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/field"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/field"
       ],
       "files": [
         {
@@ -1371,8 +1371,8 @@
       "title": "Sparkline",
       "description": "The shape of a few values in the height of a line of words, the last one as a dot.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils"
       ],
       "files": [
         {
@@ -1388,9 +1388,9 @@
       "title": "Spinner",
       "description": "The hopping dot while something loads, alone, before words or as the full stop of a headline.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/dot"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/dot"
       ],
       "files": [
         {
@@ -1409,9 +1409,9 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/tabs"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/tabs"
       ],
       "files": [
         {
@@ -1427,9 +1427,9 @@
       "title": "Stat",
       "description": "One large figure with its words and its change; the digits roll when it changes.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/icon"
       ],
       "files": [
         {
@@ -1445,10 +1445,10 @@
       "title": "Status line",
       "description": "Status line with a dot or an alert and its words.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon",
-        "@enesoglu/dot"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/dot"
       ],
       "files": [
         {
@@ -1464,10 +1464,10 @@
       "title": "Steps",
       "description": "The way through a task: numbers, the dot on the current one, a check on what is done, an error word on what failed.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/icon",
-        "@enesoglu/dot"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/dot"
       ],
       "files": [
         {
@@ -1483,7 +1483,7 @@
       "title": "Styles",
       "description": "The looks that several components share: focus ring, field box, floating list, window and rows.",
       "registryDependencies": [
-        "@enesoglu/tokens"
+        "enesoglu/enesoglu-ui/tokens"
       ],
       "files": [
         {
@@ -1502,9 +1502,9 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles"
       ],
       "files": [
         {
@@ -1520,9 +1520,9 @@
       "title": "Table",
       "description": "Table parts with a caption, aligned figures, a foot and a first column that stays in view.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles"
       ],
       "files": [
         {
@@ -1541,10 +1541,10 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/dot"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/dot"
       ],
       "files": [
         {
@@ -1560,9 +1560,9 @@
       "title": "Tag",
       "description": "Outlined short word, with a cross when it can be taken away.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/close-button"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/close-button"
       ],
       "files": [
         {
@@ -1578,10 +1578,10 @@
       "title": "Text field",
       "description": "Labelled single-line field with hint and error.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/field"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/field"
       ],
       "files": [
         {
@@ -1597,8 +1597,8 @@
       "title": "Text and prose",
       "description": "Words in three sizes and tones, and the look of plain HTML such as an article from Markdown.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils"
       ],
       "files": [
         {
@@ -1619,10 +1619,10 @@
       "title": "Textarea",
       "description": "Labelled multiline field with hint and error.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/field"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/field"
       ],
       "files": [
         {
@@ -1638,11 +1638,11 @@
       "title": "Theme dot",
       "description": "System-owned theme switch: the theme comes from the device or the stored choice, and the new theme spreads from the dot. Apps never edit these files.",
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/motion",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/tooltip"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/motion",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/tooltip"
       ],
       "files": [
         {
@@ -1671,12 +1671,12 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/icon",
-        "@enesoglu/dot",
-        "@enesoglu/close-button"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/dot",
+        "enesoglu/enesoglu-ui/close-button"
       ],
       "files": [
         {
@@ -1708,12 +1708,12 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/icon",
-        "@enesoglu/icon-button",
-        "@enesoglu/menu"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/icon",
+        "enesoglu/enesoglu-ui/icon-button",
+        "enesoglu/enesoglu-ui/menu"
       ],
       "files": [
         {
@@ -1732,11 +1732,11 @@
         "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/styles",
-        "@enesoglu/popup",
-        "@enesoglu/icon"
+        "enesoglu/enesoglu-ui/tokens",
+        "enesoglu/enesoglu-ui/utils",
+        "enesoglu/enesoglu-ui/styles",
+        "enesoglu/enesoglu-ui/popup",
+        "enesoglu/enesoglu-ui/icon"
       ],
       "files": [
         {

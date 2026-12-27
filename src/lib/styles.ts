@@ -19,13 +19,15 @@ const typed = "caret-accent placeholder:text-quiet outline-none";
 /**
  * A box to type in or press, on the control itself: an input, a textarea or a
  * select trigger. The border is 3 px `ink` on focus and 3 px `error` when
- * `aria-invalid` is set. Add the height: `h-control`, or `min-h-30` for lines.
+ * `aria-invalid` is set, with the focus ring around it. Add the height: `h-control`, or `min-h-30` for lines.
  */
 export const fieldBox = [
   field,
   typed,
   "px-4 focus:border-[3px] focus:border-ink",
   "aria-invalid:border-[3px] aria-invalid:border-error",
+  // the error keeps its border, so focus shows around it
+  "aria-invalid:focus:outline-solid aria-invalid:focus:outline-3 aria-invalid:focus:outline-offset-2 aria-invalid:focus:outline-ink",
   "disabled:cursor-not-allowed disabled:opacity-40",
 ].join(" ");
 
@@ -35,6 +37,7 @@ export const fieldShell = [
   "flex h-control min-w-0 items-center gap-2 px-4",
   "has-[input:focus]:border-[3px] has-[input:focus]:border-ink",
   "has-[input[aria-invalid=true]]:border-[3px] has-[input[aria-invalid=true]]:border-error",
+  "has-[input[aria-invalid=true]:focus]:outline-3 has-[input[aria-invalid=true]:focus]:outline-offset-2 has-[input[aria-invalid=true]:focus]:outline-ink",
   "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-40",
 ].join(" ");
 

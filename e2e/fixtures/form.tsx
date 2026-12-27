@@ -5,6 +5,7 @@ import "../../src/app.css";
 import { Button } from "../../src/ui/button";
 import { Checkbox } from "../../src/ui/checkbox";
 import { IconButton } from "../../src/ui/icon-button";
+import { PasswordField } from "../../src/ui/password-field";
 import { Radio } from "../../src/ui/radio";
 import { Select } from "../../src/ui/select";
 import { Switch } from "../../src/ui/switch";
@@ -64,6 +65,7 @@ function Fixture() {
       <TextField label="Wrong field" error={long} />
       <Textarea label="Wrong note" error="Write a note." />
       <Select label="Wrong choice" error="Pick one." options={[]} />
+      <PasswordField label="Wrong password" error="Write your password." />
       <TextField label="Off field" disabled />
       <Textarea label="Off note" disabled />
       <Select label="Off choice" disabled options={[]} />

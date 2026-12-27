@@ -1,7 +1,7 @@
 "use client";
 
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
-import { useMemo, useState, type ComponentProps, type ReactNode } from "react";
+import { useMemo, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { Icon } from "../brand/icon";
 import { fieldShell, fieldShellInput, listItem, listItemDot, popupLayer, popupList, popupSurface } from "../lib/styles";
 import { cn } from "../lib/utils";
@@ -148,8 +148,11 @@ export function Combobox(props: ComboboxProps) {
   const change = onValueChange as ((value: string | string[] | null) => void) | undefined;
 
   const labels = useMemo(() => new Map(options.map((option) => [option.value, option.label])), [options]);
+  // a new search of the server can leave out what is chosen: its words are remembered
+  const seen = useRef(new Map<string, string>());
+  for (const [one, words] of labels) seen.current.set(one, words);
   // a free value is its own label
-  const labelOf = (one: string) => labels.get(one) ?? one;
+  const labelOf = (one: string) => seen.current.get(one) ?? one;
 
   const typed = query.trim();
   const free =

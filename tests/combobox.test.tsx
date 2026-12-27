@@ -98,4 +98,19 @@ describe("Combobox", () => {
     expect(await screen.findByRole("group", { name: "Türkiye" })).toBeInTheDocument();
     expect(screen.getByRole("listbox").closest("[data-app]")).toHaveAttribute("data-app", "qr");
   });
+
+  it("keeps the names of what was chosen when a new search of the server leaves them out", async () => {
+    const search = (options: typeof cities) => (
+      <>
+        <Combobox label="Şehir" options={options} filter={false} defaultValue="ank" />
+        <Combobox multiple label="Duraklar" options={options} filter={false} defaultValue={["ank"]} removeLabel={(name) => `${name} sil`} />
+      </>
+    );
+    const { rerender } = render(search([cities[0]]));
+    await userEvent.type(screen.getByRole("combobox", { name: "Duraklar" }), "izm");
+    rerender(search([cities[2]]));
+    expect(await screen.findByRole("option", { name: "İzmir" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ankara sil", hidden: true })).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Şehir", hidden: true })).toHaveValue("Ankara");
+  });
 });

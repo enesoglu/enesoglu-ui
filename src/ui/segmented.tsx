@@ -70,10 +70,10 @@ function Segment({ item, off, children }: { item: SegmentedItem; off?: boolean; 
   return (
     <label
       className={cn(
-        "group relative flex min-h-[calc(var(--control-height)-4px)] min-w-fit flex-1 cursor-pointer items-center justify-center bg-paper px-7 py-2 text-center text-base text-ink select-none",
+        "group relative flex min-h-[calc(var(--control-height)-4px)] min-w-fit flex-1 cursor-pointer items-center justify-center bg-paper px-7 py-2 text-center text-base select-none",
         // the ring is drawn inside, because the box cuts off what sticks out
         "after:pointer-events-none after:absolute after:inset-1 after:rounded-item has-focus-visible:after:outline-3 has-focus-visible:after:outline-ink",
-        off && "pointer-events-none",
+        off ? "pointer-events-none text-quiet" : "text-ink",
       )}
     >
       <span className={cn("relative grid min-w-0", item.disabled && !off && "opacity-40")}>
@@ -116,8 +116,8 @@ export function Segmented(props: SegmentedProps) {
   const change = onValueChange as ((value: string | string[]) => void) | undefined;
   const box = cn(
     "flex w-full min-w-0 flex-wrap gap-px overflow-hidden rounded-control bg-line",
-    error ? "-my-px border-[3px] border-error" : "border-2 border-edge",
-    disabled && "cursor-not-allowed opacity-40",
+    error ? "-my-px border-[3px] border-error" : cn("border-2", disabled ? "border-edge/40" : "border-edge"),
+    disabled && "cursor-not-allowed",
   );
   return (
     <Field

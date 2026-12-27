@@ -10,7 +10,8 @@ import { Dot } from "./dot";
  * label, radius 14 px, 52 px high (60 px on phones). Secondary is outlined,
  * quiet is plain text, destructive is outlined in the error colour. The small
  * size is 44 px, for a toolbar or a table row, never for the primary action
- * of a screen. When busy, the label gives way to the hopping dot: 500 ms a hop. A busy button
+ * of a screen. Under the pointer the primary one gets a little darker and the
+ * others a light grey ground. When busy, the label gives way to the hopping dot: 500 ms a hop. A busy button
  * keeps its colour and keyboard focus and ignores presses.
  *
  * `type` defaults to `button`: pass `type="submit"` or `type="reset"` in a form.
@@ -29,10 +30,10 @@ export interface ButtonProps extends ComponentProps<"button"> {
 
 /** The four weights, shared with the icon button. */
 export const buttonKinds: Record<ButtonKind, string> = {
-  primary: "bg-accent text-on-accent",
-  secondary: "border-2 border-ink bg-paper text-ink",
-  quiet: "bg-transparent text-ink",
-  destructive: "border-2 border-error bg-paper text-error",
+  primary: "bg-accent text-on-accent not-aria-busy:hover:bg-accent-hover",
+  secondary: "border-2 border-ink bg-paper text-ink not-aria-busy:hover:bg-line/50",
+  quiet: "bg-transparent text-ink not-aria-busy:hover:bg-line/50",
+  destructive: "border-2 border-error bg-paper text-error not-aria-busy:hover:bg-line/50",
 };
 
 export function Button({

@@ -76,7 +76,7 @@ export function Radio({
               key={option.value}
               className={cn(
                 "flex min-h-11 cursor-pointer items-center gap-3",
-                (disabled || option.disabled) && "pointer-events-none opacity-40",
+                disabled || option.disabled ? "pointer-events-none text-quiet" : "text-ink",
               )}
             >
               <BaseRadio.Root
@@ -86,6 +86,7 @@ export function Radio({
                   "grid size-6 shrink-0 place-items-center rounded-full border-2 bg-paper",
                   error ? "border-error" : "border-edge",
                   focusRing,
+                  "data-[disabled]:opacity-40",
                   "data-[checked]:border-accent-text",
                 )}
               >
@@ -93,7 +94,7 @@ export function Radio({
                   <Dot size={12} />
                 </BaseRadio.Indicator>
               </BaseRadio.Root>
-              <span className="select-none text-base text-ink">{option.label}</span>
+              <span className="select-none text-base">{option.label}</span>
             </label>
           ))}
         </RadioGroup>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Icon } from "../../brand/icon";
 import type { Doc } from "../../showcase/doc";
 import { Button } from "../../ui/button";
 import { DataTable, type DataTableColumn } from "../../ui/data-table";
@@ -72,6 +73,7 @@ function Selectable() {
             setSelected([]);
           }}
         >
+          <Icon name="trash" size={18} />
           Delete
         </Button>
       )}

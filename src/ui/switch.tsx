@@ -28,7 +28,7 @@ export function Switch({ label, error, id, disabled, className, "aria-describedb
         htmlFor={id}
         className={cn(
           "flex min-h-11 cursor-pointer items-center gap-3",
-          disabled && "pointer-events-none opacity-40",
+          disabled && "pointer-events-none",
         )}
       >
         <BaseSwitch.Root
@@ -40,6 +40,7 @@ export function Switch({ label, error, id, disabled, className, "aria-describedb
           className={cn(
             "inline-flex w-14 shrink-0 items-center rounded-full border-2 bg-paper",
             focusRing,
+            "data-[disabled]:opacity-40",
             "border-edge aria-invalid:border-error data-[checked]:border-transparent data-[checked]:bg-accent",
             "transition-[background-color,border-color] duration-dot ease-brand motion-reduce:transition-none",
           )}
@@ -51,7 +52,7 @@ export function Switch({ label, error, id, disabled, className, "aria-describedb
             )}
           />
         </BaseSwitch.Root>
-        {label && <span className="select-none text-base text-ink">{label}</span>}
+        {label && <span className={cn("select-none text-base", disabled ? "text-quiet" : "text-ink")}>{label}</span>}
       </label>
       {error && (
         <p id={wordsId} className="mt-1 text-sm text-error">

@@ -56,7 +56,7 @@ export default {
 ## Brand rules in code
 
 - Only token colours. The app colour (`accent`, `accent-text`) marks what is current, one value or the primary button. No gradients, shadows, tints or cards: lists are rows with 1 px `line`.
-- Errors come with an icon or words. Text is in sentence case.
+- Errors come with an icon or words. A button that deletes has the trash icon and names the action, because the red of qr is near the error colour. Text is in sentence case.
 - 44 px for everything that can be pressed, also at 390 px. The focus ring is always visible.
 - Motion answers an action, uses the tokens and stops with reduced motion (`motion-safe:` or `motion-reduce:`).
 - What is mounted at the end of `<body>` takes a `data-app` prop.

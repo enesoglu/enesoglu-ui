@@ -192,7 +192,8 @@ export function FileDrop({
             role="group"
             aria-disabled={disabled || undefined}
             className={cn(
-              "relative flex min-h-30 items-center gap-4 rounded-control bg-paper px-5 py-5 text-ink",
+              "relative flex min-h-30 items-center gap-4 rounded-control bg-paper px-5 py-5",
+              disabled ? "text-quiet before:opacity-40" : "text-ink",
               // drawn inside, so a thicker line moves nothing
               "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit]",
               over
@@ -201,7 +202,6 @@ export function FileDrop({
                   ? "before:border-3 before:border-error"
                   : "before:border-2 before:border-dashed before:border-edge",
               "has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ink",
-              disabled && "opacity-40",
             )}
           >
             <input
@@ -231,7 +231,7 @@ export function FileDrop({
                   over ? "scale-100" : "scale-0",
                 )}
               />
-              <Icon name="upload" className={cn("relative transition-colors duration-dot", over && "text-on-accent")} />
+              <Icon name="upload" className={cn("relative transition-colors duration-dot", over && "text-on-accent", disabled && "opacity-40")} />
             </span>
             <span className="min-w-0">
               <span className="block text-base font-bold">{prompt}</span>

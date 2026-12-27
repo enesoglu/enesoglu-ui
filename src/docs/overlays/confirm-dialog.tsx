@@ -6,16 +6,29 @@ import { ConfirmDialog } from "../../ui/confirm-dialog";
 import { IconButton } from "../../ui/icon-button";
 import { Menu } from "../../ui/menu";
 
+/** What deletes carries the trash icon, so it is not told by its red alone. */
+const deleteLabel = (
+  <>
+    <Icon name="trash" size={20} />
+    Delete
+  </>
+);
+
 const wait = () => new Promise((done) => setTimeout(done, 1500));
 
 /** The words say what is lost. The answers repeat the action, so the title need not be read twice. */
 function Default() {
   return (
     <ConfirmDialog
-      trigger={<Button kind="destructive">Delete receipt</Button>}
+      trigger={
+        <Button kind="destructive">
+          <Icon name="trash" size={20} />
+          Delete receipt
+        </Button>
+      }
       title="Delete this receipt?"
       description="Example Market, 14 November, ₺513.31. The photo and its 7 items are deleted too."
-      confirmLabel="Delete"
+      confirmLabel={deleteLabel}
       cancelLabel="Keep it"
       destructive
       onConfirm={wait}
@@ -44,7 +57,7 @@ function Failing() {
       trigger={<Button kind="secondary">Delete store</Button>}
       title="Delete this store?"
       description="Its receipts stay."
-      confirmLabel="Delete"
+      confirmLabel={deleteLabel}
       destructive
       failedLabel="The store was not deleted. Check your connection and try again."
       onConfirm={() => wait().then(() => Promise.reject(new Error("offline")))}
@@ -73,7 +86,7 @@ function FromMenu() {
         onOpenChange={setAsking}
         title="Delete Groceries?"
         description="Its 48 items move to No category."
-        confirmLabel="Delete"
+        confirmLabel={deleteLabel}
         destructive
         onConfirm={() => {}}
       />

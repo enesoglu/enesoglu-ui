@@ -88,11 +88,11 @@ describe("token contrast", () => {
     }
 
     it(`${theme} greys of a chart meet 3:1 on the page`, () => {
-      // "rest" is the light line grey of the approved drawings: a resting bar
-      // always has its value in words beside it.
-      for (const name of ["compare"]) {
+      for (const name of ["compare", "rest"]) {
         expect(contrast(colors[tokens.chart[name]], colors.paper)).toBeGreaterThanOrEqual(3);
       }
+      // a grey part of the share bar lies on a track in the grid colour
+      expect(contrast(colors[tokens.chart.rest], colors[tokens.chart.grid])).toBeGreaterThanOrEqual(2);
     });
 
     it(`enesoglu ${theme} primary button meets 4.5:1`, () => {

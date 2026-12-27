@@ -44,6 +44,12 @@ describe("registry", () => {
     expect(read("registry.json")).toBe(renderRegistry());
   });
 
+  it("names the parts an item needs by their address on GitHub, so an app installs them without a server", () => {
+    const button = JSON.parse(renderRegistry()).items.find((item) => item.name === "button");
+    expect(button.registryDependencies).toContain("enesoglu/enesoglu-ui/tokens");
+    expect(renderRegistry()).not.toContain('"@enesoglu/');
+  });
+
   it("holds every file of the library exactly once", () => {
     const listed = items.flatMap((item) => item.files);
     expect(listed.filter((path, index) => listed.indexOf(path) !== index)).toEqual([]);

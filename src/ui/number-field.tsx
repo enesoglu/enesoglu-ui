@@ -89,7 +89,7 @@ export function NumberField({
   const button = cn(
     "grid h-target w-target shrink-0 cursor-pointer place-items-center rounded-item select-none",
     "transition-transform duration-press ease-brand motion-safe:active:scale-90",
-    // a field that is off is dimmed as a whole
+    // a field that is off fades its icons itself
     disabled ? "pointer-events-none" : "data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
   );
   return (

@@ -2,13 +2,16 @@ import { Icon } from "../../brand/icon";
 import type { Doc } from "../../showcase/doc";
 import { Button } from "../../ui/button";
 
-/** One primary button on a screen. Its label says what happens. */
+/** One primary button on a screen. Its label says what happens. What deletes has the trash icon: qr's own red is near the error colour. */
 function Kinds() {
   return (
     <div className="flex flex-wrap gap-3">
       <Button>Add receipt</Button>
       <Button kind="secondary">Cancel</Button>
-      <Button kind="destructive">Delete</Button>
+      <Button kind="destructive">
+        <Icon name="trash" size={20} />
+        Delete
+      </Button>
       <Button kind="quiet">Skip</Button>
     </div>
   );

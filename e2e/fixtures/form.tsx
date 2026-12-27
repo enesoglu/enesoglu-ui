@@ -5,6 +5,7 @@ import "../../src/app.css";
 import { Button } from "../../src/ui/button";
 import { Checkbox } from "../../src/ui/checkbox";
 import { IconButton } from "../../src/ui/icon-button";
+import { NumberField } from "../../src/ui/number-field";
 import { PasswordField } from "../../src/ui/password-field";
 import { Radio } from "../../src/ui/radio";
 import { Select } from "../../src/ui/select";
@@ -69,7 +70,14 @@ function Fixture() {
       <TextField label="Off field" disabled />
       <Textarea label="Off note" disabled />
       <Select label="Off choice" disabled options={[]} />
+      <PasswordField label="Off password" disabled />
+      <Checkbox label="Off box" disabled />
+      <TextField label="Fixed field" readOnly defaultValue="qr.enesoglu.com" />
+      <Textarea label="Fixed note" readOnly defaultValue="Set by the restaurant" />
+      <Select label="Fixed choice" readOnly value="en" options={[{ value: "en", label: "English" }]} />
+      <NumberField label="Fixed number" readOnly defaultValue={2} />
       <Button disabled>Off button</Button>
+      <Button kind="destructive">Delete</Button>
       <IconButton kind="primary" aria-label="Primary icon">
         +
       </IconButton>

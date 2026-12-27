@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { expectAccessible } from "./checks";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/e2e/fixtures/form.html");
@@ -62,6 +63,8 @@ test("a busy button is not dimmed, keeps focus and does not submit", async ({ pa
 
 test("error and disabled states are drawn", async ({ page }) => {
   const error = "rgb(196, 18, 42)";
+  const quiet = "rgb(107, 107, 107)";
+  const faded = /^(oklab|color|rgba)\(.*0\.4\)$/;
   for (const field of [
     page.getByLabel("Wrong field"),
     page.getByLabel("Wrong note"),
@@ -75,10 +78,52 @@ test("error and disabled states are drawn", async ({ page }) => {
     page.getByLabel("Off note"),
     page.getByRole("combobox", { name: "Off choice" }),
   ]) {
-    await expect(field).toHaveCSS("opacity", "0.4");
+    // the words stay readable, only the box fades
+    await expect(field).toHaveCSS("opacity", "1");
+    await expect(field).toHaveCSS("color", quiet);
+    await expect(field).toHaveCSS("border-top-color", faded);
     await expect(field).toHaveCSS("cursor", "not-allowed");
   }
+  const password = page.getByLabel("Off password");
+  await expect(password).toHaveCSS("color", quiet);
+  await expect(password.locator("..")).toHaveCSS("opacity", "1");
+  await expect(password.locator("..")).toHaveCSS("border-top-color", faded);
+  await expect(page.getByText("Off box")).toHaveCSS("color", quiet);
+  await expect(page.getByRole("checkbox", { name: "Off box" })).toHaveCSS("opacity", "0.4");
   await expect(page.getByRole("button", { name: "Off button" })).toHaveCSS("opacity", "0.4");
+});
+
+test("a read-only field has a thin line until it has focus", async ({ page }) => {
+  const number = page.getByLabel("Fixed number");
+  for (const [control, box] of [
+    [page.getByLabel("Fixed field"), page.getByLabel("Fixed field")],
+    [page.getByLabel("Fixed note"), page.getByLabel("Fixed note")],
+    [page.getByRole("combobox", { name: "Fixed choice" }), page.getByRole("combobox", { name: "Fixed choice" })],
+    [number, number.locator("..")],
+  ]) {
+    await expect(box).toHaveCSS("border-top-width", "1px");
+    await expect(box).toHaveCSS("border-top-color", "rgb(217, 217, 217)");
+    await expect(control).toHaveCSS("color", "rgb(14, 14, 14)");
+    await control.focus();
+    await expect(box).toHaveCSS("border-top-width", "3px");
+    await expect(box).toHaveCSS("border-top-color", "rgb(14, 14, 14)");
+  }
+});
+
+test("buttons answer the pointer, a busy one does not", async ({ page }) => {
+  const colour = (name: string) =>
+    page.getByRole("button", { name, exact: true }).evaluate((element) => getComputedStyle(element).backgroundColor);
+  for (const name of ["Send", "Reset", "Go to name", "Delete", "Primary icon"]) {
+    await page.mouse.move(0, 0);
+    const rest = await colour(name);
+    await page.getByRole("button", { name, exact: true }).hover();
+    expect(await colour(name), name).not.toBe(rest);
+    await expectAccessible(page);
+  }
+  await page.mouse.move(0, 0);
+  const rest = await colour("Saving");
+  await page.getByRole("button", { name: "Saving" }).hover();
+  expect(await colour("Saving")).toBe(rest);
 });
 
 test("a field with an error shows a ring when it has focus", async ({ page }) => {

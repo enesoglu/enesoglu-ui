@@ -67,8 +67,8 @@ function Box({ invalid, ...props }: ComponentProps<typeof BaseCheckbox.Root> & {
   );
 }
 
-const rowClass = "flex min-h-11 cursor-pointer items-center gap-3 text-base text-ink select-none";
-const off = "pointer-events-none opacity-40";
+const rowClass = "flex min-h-11 cursor-pointer items-center gap-3 text-base select-none";
+const words = (off?: boolean) => (off ? "pointer-events-none text-quiet" : "text-ink");
 
 export function CheckboxGroup({
   options,
@@ -120,13 +120,13 @@ export function CheckboxGroup({
           className="grid gap-1"
         >
           {selectAll && (
-            <label className={cn(rowClass, "mb-1 border-b border-line pb-1 font-bold", disabled && off)}>
+            <label className={cn(rowClass, "mb-1 border-b border-line pb-1 font-bold", words(disabled))}>
               <Box parent invalid={invalid} />
               {selectAll}
             </label>
           )}
           {options.map((option, index) => (
-            <label key={option.value} className={cn(rowClass, option.description && "py-1.5", (disabled || option.disabled) && off)}>
+            <label key={option.value} className={cn(rowClass, option.description && "py-1.5", words(disabled || option.disabled))}>
               <Box
                 name={name}
                 value={option.value}

@@ -66,6 +66,7 @@
 /* Inline values follow data-app wherever it is placed. */
 @theme inline {
   --color-accent: var(--app-accent, var(--color-ink));
+  --color-accent-hover: var(--app-accent-hover, color-mix(in srgb, var(--color-ink) 80%, var(--color-paper)));
   --color-on-accent: var(--app-on-accent, var(--color-paper));
   --color-accent-partner: var(--app-partner, #ffffff);
   --color-accent-text: var(--app-accent-text, var(--color-ink));
@@ -74,12 +75,13 @@
   /* Charts: one value in the app colour, everything else in the greys of the page. */
   --color-chart-value: var(--app-accent-text, var(--color-ink));
   --color-chart-compare: var(--color-quiet);
-  --color-chart-rest: var(--color-line);
+  --color-chart-rest: var(--color-edge);
   --color-chart-grid: var(--color-line);
 }
 
 [data-app='rolla'] {
   --app-accent: #1747ff;
+  --app-accent-hover: color-mix(in srgb, var(--app-accent) 85%, black);
   --app-on-accent: #ffffff;
   --app-accent-text: #1747ff;
   --app-partner: #ffc71f;
@@ -92,6 +94,7 @@
 
 [data-app='receipt'] {
   --app-accent: #008748;
+  --app-accent-hover: color-mix(in srgb, var(--app-accent) 85%, black);
   --app-on-accent: #ffffff;
   --app-accent-text: #008748;
 }
@@ -103,6 +106,7 @@
 
 [data-app='qr'] {
   --app-accent: #d61f34;
+  --app-accent-hover: color-mix(in srgb, var(--app-accent) 85%, black);
   --app-on-accent: #ffffff;
   --app-accent-text: #d61f34;
 }
@@ -114,6 +118,7 @@
 
 [data-app='cv'] {
   --app-accent: #8021ff;
+  --app-accent-hover: color-mix(in srgb, var(--app-accent) 85%, black);
   --app-on-accent: #ffffff;
   --app-accent-text: #8021ff;
 }
@@ -125,6 +130,7 @@
 
 [data-app='relay'] {
   --app-accent: #02205c;
+  --app-accent-hover: color-mix(in srgb, var(--app-accent) 85%, white);
   --app-on-accent: #ffffff;
   --app-accent-text: #02205c;
   --app-partner: #ee6530;
@@ -133,6 +139,7 @@
 /* enesoglu is the app without colour: its accent is ink, white in dark. */
 [data-app='enesoglu'] {
   --app-accent: var(--color-ink);
+  --app-accent-hover: color-mix(in srgb, var(--color-ink) 80%, var(--color-paper));
   --app-on-accent: var(--color-paper);
   --app-accent-text: var(--color-ink);
 }
@@ -140,5 +147,6 @@
 [data-theme='dark'] [data-app='relay'],
 [data-theme='dark'][data-app='relay'] {
   --app-accent: #0b5cad;
+  --app-accent-hover: color-mix(in srgb, var(--app-accent) 85%, black);
   --app-accent-text: #5ba3ee;
 }

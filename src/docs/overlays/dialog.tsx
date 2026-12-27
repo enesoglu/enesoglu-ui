@@ -1,3 +1,4 @@
+import { Icon } from "../../brand/icon";
 import type { Doc } from "../../showcase/doc";
 import { Button } from "../../ui/button";
 import { Dialog, DialogClose } from "../../ui/dialog";
@@ -10,7 +11,10 @@ function Default() {
       title="Delete this item?"
       description="This cannot be undone."
     >
-      <DialogClose kind="destructive">Delete</DialogClose>
+      <DialogClose kind="destructive">
+        <Icon name="trash" size={20} />
+        Delete
+      </DialogClose>
       <DialogClose>Cancel</DialogClose>
     </Dialog>
   );

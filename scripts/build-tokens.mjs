@@ -59,6 +59,7 @@ function renderCss(data) {
     "/* Inline values follow data-app wherever it is placed. */",
     "@theme inline {",
     "  --color-accent: var(--app-accent, var(--color-ink));",
+    "  --color-accent-hover: var(--app-accent-hover, color-mix(in srgb, var(--color-ink) 80%, var(--color-paper)));",
     "  --color-on-accent: var(--app-on-accent, var(--color-paper));",
     "  --color-accent-partner: var(--app-partner, #ffffff);",
     "  --color-accent-text: var(--app-accent-text, var(--color-ink));",
@@ -77,6 +78,8 @@ function renderCss(data) {
     lines.push(
       `[data-app='${app}'] {`,
       `  --app-accent: ${values.accent};`,
+      // the navy of relay is too dark to get visibly darker
+      `  --app-accent-hover: color-mix(in srgb, var(--app-accent) 85%, ${app === "relay" ? "white" : "black"});`,
       `  --app-on-accent: ${values.onAccent};`,
       `  --app-accent-text: ${values.accentText};`,
     );
@@ -97,6 +100,7 @@ function renderCss(data) {
     "/* enesoglu is the app without colour: its accent is ink, white in dark. */",
     "[data-app='enesoglu'] {",
     "  --app-accent: var(--color-ink);",
+    "  --app-accent-hover: color-mix(in srgb, var(--color-ink) 80%, var(--color-paper));",
     "  --app-on-accent: var(--color-paper);",
     "  --app-accent-text: var(--color-ink);",
     "}",
@@ -104,6 +108,7 @@ function renderCss(data) {
     "[data-theme='dark'] [data-app='relay'],",
     "[data-theme='dark'][data-app='relay'] {",
     `  --app-accent: ${relay.darkAccent};`,
+    "  --app-accent-hover: color-mix(in srgb, var(--app-accent) 85%, black);",
     `  --app-accent-text: ${relay.darkAccentText};`,
     "}",
     "",

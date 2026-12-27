@@ -274,9 +274,8 @@ test("sheet close button closes from the keyboard and returns focus", async ({ p
 
 test("theme dot switches the theme from the keyboard and remembers the choice", async ({ page }) => {
   const dot = page
-    .locator('section[aria-label="Headers"]')
-    .getByRole("button", { name: "Toggle dark theme" })
-    .first();
+    .locator('section[aria-label="Theme"]')
+    .getByRole("button", { name: "Toggle dark theme" });
   await dot.focus();
   await page.keyboard.press("Space");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -349,9 +348,8 @@ test("with reduced motion nothing moves and colours still change", async ({ page
     };
   });
   const dot = page
-    .locator('section[aria-label="Headers"]')
-    .getByRole("button", { name: "Toggle dark theme" })
-    .first();
+    .locator('section[aria-label="Theme"]')
+    .getByRole("button", { name: "Toggle dark theme" });
   const backgroundBefore = await page.evaluate(
     () => getComputedStyle(document.body).backgroundColor,
   );

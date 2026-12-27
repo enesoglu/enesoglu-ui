@@ -19,7 +19,8 @@ const typed = "caret-accent placeholder:text-quiet outline-none";
 /**
  * A box to type in or press, on the control itself: an input, a textarea or a
  * select trigger. The border is 3 px `ink` on focus and 3 px `error` when
- * `aria-invalid` is set, with the focus ring around it. Add the height: `h-control`, or `min-h-30` for lines.
+ * `aria-invalid` is set, with the focus ring around it. Off, the words stay readable
+ * in `quiet` and only the box and its icons fade; read-only, the border is 1 px `line`. Add the height: `h-control`, or `min-h-30` for lines.
  */
 export const fieldBox = [
   field,
@@ -28,7 +29,9 @@ export const fieldBox = [
   "aria-invalid:border-[3px] aria-invalid:border-error",
   // the error keeps its border, so focus shows around it
   "aria-invalid:focus:outline-solid aria-invalid:focus:outline-3 aria-invalid:focus:outline-offset-2 aria-invalid:focus:outline-ink",
-  "disabled:cursor-not-allowed disabled:opacity-40",
+  "disabled:cursor-not-allowed disabled:border-edge/40 disabled:text-quiet disabled:[&_svg]:opacity-40",
+  // a select trigger is a button: it has data-readonly instead of the attribute
+  "[&:is([readonly],[data-readonly]):not(:focus,[aria-invalid=true])]:border [&:is([readonly],[data-readonly]):not(:focus,[aria-invalid=true])]:border-line",
 ].join(" ");
 
 /** The same box around an input with something beside it: an icon, a unit, a button. */
@@ -38,7 +41,8 @@ export const fieldShell = [
   "has-[input:focus]:border-[3px] has-[input:focus]:border-ink",
   "has-[input[aria-invalid=true]]:border-[3px] has-[input[aria-invalid=true]]:border-error",
   "has-[input[aria-invalid=true]:focus]:outline-3 has-[input[aria-invalid=true]:focus]:outline-offset-2 has-[input[aria-invalid=true]:focus]:outline-ink",
-  "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-40",
+  "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:border-edge/40 has-[input:disabled]:text-quiet has-[input:disabled]:[&_svg]:opacity-40",
+  "[&:has(input[readonly]):not(:has(input:focus,input[aria-invalid=true]))]:border [&:has(input[readonly]):not(:has(input:focus,input[aria-invalid=true]))]:border-line",
 ].join(" ");
 
 /** The input inside `fieldShell`. */

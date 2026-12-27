@@ -110,7 +110,7 @@ export function ComponentPage({ page }: { page: Page }) {
       </h1>
       <p className="mt-4 max-w-[60ch] text-lg/7 text-quiet">{doc.use}</p>
       <div className="mt-8 mb-12">
-        <CodeBlock lines={false} code={`npx shadcn@latest add @enesoglu/${page.name}`} label="Install command" />
+        <CodeBlock lines={false} code={`npx shadcn@latest add enesoglu/enesoglu-ui/${page.name}`} label="Install command" />
       </div>
       {Object.keys(doc.examples).map((name, index) => (
         <Example key={name} page={page} name={name} open={index === 0} />

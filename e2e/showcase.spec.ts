@@ -33,3 +33,10 @@ test("on a phone the list of parts opens over the page", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Select");
   await expect(page.getByRole("navigation", { name: "Parts" })).toBeHidden();
 });
+
+test("a page has the install command and links to the parts it brings", async ({ page }) => {
+  await page.goto("/#/actions/button");
+  await expect(page.getByText("npx shadcn@latest add enesoglu/enesoglu-ui/button", { exact: true })).toBeVisible();
+  await page.locator("main").getByRole("link", { name: "Dot", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dot");
+});

@@ -113,6 +113,8 @@ export function Toolbar({ items, label, moreLabel = "More", className }: Toolbar
   const stopAt = stops.includes(stop) ? stop : (stops[0] ?? 0);
 
   const walk = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    // the open menu hangs at the end of the page, but React sends its keys here too
+    if (!event.currentTarget.contains(event.target as Node)) return;
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") return;
     event.preventDefault();
     // read the buttons where they stand, not where a render saw them

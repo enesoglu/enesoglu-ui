@@ -1,7 +1,7 @@
 "use client";
 
 import { useRender } from "@base-ui/react/use-render";
-import type { ReactElement, ReactNode } from "react";
+import { useState, type ReactElement, type ReactNode } from "react";
 import { AppShape, type AppName } from "../brand/app-shape";
 import { Icon } from "../brand/icon";
 import { ThemeDot } from "../brand/theme-dot";
@@ -114,6 +114,7 @@ export function AppShell({
   fill = true,
   className,
 }: AppShellProps) {
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const drawerContent =
     layout === "side" ? (
       navigation
@@ -198,8 +199,11 @@ export function AppShell({
           title={app}
           side="start"
           data-app={app}
+          open={drawerOpen}
+          onOpenChange={setDrawerOpen}
         >
-          {drawerContent}
+          {/* a router changes the page and keeps the shell, so a pressed link closes the drawer itself */}
+          <div onClick={(event) => (event.target as Element).closest("a") && setDrawerOpen(false)}>{drawerContent}</div>
         </Drawer>
         <div className="ms-auto flex shrink-0 items-center gap-1 md:gap-3">
           <ThemeDot size={16} />

@@ -1,5 +1,6 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ComponentProps } from "react";
 import { describe, expect, it } from "vitest";
 import { AppShell } from "../src/ui/app-shell";
 import { NavList } from "../src/ui/nav-list";
@@ -8,6 +9,17 @@ const sections = [
   { label: "Fişler", href: "/fisler", current: true, count: 3 },
   { label: "Harcama", href: "/harcama" },
 ];
+
+/** The link of a router: the page changes, the shell stays. */
+const RouterLink = (props: ComponentProps<"a">) => (
+  <a
+    {...props}
+    onClick={(event) => {
+      event.preventDefault();
+      props.onClick?.(event);
+    }}
+  />
+);
 
 describe("AppShell", () => {
   it("comes first with the skip link, then the banner with its sections", () => {
@@ -93,5 +105,31 @@ describe("AppShell", () => {
     const drawer = await screen.findByRole("dialog", { name: "receipt" });
     expect(within(drawer).getByRole("link", { name: "Fişler 3" })).toBeInTheDocument();
     expect(within(drawer).getByRole("link", { name: "Harcama" })).toBeInTheDocument();
+  });
+
+  it.each([
+    ["a section", <AppShell key="top" app="receipt" sections={[{ label: "Harcama", render: <RouterLink href="/harcama" /> }]} />],
+    [
+      "a row of the navigation",
+      <AppShell
+        key="side"
+        app="receipt"
+        layout="side"
+        navigation={
+          <NavList
+            aria-label="Yerler"
+            groups={[{ items: [{ label: "Harcama", render: <RouterLink href="/harcama" /> }] }]}
+          />
+        }
+      />,
+    ],
+  ])("closes the drawer when %s is pressed", async (_, shell) => {
+    render(shell);
+    await userEvent.click(screen.getByRole("button", { name: "Menu" }));
+    const drawer = await screen.findByRole("dialog", { name: "receipt" });
+    await userEvent.click(within(drawer).getByText("receipt"));
+    expect(drawer).toBeInTheDocument();
+    await userEvent.click(within(drawer).getByRole("link", { name: "Harcama" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 });

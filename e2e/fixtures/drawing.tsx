@@ -3,9 +3,9 @@ import { createRoot } from "react-dom/client";
 import "../../src/app.css";
 import type { ReactNode } from "react";
 import { AddressLogo } from "../../src/brand/address-logo";
-import { AppHeader } from "../../src/brand/app-header";
 import { AppShape, type AppName } from "../../src/brand/app-shape";
 import { Icon } from "../../src/brand/icon";
+import { ThemeDot } from "../../src/brand/theme-dot";
 import { Button } from "../../src/ui/button";
 import { Checkbox } from "../../src/ui/checkbox";
 import { Dialog, DialogClose } from "../../src/ui/dialog";
@@ -168,18 +168,8 @@ function Drawing() {
           <SheetColumn key={app} app={app} />
         ))}
       </main>
-      <section aria-label="Headers" className="border-t border-line">
-        {apps.map((app) => (
-          <div key={app} data-app={app} className="border-b border-line">
-            <AppHeader
-              app={app}
-              sections={[
-                { label: app === "qr" ? "Single" : "Current", current: true },
-                { label: app === "qr" ? "Bulk" : "Parts", href: `#${app}-parts` },
-              ]}
-            />
-          </div>
-        ))}
+      <section aria-label="Theme" className="border-y border-line px-5 md:px-16">
+        <ThemeDot />
       </section>
       <section aria-label="Address logos" className="grid gap-5 border-b border-line px-5 py-8 md:px-16">
         {apps.map((app) => (

@@ -46,3 +46,12 @@ test("the info tip opens with Enter and gives focus back", async ({ page }) => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(button).toBeFocused();
 });
+
+test("the theme dot says what it does on hover", async ({ page }) => {
+  await page.goto("/#/brand/theme-dot");
+  const words = page.getByText("Toggle dark theme, small", { exact: true });
+  await expect(words).toHaveCount(0);
+  await page.getByRole("button", { name: "Toggle dark theme, small" }).hover();
+  await expect(words).toBeVisible();
+  await expectAccessible(page);
+});

@@ -91,27 +91,6 @@
       ]
     },
     {
-      "name": "app-header",
-      "type": "registry:file",
-      "title": "App header",
-      "description": "System-owned app header: app shape at left, sections beside it, theme dot and enesoglu at right. Apps never edit this file.",
-      "registryDependencies": [
-        "@enesoglu/tokens",
-        "@enesoglu/utils",
-        "@enesoglu/app-shape",
-        "@enesoglu/theme-dot",
-        "@enesoglu/styles",
-        "@enesoglu/dot"
-      ],
-      "files": [
-        {
-          "path": "src/brand/app-header.tsx",
-          "type": "registry:file",
-          "target": "src/brand/app-header.tsx"
-        }
-      ]
-    },
-    {
       "name": "app-shape",
       "type": "registry:file",
       "title": "App shape",
@@ -1662,7 +1641,8 @@
         "@enesoglu/tokens",
         "@enesoglu/motion",
         "@enesoglu/utils",
-        "@enesoglu/styles"
+        "@enesoglu/styles",
+        "@enesoglu/tooltip"
       ],
       "files": [
         {

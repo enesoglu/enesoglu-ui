@@ -41,11 +41,11 @@ export interface AppShellProps {
   app: AppName;
   /** `top` walks the sections in the header; `side` holds a list at the left. */
   layout?: "top" | "side";
-  /** The sections of the app, drawn in the header. */
+  /** The sections of the app, drawn in the header, and in the drawer on a phone. */
   sections?: AppShellSection[];
   /** Sections that live in the menu behind the More word, and in the drawer on a phone. */
   more?: AppShellSection[];
-  /** For `side`: the whole navigation, usually a `NavList`; it stands in the drawer when narrow. */
+  /** For `side`: the whole navigation, usually a `NavList`; it stands in the drawer when narrow, under the sections. */
   navigation?: ReactNode;
   /** The page itself, with its own `<main id>`; the skip link leads there. */
   children?: ReactNode;
@@ -115,24 +115,24 @@ export function AppShell({
   className,
 }: AppShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const drawerContent =
-    layout === "side" ? (
-      navigation
-    ) : (
-      <div className="flex flex-col">
-        {sections.map((section, index) => (
-          <SectionWord key={index} section={section} large />
-        ))}
-        {more.length > 0 && (
-          <>
-            <div className="my-4 h-px bg-line" />
-            {more.map((section, index) => (
-              <SectionWord key={index} section={section} large />
-            ))}
-          </>
-        )}
-      </div>
-    );
+  const side = layout === "side" && navigation;
+  const drawerContent = (
+    <div className="flex flex-col">
+      {sections.map((section, index) => (
+        <SectionWord key={index} section={section} large />
+      ))}
+      {more.length > 0 && (
+        <>
+          <div className="my-4 h-px bg-line" />
+          {more.map((section, index) => (
+            <SectionWord key={index} section={section} large />
+          ))}
+        </>
+      )}
+      {side && sections.length + more.length > 0 && <div className="my-4 h-px bg-line" />}
+      {side}
+    </div>
+  );
   return (
     <div data-app={app} className={cn("flex flex-col bg-paper text-ink", fill && "min-h-dvh", className)}>
       <a

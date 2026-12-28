@@ -63,7 +63,7 @@ export interface CommandMenuProps {
   loading?: boolean;
   /** Words beside the hopping dot while `loading`. */
   loadingLabel?: string;
-  /** Called with what is typed, to search on a server. */
+  /** Called with what is typed, to search on a server, and with "" when the menu closes on typed words. */
   onQueryChange?: (query: string) => void;
   /** `false` when `groups` already are the results of the search. */
   filter?: boolean;
@@ -136,6 +136,11 @@ function Panel({
 }: PanelProps) {
   const [query, setQuery] = useState("");
   const { contains } = Autocomplete.useFilter({ locale });
+  // however it was closed, the words go with the window, and so do their results
+  const onGone = useEffectEvent(() => {
+    if (query) onQueryChange?.("");
+  });
+  useEffect(() => () => onGone(), []);
   const marks = groups.some((group) => group.items.some((item) => item.icon));
   return (
     <Autocomplete.Root

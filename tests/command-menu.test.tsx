@@ -91,4 +91,20 @@ describe("CommandMenu", () => {
     expect(names()).toHaveLength(3);
     expect(screen.getAllByText("Aranıyor").length).toBeGreaterThan(0);
   });
+
+  it("says that the words are gone when it closes, so the next opening has no old results", async () => {
+    const onQueryChange = vi.fn();
+    setup({ filter: false, onQueryChange });
+    await userEvent.click(screen.getByRole("button", { name: "Ara" }));
+    await userEvent.type(await screen.findByRole("combobox"), "zz");
+    await userEvent.keyboard("{Escape}");
+    await closed();
+    await waitFor(() => expect(onQueryChange).toHaveBeenLastCalledWith(""));
+    onQueryChange.mockClear();
+    await userEvent.click(screen.getByRole("button", { name: "Ara" }));
+    expect(await screen.findByRole("combobox")).toHaveValue("");
+    await userEvent.keyboard("{Escape}");
+    await closed();
+    expect(onQueryChange).not.toHaveBeenCalled();
+  });
 });

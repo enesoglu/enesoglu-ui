@@ -47,7 +47,28 @@ JSON
 npx shadcn@latest add enesoglu/enesoglu-ui/button enesoglu/enesoglu-ui/font --yes
 ```
 
-In `vite.config.ts`, import `tailwindcss` from `@tailwindcss/vite` and add `tailwindcss()` to `plugins`. Replace `src/index.css` with:
+In `tsconfig.json` and `tsconfig.app.json`, add the `@` alias to `compilerOptions` (`tsconfig.json` has none yet):
+
+```json
+"compilerOptions": {
+  "paths": { "@/*": ["./src/*"] }
+}
+```
+
+In `vite.config.ts`, add the Tailwind plugin and let Vite read that alias. Without `tsconfigPaths`, `npm run build` passes but `npm run dev` cannot find `@/` imports:
+
+```ts
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: { tsconfigPaths: true },
+});
+```
+
+Replace `src/index.css` with:
 
 ```css
 @import "tailwindcss";
@@ -61,7 +82,7 @@ In `vite.config.ts`, import `tailwindcss` from `@tailwindcss/vite` and add `tail
 Then a part is an import away:
 
 ```tsx
-import { Button } from "./ui/button";
+import { Button } from "@/ui/button";
 
 export default function App() {
   return <main data-app="qr"><Button>Save</Button></main>;
@@ -73,8 +94,9 @@ export default function App() {
 Put this in the `AGENTS.md` or `CLAUDE.md` of the app:
 
 ```md
-The interface is built from enesoglu-ui. Before writing a component, look for it with
-`npx shadcn@latest search enesoglu/enesoglu-ui --query <word>` and install it with
+The interface is built from enesoglu-ui. Before writing a component, look for it in
+`npx shadcn@latest list enesoglu/enesoglu-ui`, which prints every part with one line about it
+(`search --query <word>` also returns many unrelated parts), and install it with
 `npx shadcn@latest add enesoglu/enesoglu-ui/<name>`. Setup and rules:
 https://github.com/enesoglu/enesoglu-ui#readme
 Use token colours only. Do not edit `tokens.css`, `src/brand` or `src/fonts`.

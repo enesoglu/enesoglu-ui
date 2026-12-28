@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { Icon } from "../brand/icon";
 import { rows } from "../lib/styles";
 import { cn } from "../lib/utils";
@@ -137,20 +137,20 @@ export function FileDrop({
     for (const file of files) list.items.add(file);
     field.files = list.files;
   });
-  useEffect(() => {
-    const form = inBrowser()?.form;
-    const onReset = () => {
-      setOwn([]);
-      setRefused([]);
-    };
-    form?.addEventListener("reset", onReset);
-    return () => form?.removeEventListener("reset", onReset);
-  }, []);
-
   const change = (next: File[]) => {
     setOwn(next);
     onValueChange?.(next);
   };
+
+  const onReset = useEffectEvent(() => {
+    setRefused([]);
+    if (files.length > 0) change([]);
+  });
+  useEffect(() => {
+    const form = inBrowser()?.form;
+    form?.addEventListener("reset", onReset);
+    return () => form?.removeEventListener("reset", onReset);
+  }, []);
 
   const add = (added: File[]) => {
     if (added.length === 0) return;

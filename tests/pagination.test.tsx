@@ -44,6 +44,14 @@ describe("Pagination", () => {
     expect(within(list).getByRole("button", { name: "Last" })).toBeDisabled();
   });
 
+  it("has no next page past the last one, and still leads back to it", async () => {
+    const onPageChange = vi.fn();
+    render(<Pagination label="Sayfalar" page={12} pageCount={9} onPageChange={onPageChange} />);
+    for (const next of screen.getAllByRole("button", { name: "Next" })) expect(next).toBeDisabled();
+    await userEvent.click(screen.getByRole("button", { name: "Last" }));
+    expect(onPageChange).toHaveBeenLastCalledWith(9);
+  });
+
   it("draws every number when they all fit", () => {
     render(<Pagination label="Sayfalar" page={2} pageCount={4} onPageChange={() => {}} />);
     const list = within(screen.getByRole("navigation", { name: "Sayfalar" })).getByRole("list");

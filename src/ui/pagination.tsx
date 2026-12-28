@@ -133,6 +133,7 @@ export function Pagination({
   const pagination = { onPageChange, hrefFor };
   const first = page === 1;
   const last = page === pageCount;
+  const noNext = page >= pageCount;
   const words = (text: string, name: "first" | "left" | "right" | "last", page: number, disabled: boolean) => (
     <Arrow name={name} text={text} page={page} disabled={disabled} pagination={pagination} />
   );
@@ -142,7 +143,7 @@ export function Pagination({
       <div className="flex items-center justify-between md:hidden">
         {words(previousLabel, "left", page - 1, first)}
         <span className="px-4 text-base font-medium text-ink">{pageOf(page, pageCount)}</span>
-        {words(nextLabel, "right", page + 1, last)}
+        {words(nextLabel, "right", page + 1, noNext)}
       </div>
       {/* from a tablet on: first and last, one step, and the numbers */}
       <ol className="hidden flex-wrap items-center justify-center gap-x-1 md:flex">
@@ -159,7 +160,7 @@ export function Pagination({
             </li>
           ),
         )}
-        <li>{words(nextLabel, "right", page + 1, last)}</li>
+        <li>{words(nextLabel, "right", page + 1, noNext)}</li>
         <li>{words(lastLabel, "last", pageCount, last)}</li>
       </ol>
     </nav>

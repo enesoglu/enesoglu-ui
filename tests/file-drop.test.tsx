@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { FileDrop } from "../src/ui/file-drop";
 
@@ -62,5 +63,32 @@ describe("FileDrop", () => {
     render(<FileDrop label="Fişler" error="Bir foto ekle." disabled />);
     expect(screen.getByLabelText("Fişler")).toHaveAccessibleDescription("Bir foto ekle.");
     expect(screen.getByLabelText("Fişler")).toBeDisabled();
+  });
+
+  it("empties a controlled list when the form is reset", () => {
+    const onValueChange = vi.fn();
+    function Controlled() {
+      const [files, setFiles] = useState([file("a.png")]);
+      return (
+        <form aria-label="Form">
+          <FileDrop
+            label="Fişler"
+            value={files}
+            onValueChange={(next) => {
+              onValueChange(next);
+              setFiles(next);
+            }}
+          />
+        </form>
+      );
+    }
+    render(<Controlled />);
+    expect(names()).toEqual(["a.png"]);
+    fireEvent.reset(screen.getByRole("form"));
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith([]);
+    expect(names()).toEqual([]);
+    // nothing is left to report
+    fireEvent.reset(screen.getByRole("form"));
+    expect(onValueChange).toHaveBeenCalledTimes(1);
   });
 });

@@ -107,6 +107,23 @@ describe("AppShell", () => {
     expect(within(drawer).getByRole("link", { name: "Harcama" })).toBeInTheDocument();
   });
 
+  it("holds the sections of the header in the drawer beside the side list", async () => {
+    render(
+      <AppShell
+        app="cv"
+        layout="side"
+        sections={sections}
+        more={[{ label: "Ayarlar", href: "/ayarlar" }]}
+        navigation={<NavList aria-label="Yerler" groups={[{ items: [{ label: "Kod", href: "/kod" }] }]} />}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Menu" }));
+    const drawer = await screen.findByRole("dialog", { name: "cv" });
+    for (const name of ["Fişler 3", "Harcama", "Ayarlar", "Kod"]) {
+      expect(within(drawer).getByRole("link", { name })).toBeInTheDocument();
+    }
+  });
+
   it.each([
     ["a section", <AppShell key="top" app="receipt" sections={[{ label: "Harcama", render: <RouterLink href="/harcama" /> }]} />],
     [

@@ -27,6 +27,36 @@ describe("DatePicker", () => {
     expect(sent()).toBe("");
   });
 
+  it("takes the finished day on Enter, so a year of two figures is sent with the form", async () => {
+    const onSubmit = vi.fn();
+    render(
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          onSubmit(new FormData(event.currentTarget));
+        }}
+      >
+        <DatePicker label="Tarih" name="date" />
+      </form>,
+    );
+    await userEvent.type(box(), "24/12/26{Enter}");
+    expect(onSubmit).toHaveBeenCalledOnce();
+    expect(onSubmit.mock.calls[0][0].get("date")).toBe("2026-12-24");
+    expect(box()).toHaveValue("24/12/2026");
+  });
+
+  it("does not take the day on the Enter that ends what an IME is writing", async () => {
+    const onValueChange = vi.fn();
+    render(<DatePicker label="Tarih" name="date" onValueChange={onValueChange} />);
+    await userEvent.type(box(), "24/12/26");
+    fireEvent.keyDown(box(), { key: "Enter", isComposing: true });
+    expect(box()).toHaveValue("24/12/26");
+    expect(onValueChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(box(), { key: "Enter" });
+    expect(box()).toHaveValue("24/12/2026");
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith("2026-12-24");
+  });
+
   it("says what is wrong only after the field is left, and holds the form back", async () => {
     render(
       <form>
@@ -79,6 +109,26 @@ describe("DatePicker", () => {
     expect(sent()).toBe("2026-12-24");
   });
 
+  it("writes the day out again when the language changes", async () => {
+    const onValueChange = vi.fn();
+    const { rerender } = render(<DatePicker label="Tarih" value="2026-03-04" locale="en-GB" onValueChange={onValueChange} />);
+    expect(box()).toHaveValue("04/03/2026");
+    rerender(<DatePicker label="Tarih" value="2026-03-04" locale="en-US" onValueChange={onValueChange} />);
+    expect(box()).toHaveValue("03/04/2026");
+    expect(box()).toBeValid();
+    await userEvent.tab();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("writes the day in the signs of a new language even when its figures read the same, and drops it when the value goes with the language", async () => {
+    const { rerender } = render(<DatePicker label="Tarih" value="2026-12-24" locale="en-GB" />);
+    expect(box()).toHaveValue("24/12/2026");
+    rerender(<DatePicker label="Tarih" value="2026-12-24" locale="tr" />);
+    expect(box()).toHaveValue("24.12.2026");
+    rerender(<DatePicker label="Tarih" value={null} locale="en-US" />);
+    expect(box()).toHaveValue("");
+  });
+
   it("is found by the form around it, and forwards the ref", async () => {
     const ref = createRef<HTMLInputElement>();
     render(
@@ -91,5 +141,29 @@ describe("DatePicker", () => {
     expect(ref.current).toHaveAccessibleDescription("Bir gün seç.");
     await userEvent.type(ref.current!, "24122026");
     await waitFor(() => expect(ref.current).toBeValid());
+  });
+
+  it("lets the form's error go when an unreadable date is typed over or cleared", async () => {
+    const onSubmit = vi.fn();
+    render(
+      <Form onSubmit={onSubmit}>
+        {({ error }) => <DatePicker label="Tarih" name="date" error={error("date")} />}
+      </Form>,
+    );
+    await userEvent.type(box(), "31/06/2026");
+    fireEvent.submit(form());
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(box()).toHaveAccessibleDescription("Write the date as 31/12/2026.");
+    await userEvent.clear(box());
+    await userEvent.type(box(), "24/12/20");
+    await waitFor(() => expect(box()).not.toHaveAccessibleDescription());
+    fireEvent.submit(form());
+    expect(box()).toHaveAccessibleDescription("Write the date as 31/12/2026.");
+    await userEvent.clear(box());
+    await waitFor(() => expect(box()).toBeValid());
+    expect(box()).not.toHaveAccessibleDescription();
+    fireEvent.submit(form());
+    expect(onSubmit).toHaveBeenCalledOnce();
+    expect(onSubmit.mock.calls[0][0].get("date")).toBe("");
   });
 });

@@ -32,6 +32,8 @@ test("the arrows walk what was found while focus stays in the field; Enter does 
 });
 
 test("Enter follows a link", async ({ page }) => {
+  // the page has to be there before its key can be heard
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Command menu");
   await page.keyboard.press("ControlOrMeta+k");
   await expect(page.getByRole("combobox", { name: "Search and commands" })).toBeFocused();
   await page.keyboard.type("popover");
@@ -53,6 +55,8 @@ for (const theme of ["light", "dark"] as const) {
     await expectAccessible(page, '[role="dialog"]');
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Find a receipt" }).click();
+    // the field has to hold focus before the letters go in, or they are lost with the opening
+    await expect(page.getByRole("combobox", { name: "Search receipts" })).toBeFocused();
     await page.keyboard.type("bakery");
     await expect(page.getByRole("dialog").getByText("Searching").last()).toBeVisible();
     await expectAccessible(page, '[role="dialog"]');

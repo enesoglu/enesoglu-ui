@@ -2,6 +2,7 @@
 
 import { Popover } from "@base-ui/react/popover";
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from "react";
+import { flushSync } from "react-dom";
 import { Icon } from "../brand/icon";
 import { dayPattern, readDay, writeDay } from "../lib/dates";
 import { fieldShell, fieldShellInput, focusRing, popupLayer, popupSurface } from "../lib/styles";
@@ -92,6 +93,8 @@ export function DatePicker({
   const date = value === undefined ? own : value;
   const [text, setText] = useState(date ? writeDay(date, locale) : "");
   const [seen, setSeen] = useState(date);
+  // the language the locale resolves to, so that aliases of one language do not rewrite the day
+  const [seenLocale, setSeenLocale] = useState(() => new Intl.DateTimeFormat(locale).resolvedOptions().locale);
   const [open, setOpen] = useState(false);
   // a half-typed date is no mistake yet
   const [left, setLeft] = useState(false);
@@ -104,10 +107,17 @@ export function DatePicker({
     return day && !isDayOff(day, limits) ? day : null;
   };
 
-  if (date !== seen) {
+  // one language can be written in several ways, so the one it resolves to is followed
+  const here = new Intl.DateTimeFormat(locale).resolvedOptions().locale;
+  if (date !== seen || here !== seenLocale) {
     setSeen(date);
-    // a value from outside is written out; one that was typed stays as it is
-    if (read(text) !== date) setText(date ? writeDay(date, locale) : "");
+    setSeenLocale(here);
+    // a value from outside is written out; one that was typed stays as it is. A new
+    // language writes the day out again whatever was typed, for its order can turn the
+    // typed figures into another day and its signs are not the typed ones; only a field
+    // without a day, that held none, keeps the words that were typed.
+    const again = here !== seenLocale ? date !== null || date !== seen : read(text) !== date;
+    if (again) setText(date ? writeDay(date, locale) : "");
   }
 
   const typed = readDay(text, locale, left);
@@ -130,6 +140,14 @@ export function DatePicker({
     if (next === date) return;
     setOwn(next);
     onValueChange?.(next);
+  };
+
+  // what happens when the field is left: the finished date is written out and taken
+  const leave = () => {
+    setLeft(true);
+    const day = read(text, true);
+    if (day) setText(writeDay(day, locale));
+    change(day);
   };
 
   // the form is held back by a date that cannot be read, as by an empty required field
@@ -186,10 +204,7 @@ export function DatePicker({
               }}
               onBlur={(event) => {
                 onBlur?.(event);
-                setLeft(true);
-                const day = read(text, true);
-                if (day) setText(writeDay(day, locale));
-                change(day);
+                leave();
               }}
               onKeyDown={(event) => {
                 onKeyDown?.(event);
@@ -198,6 +213,10 @@ export function DatePicker({
                   event.preventDefault();
                   setOpen(true);
                 }
+                // Enter sends the form without the field being left first, so the
+                // finished date is in place, written out and taken, before it goes;
+                // the Enter that only ends what an IME is writing sends nothing
+                if (event.key === "Enter" && !event.nativeEvent.isComposing) flushSync(leave);
               }}
               className={fieldShellInput}
             />

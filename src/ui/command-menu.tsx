@@ -2,7 +2,7 @@
 
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import { useEffect, useEffectEvent, useRef, useState, type ReactElement, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { Icon, type IconName } from "../brand/icon";
 import { listItem, windowBackdrop, windowSurface, windowViewport } from "../lib/styles";
 import { cn } from "../lib/utils";
@@ -238,7 +238,9 @@ export function CommandMenu({
     event.preventDefault();
     change(!open);
   });
-  useEffect(() => {
+  // the key is bound before the page is first painted, so a press that comes at
+  // once is not lost: a listener of the effects after the paint hears it too late
+  useLayoutEffect(() => {
     if (!hotkey) return;
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);

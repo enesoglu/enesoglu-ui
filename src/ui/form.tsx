@@ -62,9 +62,11 @@ const controlsOf = (form: HTMLFormElement) => [...form.elements].filter((one): o
 const nameOf = (control: Control) => control.name || control.dataset.name || "";
 
 const valueOf = (form: HTMLFormElement, name: string) =>
-  JSON.stringify(
-    new FormData(form).getAll(name).map((one) => (typeof one === "string" ? one : [one.name, one.size, one.lastModified])),
-  );
+  JSON.stringify([
+    ...new FormData(form).getAll(name).map((one) => (typeof one === "string" ? one : [one.name, one.size, one.lastModified])),
+    // a control found by `data-name` sends nothing, yet what is typed into it changes the field
+    ...controlsOf(form).filter((control) => !control.name && control.dataset.name === name).map((control) => control.value),
+  ]);
 
 export function Form({
   children,

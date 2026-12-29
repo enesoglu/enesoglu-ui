@@ -48,6 +48,21 @@ describe("CheckboxGroup", () => {
     expect(form().checkValidity()).toBe(true);
   });
 
+  it("still asks for at least one when the first option is disabled", async () => {
+    render(
+      <form>
+        <CheckboxGroup
+          label="Dışa aktar"
+          required
+          options={[{ ...options[0], disabled: true }, options[1], options[2]]}
+        />
+      </form>,
+    );
+    expect(form().checkValidity()).toBe(false);
+    await userEvent.click(screen.getByRole("checkbox", { name: "Mağazalar" }));
+    expect(form().checkValidity()).toBe(true);
+  });
+
   it("follows its value when controlled and speaks its error", async () => {
     render(<CheckboxGroup label="Dışa aktar" options={options} value={["a"]} error="Birini seç." />);
     await userEvent.click(screen.getByRole("checkbox", { name: "Mağazalar" }));

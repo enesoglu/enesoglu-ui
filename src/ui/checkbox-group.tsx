@@ -92,6 +92,7 @@ export function CheckboxGroup({
   const [own, setOwn] = useState(defaultValue);
   const ticked = value ?? own;
   const invalid = Boolean(error);
+  const firstEnabled = options.findIndex((option) => !option.disabled);
   return (
     <Field
       group
@@ -131,8 +132,8 @@ export function CheckboxGroup({
                 name={name}
                 value={option.value}
                 disabled={option.disabled}
-                // the browser knows no "at least one": the first box asks for it until one is ticked
-                required={required && index === 0 && ticked.length === 0}
+                // the browser knows no "at least one": the first enabled box asks for it until one is ticked
+                required={required && index === firstEnabled && ticked.length === 0}
                 aria-invalid={ariaInvalid}
                 invalid={invalid}
               />

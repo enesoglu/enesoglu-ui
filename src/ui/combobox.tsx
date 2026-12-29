@@ -154,9 +154,14 @@ export function Combobox(props: ComboboxProps) {
   // a free value is its own label
   const labelOf = (one: string) => seen.current.get(one) ?? one;
 
+  const collator = useMemo(() => new Intl.Collator(locale, { sensitivity: "accent" }), [locale]);
   const typed = query.trim();
   const free =
-    allowFree && typed && !loading && !options.some((option) => option.label.toLowerCase() === typed.toLowerCase())
+    allowFree &&
+    typed &&
+    !loading &&
+    !labels.has(typed) &&
+    !options.some((option) => collator.compare(option.label, typed) === 0)
       ? typed
       : undefined;
   const grouped = options.some((option) => option.group);

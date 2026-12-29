@@ -65,6 +65,18 @@ describe("Segmented", () => {
     expect(form.checkValidity()).toBe(true);
   });
 
+  it("holds the form back in multiple mode when the first item is disabled", async () => {
+    render(
+      <form>
+        <Segmented multiple label="Dönem" name="p" required items={[{ ...items[0], disabled: true }, items[1], items[2]]} />
+      </form>,
+    );
+    const form = document.querySelector("form")!;
+    expect(form.checkValidity()).toBe(false);
+    await userEvent.click(screen.getByRole("checkbox", { name: "Yıl" }));
+    expect(form.checkValidity()).toBe(true);
+  });
+
   it("speaks its error and leaves a choice that is off alone", async () => {
     render(<Segmented label="Dönem" error="Birini seç." items={[items[0], { ...items[1], disabled: true }]} />);
     expect(screen.getByRole("radiogroup")).toHaveAccessibleDescription("Birini seç.");

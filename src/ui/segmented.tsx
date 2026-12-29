@@ -112,6 +112,7 @@ export function Segmented(props: SegmentedProps) {
   } = props;
   const [own, setOwn] = useState<string[]>(Array.isArray(defaultValue) ? defaultValue : []);
   const chosen = Array.isArray(value) ? value : own;
+  const firstEnabled = items.findIndex((item) => !item.disabled);
   // which of the two shapes it is follows from `multiple`
   const change = onValueChange as ((value: string | string[]) => void) | undefined;
   const box = cn(
@@ -156,7 +157,7 @@ export function Segmented(props: SegmentedProps) {
                   name={name}
                   value={item.value}
                   disabled={item.disabled}
-                  required={required && index === 0 && chosen.length === 0}
+                  required={required && index === firstEnabled && chosen.length === 0}
                   aria-label={item["aria-label"]}
                   className={dot}
                 />

@@ -3,6 +3,7 @@ import { expectAccessible, expectFits } from "./checks";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/#/overlays/command-menu");
+  await expect(page).toHaveTitle("Command menu | enesoglu-ui");
 });
 
 test("Ctrl K opens it from a field, Escape closes it at once and focus returns there", async ({ page }) => {

@@ -78,6 +78,24 @@ describe("Combobox", () => {
     expect(screen.getByRole("combobox")).toHaveValue("Roma");
   });
 
+  it("folds case using locale when allowFree checks for an existing row", async () => {
+    const turkish = [...cities, { value: "igd", label: "Iğdır" }];
+    const { unmount } = render(<Combobox label="Şehir" options={turkish} locale="tr" allowFree freeText={(q) => `${q} kullan`} />);
+    await userEvent.type(screen.getByRole("combobox", { name: "Şehir" }), "izmir");
+    await waitFor(() => expect(rows()).toEqual(["İzmir"]));
+    unmount();
+
+    render(<Combobox label="Şehir" options={turkish} locale="tr" allowFree freeText={(q) => `${q} kullan`} />);
+    await userEvent.type(screen.getByRole("combobox", { name: "Şehir" }), "iğdır");
+    await waitFor(() => expect(rows()).toContain("iğdır kullan"));
+  });
+
+  it("does not offer a free option whose value matches an existing option", async () => {
+    render(<Combobox label="Şehir" options={cities} allowFree freeText={(q) => `${q} kullan`} />);
+    await userEvent.type(screen.getByRole("combobox", { name: "Şehir" }), "ank");
+    await waitFor(() => expect(rows()).toEqual(["Ankara"]));
+  });
+
   it("says that it is loading, and shows what the server found as it is", async () => {
     const onQueryChange = vi.fn();
     const { rerender } = render(<Combobox label="Şehir" options={[]} filter={false} loading loadingText="Yükleniyor" onQueryChange={onQueryChange} />);

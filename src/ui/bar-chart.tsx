@@ -49,6 +49,8 @@ export function BarChart({
   ...rest
 }: BarChartProps) {
   const count = data.length;
+  // the gap is a tenth of a bar; under four bars they do not grow any wider
+  const places = Math.max(count, 4);
   const values = data.map((item) => item.value);
   const chosen = highlight === undefined ? -1 : data.findIndex((item) => item.label === highlight);
   const top = Math.max(0, ...values);
@@ -59,7 +61,7 @@ export function BarChart({
     label,
     count,
     start: chosen >= 0 ? chosen : count - 1,
-    at: (fraction) => Math.floor(fraction * count),
+    at: (fraction) => Math.floor(fraction * places),
     text: (index) => (data[index] ? `${data[index].name ?? data[index].label}: ${format(data[index].value)}` : ""),
   });
 
@@ -73,8 +75,6 @@ export function BarChart({
     );
   }
 
-  // the gap is a tenth of a bar; under four bars they do not grow any wider
-  const places = Math.max(count, 4);
   const width = 100 / (places + 0.1 * (places - 1));
   const middle = (index: number) => index * width * 1.1 + width / 2;
   const down = (value: number) => ((top - value) / range) * 100;

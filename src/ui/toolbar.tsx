@@ -36,6 +36,8 @@ export interface ToolbarProps {
   label: string;
   /** The name of the button that holds what does not fit. */
   moreLabel?: string;
+  /** App colour of the overflow menu, which is mounted outside the page's `data-app`. */
+  "data-app"?: string;
   /** Classes for the row. */
   className?: string;
 }
@@ -51,7 +53,7 @@ const itemClass = (destructive?: boolean) =>
     disabledControl,
   );
 
-export function Toolbar({ items, label, moreLabel = "More", className }: ToolbarProps) {
+export function Toolbar({ items, label, moreLabel = "More", "data-app": app, className }: ToolbarProps) {
   const rtl = useDirection() === "rtl";
   const box = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
@@ -177,6 +179,7 @@ export function Toolbar({ items, label, moreLabel = "More", className }: Toolbar
       ))}
       {shown && (
         <Menu
+          data-app={app}
           trigger={
             <IconButton
               ref={(button) => {

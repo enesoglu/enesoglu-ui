@@ -71,8 +71,9 @@ export function SplitPane({
   const at = Math.min(max, Math.max(min, size ?? own));
 
   const set = (next: number) => {
-    setOwn(next);
-    onResize?.(Math.min(max, Math.max(min, next)));
+    const clamped = Math.min(max, Math.max(min, next));
+    setOwn(clamped);
+    onResize?.(clamped);
   };
 
   const keys = (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -97,7 +98,7 @@ export function SplitPane({
 
   const move = (clientX: number) => {
     const rect = box.current?.getBoundingClientRect();
-    if (!rect) return;
+    if (!rect || rect.width === 0) return;
     const along = rtl ? rect.right - clientX : clientX - rect.left;
     set((along / rect.width) * 100);
   };

@@ -41,6 +41,24 @@ describe("BarChart", () => {
     expect(chart).toHaveAttribute("aria-valuenow", "2");
   });
 
+  it("picks the bar under the pointer when there are fewer than four bars", () => {
+    render(
+      <BarChart
+        label="Totals"
+        data={[
+          { label: "2025", value: 10 },
+          { label: "2026", value: 20 },
+        ]}
+      />,
+    );
+    const chart = screen.getByRole("slider");
+    chart.getBoundingClientRect = () => ({ left: 0, width: 430 }) as DOMRect;
+    fireEvent.pointerMove(chart, { clientX: 50 });
+    expect(chart).toHaveAttribute("aria-valuenow", "1");
+    fireEvent.pointerMove(chart, { clientX: 160 });
+    expect(chart).toHaveAttribute("aria-valuenow", "2");
+  });
+
   it("hangs a negative bar under the line and shows words without data", () => {
     const { container, rerender } = render(<BarChart label="Left" data={data} />);
     const bars = [...container.querySelectorAll("rect")];

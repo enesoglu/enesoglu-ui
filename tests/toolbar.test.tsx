@@ -56,4 +56,16 @@ describe("Toolbar", () => {
     expect(screen.getByRole("button", { name: "Sil" })).toHaveClass("text-error");
     expect(screen.getByRole("button", { name: "Kopyala" })).toHaveClass("text-quiet");
   });
+
+  it("passes data-app to its overflow menu", async () => {
+    const { rerender } = render(<Toolbar label="İşlemler" items={items} data-app="qr" />);
+    const toolbar = screen.getByRole("toolbar", { name: "İşlemler" });
+    Object.defineProperty(toolbar, "clientWidth", { value: 200, configurable: true });
+    for (const button of within(toolbar).getAllByRole("button")) {
+      Object.defineProperty(button, "offsetWidth", { value: 100, configurable: true });
+    }
+    rerender(<Toolbar label="İşlemler" items={[...items]} data-app="qr" />);
+    await userEvent.click(screen.getByRole("button", { name: "More" }));
+    expect(await screen.findByRole("menu")).toHaveAttribute("data-app", "qr");
+  });
 });

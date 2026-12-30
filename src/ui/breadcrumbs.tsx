@@ -35,6 +35,8 @@ export interface BreadcrumbsProps extends Omit<ComponentProps<"nav">, "children"
   max?: number;
   /** The name of the button that opens the hidden crumbs. */
   hiddenLabel?: string;
+  /** App colour of the overflow menu, which is mounted outside the page's `data-app`. */
+  "data-app"?: string;
 }
 
 const crumb =
@@ -70,6 +72,7 @@ export function Breadcrumbs({
   max = 4,
   hiddenLabel = "More pages",
   className,
+  "data-app": app,
   ...rest
 }: BreadcrumbsProps) {
   const collapsed = items.length > Math.max(max, 3);
@@ -78,12 +81,13 @@ export function Breadcrumbs({
     ? items.slice(1, -2).map((item) => ({ label: item.label, href: item.href, render: item.render }))
     : [];
   return (
-    <nav aria-label={label} className={className} {...rest}>
+    <nav aria-label={label} data-app={app} className={className} {...rest}>
       <ol role="list" className="flex flex-wrap items-center">
         {shown.map((item, index) => (
           <li key={index} className="flex min-w-0 max-w-full items-center">
             {item === null ? (
               <Menu
+                data-app={app}
                 trigger={
                   <button
                     type="button"

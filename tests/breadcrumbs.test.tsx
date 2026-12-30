@@ -79,4 +79,23 @@ describe("Breadcrumbs", () => {
     );
     expect(screen.getByText("Mağazalar")).toHaveAttribute("aria-current", "page");
   });
+
+  it("passes data-app to its overflow menu", async () => {
+    render(
+      <Breadcrumbs
+        data-app="qr"
+        items={[
+          { label: "Ayarlar", href: "/ayarlar" },
+          { label: "Mağazalar", href: "/magazalar" },
+          { label: "Mart", href: "/mart" },
+          { label: "Nisan", href: "/nisan" },
+          { label: "Köşedeki dükkân", href: "/dukkan" },
+          { label: "128. fiş", current: true },
+        ]}
+      />,
+    );
+    expect(screen.getByRole("navigation")).toHaveAttribute("data-app", "qr");
+    await userEvent.click(screen.getByRole("button", { name: "More pages" }));
+    expect(await screen.findByRole("menu")).toHaveAttribute("data-app", "qr");
+  });
 });

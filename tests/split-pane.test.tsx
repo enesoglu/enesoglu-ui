@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -125,5 +125,21 @@ describe("SplitPane", () => {
     turn(true);
     expect(screen.getByRole("separator")).toBeInTheDocument();
     expect(screen.getByRole("textbox")).toHaveValue("yarım cümle");
+  });
+
+  it("ignores pointer dragging when the container has zero width", () => {
+    const onResize = vi.fn();
+    render(
+      <SplitPane labels={["Kod", "Baskı"]} defaultSize={50} onResize={onResize}>
+        <p>Left</p>
+        <p>Right</p>
+      </SplitPane>,
+    );
+    const line = screen.getByRole("separator");
+    line.setPointerCapture = vi.fn();
+    fireEvent.pointerDown(line, { pointerId: 1, clientX: 0 });
+    fireEvent.pointerMove(line, { pointerId: 1, clientX: 0 });
+    expect(onResize).not.toHaveBeenCalled();
+    expect(line).toHaveAttribute("aria-valuenow", "50");
   });
 });

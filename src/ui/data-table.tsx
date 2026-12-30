@@ -294,16 +294,16 @@ export function DataTable<Row>({
           ) : loading && rows.length === 0 ? (
             [70, 45, 60, 40].map((width) => (
               <TableRow key={width} aria-hidden="true">
-                {Array.from({ length: span }, (_, index) => (
-                  <TableCell key={index}>
-                    {index < columns.length && (
-                      <span
-                        className={cn("block h-3 rounded-full bg-line", columns[index].numeric && "ms-auto")}
-                        style={{ width: `${index === 0 ? width : 50}%` }}
-                      />
-                    )}
+                {selectable && <TableCell />}
+                {columns.map((column, index) => (
+                  <TableCell key={column.key}>
+                    <span
+                      className={cn("block h-3 rounded-full bg-line", column.numeric && "ms-auto")}
+                      style={{ width: `${index === 0 ? width : 50}%` }}
+                    />
                   </TableCell>
                 ))}
+                {onRowClick && <TableCell />}
               </TableRow>
             ))
           ) : rows.length === 0 ? (

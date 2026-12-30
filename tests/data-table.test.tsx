@@ -102,4 +102,18 @@ describe("DataTable", () => {
     rerender(<DataTable {...common} loading />);
     expect(names()).toHaveLength(4);
   });
+
+  it("keeps loading bars aligned with data columns when rows are selectable", () => {
+    const { container } = render(<DataTable {...common} selectable loading rows={[]} />);
+    const skeletonRows = [...container.querySelectorAll("tbody tr")];
+    expect(skeletonRows).toHaveLength(4);
+    for (const row of skeletonRows) {
+      const cells = [...row.querySelectorAll("td")];
+      expect(cells).toHaveLength(columns.length + 1);
+      expect(cells[0].querySelector("span")).toBeNull();
+      expect(cells[1].querySelector("span")).not.toBeNull();
+      expect(cells[2].querySelector("span")).toHaveClass("ms-auto");
+      expect(cells[3].querySelector("span")).not.toBeNull();
+    }
+  });
 });
